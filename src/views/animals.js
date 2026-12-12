@@ -17,6 +17,7 @@ import { prefersReducedMotion } from '../ui/motion.js';
 import { DEATH_CAUSES, recordDeath, restoreDeath } from '../lib/death.js';
 import { cropRows, healthRingHtml, monthTotals, overviewHtml } from './overview.js';
 import { farmHealth } from '../lib/farmhealth.js';
+import { weatherHtml } from './weather.js';
 import { todayStr } from '../lib/dates.js';
 
 const $ = (id) => document.getElementById(id);
@@ -117,7 +118,7 @@ function renderCategories() {
   $('farmMapTitle').textContent = p.farmName || 'My Farm';
   $('farmMapSub').textContent = `${c.total} animals`;
   $('farmOverview').innerHTML = overviewHtml();
-  $('homeHealth').innerHTML = healthRingHtml();
+  $('homeHealth').innerHTML = healthRingHtml() + weatherHtml();
   document.querySelectorAll('.farm-map [data-zone="home"] text').forEach((t) => { t.textContent = 'Accounts'; });
 }
 
@@ -423,6 +424,7 @@ export function initAnimals() {
   });
   // tapping a part of the farm map zooms into it and shows its card; the card button opens that part of the app
   initFarmMap();
+  document.addEventListener('weather-updated', renderAnimals);
   $('deathCause').innerHTML = DEATH_CAUSES.map((c) => `<option value="${c}">${c}</option>`).join('');
   document.body.appendChild($('deathSheet'));
   $('deathForm').addEventListener('submit', (e) => {

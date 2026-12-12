@@ -5,6 +5,7 @@ import { periodRange, rangeTotals } from '../lib/calc.js';
 import { cropDisplayName, cropTotals } from '../lib/crops.js';
 import { escapeHtml, formatCurrency } from '../lib/format.js';
 import { state } from '../state.js';
+import { weatherHtml } from './weather.js';
 
 export const monthTotals = () => {
   const { from, to } = periodRange('month');
@@ -44,6 +45,7 @@ export function overviewHtml() {
   const m = monthTotals();
   return `
     ${healthRingHtml(h)}
+    ${weatherHtml()}
     <section class="ov-card" data-ov="animals" role="button" tabindex="0">
       <h4><span aria-hidden="true">🐄</span> Animal Area</h4>
       <div class="ov-stats">${stat(c.total, 'Animals')}${stat(c.milking, 'Milking')}${stat(h.percent === null ? '—' : h.percent + '%', 'Health')}</div>

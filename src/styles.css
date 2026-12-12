@@ -1180,3 +1180,22 @@ body.dark-mode .crop-pill { background: #1f3b2b; color: #8fe3b4; } body.dark-mod
 .died-panel { background: var(--surface-2); border: 1px dashed var(--border); border-radius: 1rem; padding: 0.8rem; display: grid; gap: 0.4rem; color: var(--text); font-size: 0.85rem; }
 #homeHealth:empty { display: none; }
 .farm-overview.hidden, .zone-card.hidden, .map-hint.hidden { display: none; }
+
+/* ---- Weather card ---- */
+#homeHealth { display: grid; gap: 0.75rem; }
+.weather-card { background: linear-gradient(160deg, #e6f2ff, #f4efe6); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1rem; display: grid; gap: 0.6rem; box-shadow: var(--shadow-2); color: #1c2a21; }
+body.dark-mode .weather-card { background: linear-gradient(160deg, #16301f, #16251c); color: var(--text); }
+.weather-top { display: flex; align-items: center; gap: 0.8rem; }
+.weather-ico { font-size: 2.4rem; line-height: 1; }
+.weather-top > div { display: grid; }
+.weather-temp { font-size: 1.7rem; line-height: 1; }
+.weather-label { font-size: 0.85rem; opacity: 0.75; }
+.weather-place { margin-inline-start: auto; font-size: 0.8rem; font-weight: 700; opacity: 0.8; }
+.weather-meta { display: flex; gap: 1rem; font-size: 0.8rem; font-weight: 600; opacity: 0.85; }
+.weather-tip { font-size: 0.85rem; font-weight: 700; background: rgba(255,255,255,0.6); border-radius: 0.8rem; padding: 0.5rem 0.7rem; }
+body.dark-mode .weather-tip { background: rgba(255,255,255,0.08); }
+.weather-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; text-align: center; }
+.weather-days > div { display: grid; gap: 0.1rem; font-size: 0.75rem; }
+.weather-days i { font-style: normal; font-size: 1.2rem; } .weather-days small { opacity: 0.65; }
+.weather-empty { grid-template-columns: auto 1fr; align-items: center; }
+.weather-empty p { font-size: 0.85rem; font-weight: 600; }

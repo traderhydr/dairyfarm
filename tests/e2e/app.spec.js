@@ -2411,3 +2411,22 @@ test.describe('died animals and the farm overview', () => {
     await expect(page.locator('#farmOverview')).toBeHidden();
   });
 });
+
+test.describe('weather', () => {
+  test('the weather card shows the forecast for the farm location, and asks for a village when there is none', async ({ page }) => {
+    const forecast = { current: { temperature_2m: 36, relative_humidity_2m: 30, weather_code: 0, wind_speed_10m: 12 }, daily: { time: ['2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15'], temperature_2m_max: [36, 34, 33, 31], temperature_2m_min: [20, 19, 18, 17], weather_code: [0, 1, 3, 61], precipitation_probability_max: [0, 10, 20, 70] } };
+    await page.route('**/geocoding-api.open-meteo.com/**', (r) => r.fulfill({ json: { results: [{ latitude: 30.8, longitude: 73.4, name: 'Okara' }] } }));
+    await page.route('**/api.open-meteo.com/**', (r) => r.fulfill({ json: forecast }));
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await expect(page.locator('#homeHealth .weather-card')).toContainText('Add your village');
+    await page.locator('#editFarmBtn').evaluate((el) => el.click());
+    await fill(page, 'farmLocationInput', 'Chak 12, Okara');
+    await submit(page, 'farmForm');
+    await expect(page.locator('#homeHealth .weather-card')).toContainText('36°C');
+    await expect(page.locator('#homeHealth .weather-card')).toContainText('Okara');
+    await expect(page.locator('#homeHealth .weather-tip')).toContainText('Hot day');
+    await expect(page.locator('#homeHealth .weather-days > div')).toHaveCount(4);
+  });
+});
