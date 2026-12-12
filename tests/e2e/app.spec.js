@@ -669,14 +669,14 @@ test.describe('pregnancy days in the AI section', () => {
     await page.locator('#tabBreedingBtn').evaluate((el) => el.click());
     await page.locator('.fab[data-open-sheet="breedingSheet"]').click();
     await fill(page, 'aiDate', daysAgo(100));
-    await expect(page.locator('#previewPregDays')).toHaveText(/^3 months \d+ days \(\d+ months \d+ days left\)$/);
+    await expect(page.locator('#previewPregDays')).toHaveText(/^3 months \d+ days? \(\d+ months \d+ days? left\)$/);
   });
 
   test('a confirmed pregnancy shows months and days, the time to calving and a progress bar', async ({ page }) => {
     await addCow(page, daysAgo(100), 'Confirmed Pregnant');
     const box = page.locator('[data-pregnancy-days]');
-    await expect(box).toContainText(/Pregnant: 3 months \d+ days/);
-    await expect(box).toContainText(/\d+ months \d+ days to calving/);
+    await expect(box).toContainText(/Pregnant: 3 months \d+ days?/);
+    await expect(box).toContainText(/\d+ months \d+ days? to calving/);
     await expect(box.locator('.goal-fill')).toHaveCSS('width', /.+/);
   });
 
@@ -2049,10 +2049,12 @@ test.describe('buffaloes and herd counts', () => {
     await tab(page, 'tabFinanceBtn');
     await page.locator('#herdCard').click();
     await expect(page.locator('#animalsSection')).toBeVisible();
-    const box = page.locator('#animalsSection [data-herd-counts]');
-    await expect(box.locator('.herd-stat', { hasText: 'Animals' }).locator('b')).toHaveText('18');
-    await expect(box.locator('.herd-more')).toContainText('Goats & sheep 13');
-    await expect(box.locator('.herd-more')).toContainText('Horses 1');
+    const tile = (label) => page.locator('#animalCategories .cat-tile', { hasText: label }).locator('b');
+    await expect(tile('All')).toHaveText('18');
+    await expect(tile('Goats & sheep')).toHaveText('13');
+    await expect(tile('Horses')).toHaveText('1');
+    await page.locator('#animalCategories .cat-tile', { hasText: 'Horses' }).click();
+    await expect(page.locator('#animalsListTitle')).toHaveText('Your horses');
   });
 
   test('a buffalo card, chip and profile say Buffalo; selling or deleting her updates the counts', async ({ page }) => {
@@ -2288,6 +2290,27 @@ test.describe('swipe between tabs', () => {
     await expect(page.locator('#financeSection')).toBeVisible();
     await page.locator('.fab[data-open-sheet="financeSheet"]').click();
     await swipe(page, 300, 100, '#txAmount');                             // typing field / sheet: no switch
+    await expect(page.locator('#financeSection')).toBeVisible();
+  });
+});
+
+test.describe('farm map', () => {
+  test('tapping a part of the map opens that part of the app', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await tab(page, 'tabAnimalsBtn');
+    await page.locator('#farmMap [data-zone="feed"]').evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await expect(page.locator('#wandaSection')).toBeVisible();
+    await tab(page, 'tabAnimalsBtn');
+    await page.locator('#farmMap [data-zone="milk"]').evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await expect(page.locator('#milkersSection')).toBeVisible();
+    await tab(page, 'tabAnimalsBtn');
+    await page.locator('#farmMap [data-zone="crops"]').evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await expect(page.locator('#cropsSection')).toBeVisible();
+    await page.locator('#modeToggle [data-mode="farm"]').click();
+    await tab(page, 'tabAnimalsBtn');
+    await page.locator('#farmMap [data-zone="home"]').evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await expect(page.locator('#financeSection')).toBeVisible();
   });
 });

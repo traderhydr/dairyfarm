@@ -48,6 +48,7 @@ export function renderFarm() {
     $('farmName').textContent = '';
   }
   $('farmName').classList.toggle('hidden', !$('farmName').textContent);
+  $('farmCard').classList.toggle('farm-solo', !$('farmName').textContent);
   const meta = [p.location, p.phone].filter(Boolean).join(' \u00b7 ');
   $('farmMeta').textContent = meta;
   $('farmMeta').classList.toggle('hidden', !meta);

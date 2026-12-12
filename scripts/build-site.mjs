@@ -28,6 +28,7 @@ fs.cpSync('site/img', path.join(OUT, 'img'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
 fs.copyFileSync('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2', path.join(OUT, 'fonts/geist-latin-wght-normal.woff2'));
 fs.copyFileSync('node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2', path.join(OUT, 'fonts/geist-mono-latin-wght-normal.woff2'));
+fs.copyFileSync('node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2', path.join(OUT, 'fonts/plus-jakarta-sans-latin-wght-normal.woff2'));
 for (const icon of ['icon-192.png', 'icon-512.png', 'privacy.html']) fs.copyFileSync(path.join('public', icon), path.join(OUT, icon));
 
 console.log(`site built in ${OUT}/ for ${SITE_URL}`);

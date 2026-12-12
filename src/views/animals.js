@@ -11,6 +11,8 @@ import { initListSearch, matchesSearch, noMatchHtml, searchQuery } from '../ui/l
 import { closeSheets, openSheet } from '../ui/sheets.js';
 import { breedingSectionHtml } from './protocols.js';
 import { switchTab } from '../ui/tabs.js';
+import { setMode } from '../ui/mode.js';
+import { farmProfile } from './farm.js';
 
 const $ = (id) => document.getElementById(id);
 const KIND = { milker: 'Milker', wachi: 'Wachi', goat: 'Goat / Sheep', horse: 'Horse', other: 'Animal' };
@@ -48,14 +50,17 @@ function animalCard(p) {
     p.health.length ? `${p.health.length} treatment${p.health.length === 1 ? '' : 's'}` : '',
     p.calves.length ? `${p.calves.length} calf${p.calves.length === 1 ? '' : 'ves'}` : ''
   ].filter(Boolean).join(' · ');
+  const tile = p.milker || p.wachi ? markHtml(markOfTag(state, p.tag), true) : `<span class="pet-emoji" aria-hidden="true">${p.goat ? (p.goat.species === 'Sheep' ? '\u{1F411}' : '\u{1F410}') : p.horse ? '\u{1F434}' : '\u{1F43E}'}</span>`;
+  const side = p.milker ? `${(Number(p.milker.morningMilk) || 0) + (Number(p.milker.eveningMilk) || 0)} L/day` : p.wachi ? `${escapeHtml(String(p.wachi.ageMonths))} months` : p.sold ? 'Sold' : '';
   return `
-    <button type="button" data-open-profile="${escapeHtml(p.tag)}" class="animal-card w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
-      <div class="flex flex-wrap items-center gap-2">
-        ${p.milker || p.wachi ? markHtml(markOfTag(state, p.tag)) : ''}
-        <h3 class="animal-title">${escapeHtml(p.tag)}</h3>
-        ${chip(kindLabel(p))} ${statusChip(p)}
-      </div>
-      ${bits ? `<p class="text-xs text-slate-500">${bits}</p>` : ''}
+    <button type="button" data-open-profile="${escapeHtml(p.tag)}" class="animal-card pet-card w-full text-left">
+      <span class="pet-tile">${tile}</span>
+      <span class="pet-main">
+        <span class="pet-top"><h3 class="animal-title">${escapeHtml(p.tag)}</h3>${side ? `<span class="pet-pill">${side}</span>` : ''}</span>
+        ${bits ? `<span class="pet-breed">${bits}</span>` : ''}
+        <span class="pet-chips">${chip(kindLabel(p), 'pet-chip')} ${statusChip(p)}</span>
+      </span>
+      <span class="pet-chev" aria-hidden="true">&rsaquo;</span>
     </button>`;
 }
 
@@ -77,8 +82,38 @@ function renderHerd() {
   });
 }
 
+let category = 'all';
+const CATEGORIES = [
+  { key: 'all', emoji: '\u{1F43E}', label: 'All', listTitle: 'Your animals', count: (c) => c.total },
+  { key: 'cow', emoji: '\u{1F404}', label: 'Cows', listTitle: 'Your cows', count: (c) => c.cows },
+  { key: 'buffalo', emoji: '\u{1F403}', label: 'Buffaloes', listTitle: 'Your buffaloes', count: (c) => c.buffaloes },
+  { key: 'heifer', emoji: '\u{1F42E}', label: 'Heifers', listTitle: 'Your heifers', count: (c) => c.heifers },
+  { key: 'goat', emoji: '\u{1F410}', label: 'Goats & sheep', listTitle: 'Your goats & sheep', count: (c) => c.goats + c.sheep },
+  { key: 'horse', emoji: '\u{1F434}', label: 'Horses', listTitle: 'Your horses', count: (c) => c.horses }
+];
+/** Which category tile an animal belongs to (animals no longer in the herd only show under All). */
+function categoryOf(p) {
+  if (p.goat) return 'goat';
+  if (p.horse) return 'horse';
+  if (p.wachi) return 'heifer';
+  if (p.milker) return normalizeSpecies(p.milker.species) === 'Buffalo' ? 'buffalo' : 'cow';
+  return 'other';
+}
+
+function renderCategories() {
+  const c = herdCounts(state);
+  $('animalCategories').innerHTML = CATEGORIES.map((k) => `
+    <button type="button" class="cat-tile" data-category="${k.key}" aria-pressed="${k.key === category}">
+      <span class="cat-ico" aria-hidden="true">${k.emoji}</span><b>${k.count(c)}</b><span class="cat-label">${k.label}</span>
+    </button>`).join('');
+  const p = farmProfile();
+  $('farmMapTitle').textContent = p.farmName || 'My Farm';
+  $('farmMapSub').textContent = `${c.total} animals`;
+}
+
 export function renderAnimals() {
   renderHerd();
+  renderCategories();
   const all = listAnimals(state);
   $('animalsTabBadge').textContent = String(all.length);
   $('animalTagOptions').innerHTML = all.filter((p) => !p.sold).map((p) => `<option value="${escapeHtml(p.tag)}"></option>`).join('');
@@ -92,12 +127,16 @@ export function renderAnimals() {
   const filter = $('animalsFilter').value;
   const query = searchQuery('animalsSearch');
   const shown = all.filter((p) => {
+    if (category !== 'all' && categoryOf(p) !== category) return false;
     if (filter === 'herd' && !p.inHerd) return false;
     if (filter === 'sold' && !p.sold) return false;
     if (filter === 'pregnant' && !(p.pregnancy && p.pregnancy.pregStatus === 'Confirmed Pregnant' && !p.sold)) return false;
     return matchesSearch([p.tag, p.record, p.dam, kindLabel(p)], query);
   });
   container.innerHTML = shown.length ? shown.map(animalCard).join('') : noMatchHtml('animalsSearch');
+  const cat = CATEGORIES.find((c) => c.key === category);
+  $('animalsListTitle').textContent = category === 'all' ? 'Your animals' : cat.listTitle;
+  $('animalsListSub').textContent = `${shown.length} in the list \u00b7 tap one for details`;
 }
 
 // ---------------------------------------------------------------- profile
@@ -313,6 +352,25 @@ export function startAdd(kind, tag = '') {
 
 export function initAnimals() {
   initListSearch('animalsSearch', renderAnimals);
+  $('animalCategories').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-category]');
+    if (!t) return;
+    category = t.getAttribute('data-category');
+    renderAnimals();
+  });
+  // tapping a part of the farm map opens that part of the app
+  const goZone = (zone) => {
+    if (zone === 'home') switchTab('finance');
+    else if (zone === 'crops' || zone === 'lands') { setMode('crops'); switchTab(zone); }
+    else if (zone === 'animals') $('animalCategories').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else if (zone === 'milk') switchTab('milkers');
+    else if (zone === 'feed') switchTab('wanda');
+  };
+  $('farmMap').addEventListener('click', (e) => { const z = e.target.closest('[data-zone]'); if (z) goZone(z.getAttribute('data-zone')); });
+  $('farmMap').addEventListener('keydown', (e) => {
+    const z = e.target.closest && e.target.closest('[data-zone]');
+    if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goZone(z.getAttribute('data-zone')); }
+  });
   $('herdCard').addEventListener('click', () => switchTab('animals'));
   $('herdCard').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTab('animals'); } });
   $('animalsFilter').addEventListener('change', renderAnimals);
