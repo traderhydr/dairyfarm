@@ -170,7 +170,7 @@ test.describe('layout', () => {
 
   test('bottom navigation has short labels and More opens the menu', async ({ page }) => {
     const labels = await page.locator('nav[aria-label="Farm Modules"] .nav-item span:not(.nav-badge):not(.nav-ico)').allTextContents();
-    expect(labels).toEqual(['Cashbook', 'Animals', 'Cow AI', 'Feed', 'More']);
+    expect(labels).toEqual(['Cashbook', 'Animals', 'Feed', 'More']);
     await page.locator('#openMoreBtn').click();
     await expect(page.locator('#sideMenuDrawer')).not.toHaveClass(/-translate-x-full/);
     await page.locator('#tabWachiBtn').click();
@@ -1861,8 +1861,8 @@ test.describe('easy to use for every farmer', () => {
   });
 
   test('every menu item and nav button has a picture', async ({ page }) => {
-    await expect(page.locator('#farmNav .nav-ico')).toHaveCount(4);
-    await expect(page.locator('#sideMenuDrawer .drawer-ico')).toHaveCount(8);
+    await expect(page.locator('#farmNav .nav-ico')).toHaveCount(3);
+    await expect(page.locator('#sideMenuDrawer .drawer-ico')).toHaveCount(9);
     await expect(page.locator('#overviewSection .kpi-ico')).toHaveCount(6);
     await tab(page, 'tabWandaBtn');
     await expect(page.locator('#wandaSection .h-ico').first()).toBeVisible();
@@ -2282,8 +2282,8 @@ test.describe('swipe between tabs', () => {
     await swipe(page, 300, 100);
     await expect(page.locator('#animalsSection')).toBeVisible();
     await swipe(page, 300, 100, '#animalsSection');
-    await expect(page.locator('#breedingSection')).toBeVisible();
-    await swipe(page, 100, 300, '#breedingSection');
+    await expect(page.locator('#wandaSection')).toBeVisible();
+    await swipe(page, 100, 300, '#wandaSection');
     await expect(page.locator('#animalsSection')).toBeVisible();
     await swipe(page, 100, 300, '#animalsSection');
     await swipe(page, 100, 300, '#financeSection');                       // already first: stays

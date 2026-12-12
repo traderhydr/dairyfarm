@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { swipeTarget } from '../../src/ui/swipe.js';
 
-const order = ['finance', 'animals', 'breeding', 'wanda'];
+const order = ['finance', 'animals', 'wanda'];
 describe('swipeTarget', () => {
   it('swipe left goes to the next tab, right to the previous', () => {
-    expect(swipeTarget(order, 'animals', -120, 10)).toBe('breeding');
+    expect(swipeTarget(order, 'animals', -120, 10)).toBe('wanda');
     expect(swipeTarget(order, 'animals', 120, 10)).toBe('finance');
   });
   it('stops at the ends', () => {
@@ -17,7 +17,7 @@ describe('swipeTarget', () => {
     expect(swipeTarget(order, 'milkers', -150, 0)).toBeNull();
   });
   it('is mirrored in right-to-left', () => {
-    expect(swipeTarget(order, 'animals', 120, 0, true)).toBe('breeding');
+    expect(swipeTarget(order, 'animals', 120, 0, true)).toBe('wanda');
     expect(swipeTarget(order, 'animals', -120, 0, true)).toBe('finance');
   });
 });

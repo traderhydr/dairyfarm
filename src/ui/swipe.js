@@ -1,7 +1,7 @@
 // Swipe left / right anywhere on the page to go to the next / previous tab of the bottom bar.
 import { getActiveTab, switchTab } from './tabs.js';
 
-const ORDER = { farm: ['finance', 'animals', 'breeding', 'wanda'], crops: ['crops', 'lands'] };
+const ORDER = { farm: ['finance', 'animals', 'wanda'], crops: ['crops', 'lands'] };
 const MIN_DX = 70;        // px the finger must travel sideways
 const MAX_MS = 800;       // ...quickly
 const TYPING = 'input, textarea, select, [contenteditable="true"]';
