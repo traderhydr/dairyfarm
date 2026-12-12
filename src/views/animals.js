@@ -14,6 +14,10 @@ import { switchTab } from '../ui/tabs.js';
 import { setMode } from '../ui/mode.js';
 import { farmProfile } from './farm.js';
 import { prefersReducedMotion } from '../ui/motion.js';
+import { DEATH_CAUSES, recordDeath, restoreDeath } from '../lib/death.js';
+import { cropRows, healthRingHtml, monthTotals, overviewHtml } from './overview.js';
+import { farmHealth } from '../lib/farmhealth.js';
+import { todayStr } from '../lib/dates.js';
 
 const $ = (id) => document.getElementById(id);
 const KIND = { milker: 'Milker', wachi: 'Wachi', goat: 'Goat / Sheep', horse: 'Horse', other: 'Animal' };
@@ -34,6 +38,7 @@ const chip = (text, cls = 'bg-slate-100 text-slate-700 border-slate-200') =>
   `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${cls}">${text}</span>`;
 
 function statusChip(p) {
+  if (p.died) return chip('Died', 'bg-slate-200 text-slate-600 border-slate-300');
   if (p.sold) return chip(p.soldAsCalf ? 'Sold with mother' : 'Sold', 'bg-rose-50 text-rose-700 border-rose-200');
   if ((p.protocols || []).some((x) => x.status === 'Active')) return chip('In breeding protocol', 'bg-amber-50 text-amber-900 border-amber-200');
   const prog = p.pregnancy && p.pregnancy.pregStatus === 'Confirmed Pregnant' ? pregnancyProgress(p.pregnancy.aiDate, undefined, gestationDays(speciesOfRecord(state, p.pregnancy))) : null;
@@ -52,7 +57,7 @@ function animalCard(p) {
     p.calves.length ? `${p.calves.length} calf${p.calves.length === 1 ? '' : 'ves'}` : ''
   ].filter(Boolean).join(' · ');
   const tile = p.milker || p.wachi ? markHtml(markOfTag(state, p.tag), true) : `<span class="pet-emoji" aria-hidden="true">${p.goat ? (p.goat.species === 'Sheep' ? '\u{1F411}' : '\u{1F410}') : p.horse ? '\u{1F434}' : '\u{1F43E}'}</span>`;
-  const side = p.milker ? `${(Number(p.milker.morningMilk) || 0) + (Number(p.milker.eveningMilk) || 0)} L/day` : p.wachi ? `${escapeHtml(String(p.wachi.ageMonths))} months` : p.sold ? 'Sold' : '';
+  const side = p.milker ? `${(Number(p.milker.morningMilk) || 0) + (Number(p.milker.eveningMilk) || 0)} L/day` : p.wachi ? `${escapeHtml(String(p.wachi.ageMonths))} months` : p.died ? 'Died' : p.sold ? 'Sold' : '';
   return `
     <button type="button" data-open-profile="${escapeHtml(p.tag)}" class="animal-card pet-card w-full text-left">
       <span class="pet-tile">${tile}</span>
@@ -94,6 +99,7 @@ const CATEGORIES = [
 ];
 /** Which category tile an animal belongs to (animals no longer in the herd only show under All). */
 function categoryOf(p) {
+  if (p.died) return p.died.category || 'other';
   if (p.goat) return 'goat';
   if (p.horse) return 'horse';
   if (p.wachi) return 'heifer';
@@ -110,6 +116,9 @@ function renderCategories() {
   const p = farmProfile();
   $('farmMapTitle').textContent = p.farmName || 'My Farm';
   $('farmMapSub').textContent = `${c.total} animals`;
+  $('farmOverview').innerHTML = overviewHtml();
+  $('homeHealth').innerHTML = healthRingHtml();
+  document.querySelectorAll('.farm-map [data-zone="home"] text').forEach((t) => { t.textContent = 'Accounts'; });
 }
 
 export function renderAnimals() {
@@ -193,6 +202,15 @@ function pregnancyPanel(p) {
       ${prog ? `<p class="text-emerald-900">${confirmed ? 'Pregnant' : 'Since AI'}: ${pregnancyTexts(prog).elapsed} · ${pregnancyTexts(prog).toCalving}</p>
       <div class="w-full h-1.5 bg-white rounded-full overflow-hidden"><div class="h-full goal-fill rounded-full" style="width: ${prog.percent}%"></div></div>` : ''}
     </div>`;
+}
+
+function diedPanel(p) {
+  if (!p.died) return '';
+  const d = p.died;
+  return `<div class="died-panel"><b><span aria-hidden="true">\u{1F54A}\uFE0F</span> Died on ${formatDisplayDate(d.date)}</b>
+    <p>Cause: ${escapeHtml(d.cause || 'Unknown')}${d.loss ? ' \u00b7 Value lost ' + formatCurrency(d.loss) : ''}</p>
+    ${d.notes ? `<p>${escapeHtml(d.notes)}</p>` : ''}
+    <button type="button" data-profile-action="undie" data-death="${escapeHtml(d.id)}" class="pa-btn">Added by mistake? Put back in herd</button></div>`;
 }
 
 function profileHtml(p) {
@@ -290,12 +308,13 @@ function profileHtml(p) {
     : '';
   const actions = `
     <div class="profile-actions">
-      ${p.sold || !cattle ? '' : '<button type="button" data-profile-action="ai" class="pa-btn pa-main"><span aria-hidden="true">\u{1F489}</span>+ AI</button>'}
-      ${p.sold ? '' : '<button type="button" data-profile-action="treat" class="pa-btn pa-main"><span aria-hidden="true">\u{1F48A}</span>+ Treatment</button>'}
-      ${p.sold ? '' : '<button type="button" data-profile-action="sell" class="pa-btn pa-main"><span aria-hidden="true">\u{1F4B0}</span>Sell</button>'}
+      ${p.sold || p.died || !cattle ? '' : '<button type="button" data-profile-action="ai" class="pa-btn pa-main"><span aria-hidden="true">\u{1F489}</span>+ AI</button>'}
+      ${p.sold || p.died ? '' : '<button type="button" data-profile-action="treat" class="pa-btn pa-main"><span aria-hidden="true">\u{1F48A}</span>+ Treatment</button>'}
+      ${p.sold || p.died || !p.record || (p.goat && (Number(p.goat.count) || 1) > 1) ? '' : '<button type="button" data-profile-action="died" class="pa-btn"><span aria-hidden="true">\u{1F54A}\uFE0F</span>Died</button>'}
+      ${p.sold || p.died ? '' : '<button type="button" data-profile-action="sell" class="pa-btn pa-main"><span aria-hidden="true">\u{1F4B0}</span>Sell</button>'}
       ${editBtn}
     </div>
-    ${!p.record && !p.sold ? `
+    ${!p.record && !p.sold && !p.died ? `
     <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-3 text-xs text-amber-900 space-y-2">
       <p>Not in herd yet:</p>
       <div class="flex flex-wrap gap-2">
@@ -311,6 +330,7 @@ function profileHtml(p) {
       ${hero.length ? `<div class="profile-stats">${hero.map(([ico, k, v]) => `<div class="profile-stat"><span aria-hidden="true">${ico}</span><b>${v}</b><i>${k}</i></div>`).join('')}</div>` : ''}
     </div>
     ${salePanel(p)}
+    ${diedPanel(p)}
     ${pregnancyPanel(p)}
     ${breedingSectionHtml(p)}
     ${facts.length ? `<dl class="grid grid-cols-2 gap-2">${facts.map(([k, v]) => `
@@ -341,7 +361,7 @@ export function openProfile(tag) {
 
 // sheets opened from a profile (AI, treatment, protocol) bring the farmer back to that profile when they close
 let returnTo = null;
-const RETURN_SHEETS = ['breedingSheet', 'healthSheet', 'protocolStartSheet'];
+const RETURN_SHEETS = ['breedingSheet', 'healthSheet', 'protocolStartSheet', 'deathSheet'];
 
 function startAction(action, p) {
   closeSheets();
@@ -355,6 +375,15 @@ function startAction(action, p) {
     $('cowTag').value = p.tag;
     $('aiSpecies').value = p.record && normalizeSpecies(p.record.species) === 'Buffalo' ? 'Buffalo' : 'Cow';
     $('aiSpecies').dispatchEvent(new Event('change', { bubbles: true }));
+  } else if (action === 'died') {
+    returnTo = p.tag;
+    $('deathTag').value = p.tag;
+    $('deathWho').textContent = p.tag;
+    $('deathDate').value = todayStr();
+    $('deathLoss').value = '';
+    $('deathNotes').value = '';
+    $('deathCause').value = DEATH_CAUSES[0];
+    openSheet('deathSheet');
   } else if (action === 'edit') {
     const [tab] = HOME[p.kind] || [];
     if (!tab || !p.record) return;
@@ -394,6 +423,24 @@ export function initAnimals() {
   });
   // tapping a part of the farm map zooms into it and shows its card; the card button opens that part of the app
   initFarmMap();
+  $('deathCause').innerHTML = DEATH_CAUSES.map((c) => `<option value="${c}">${c}</option>`).join('');
+  document.body.appendChild($('deathSheet'));
+  $('deathForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const tag = $('deathTag').value;
+    const dead = recordDeath(state, buildProfile(tag, state), { date: $('deathDate').value || todayStr(), cause: $('deathCause').value, notes: $('deathNotes').value.trim(), loss: $('deathLoss').value });
+    if (!dead) { closeSheets(); return; }
+    commit();
+    showToast(`${tag} saved as died.`);
+  });
+  $('farmOverview').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-ov]');
+    if (!c) return;
+    const k = c.getAttribute('data-ov');
+    if (k === 'animals') zoomTo('animals');
+    else if (k === 'accounting') zoomTo('home');
+    else zoomTo('crops');
+  });
   // the AI / treatment forms must open from inside a profile on any tab, so they live outside the tab sections
   ['breedingSheet', 'healthSheet'].forEach((id) => { const el = $(id); if (el) document.body.appendChild(el); });
   document.addEventListener('sheetclose', (e) => {
@@ -469,6 +516,12 @@ export function initAnimals() {
       showToast('Deleted.');
       return;
     }
+    const undie = e.target.closest('[data-profile-action="undie"]');
+    if (undie) {
+      const tag = $('profileBody').querySelector('[data-profile-tag]').getAttribute('data-profile-tag');
+      if (restoreDeath(state, undie.getAttribute('data-death'))) { commit('local-keep'); refreshProfile(); showToast(`${tag} is back in the herd.`); }
+      return;
+    }
     const action = e.target.closest('[data-profile-action]');
     if (action && action.getAttribute('data-profile-action') === 'delete') {
       const tag = $('profileBody').querySelector('[data-profile-tag]').getAttribute('data-profile-tag');
@@ -493,7 +546,7 @@ export function initAnimals() {
 // ---- Interactive farm map: chips, zoom, detail card, Explore tiles --------------------------------
 const FULL = [0, 0, 400, 340];
 const ZONES = [
-  { key: 'home', label: 'Cashbook', icon: '🏡', box: [10, 10, 124, 100], go: () => switchTab('finance'), open: 'Open cashbook' },
+  { key: 'home', label: 'Accounts', icon: '💰', box: [10, 10, 124, 100], go: () => switchTab('finance'), open: 'Open accounts' },
   { key: 'crops', label: 'Crops', icon: '🌽', box: [146, 10, 244, 210], go: () => { setMode('crops'); switchTab('crops'); }, open: 'Open crops' },
   { key: 'lands', label: 'Land', icon: '🌱', box: [10, 126, 124, 94], go: () => { setMode('crops'); switchTab('lands'); }, open: 'Open land' },
   { key: 'animals', label: 'Animals', icon: '🐄', box: [10, 236, 252, 96], go: () => { zoomTo('all'); $('animalCategories').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, open: 'Open livestock' },
@@ -533,23 +586,28 @@ function animateView(to) {
 
 function zoneStats(key) {
   const c = herdCounts(state);
-  if (key === 'animals') return [['Animals', c.total], ['Milkers', c.milkers ?? c.cows ?? 0], ['Heifers', c.wachi ?? c.heifers ?? 0]];
-  if (key === 'milk') return [['Milkers', c.milkers ?? c.cows ?? 0], ['Milk buyers', state.doodhi?.length || 0]];
+  const h = farmHealth(state);
+  const money = (n) => (n < 0 ? '\u2212 ' : '') + formatCurrency(Math.abs(n));
+  if (key === 'animals') return [['Animals', c.total], ['Milking', c.milking], ['Health', h.percent === null ? '\u2014' : h.percent + '%']];
+  if (key === 'milk') return [['Milkers', c.milking], ['Milk buyers', state.doodhiAccounts?.length || 0]];
   if (key === 'crops') return [['Crops', state.crops?.length || 0]];
   if (key === 'lands') return [['Plots', state.lands?.length || 0]];
+  if (key === 'home') { const m = monthTotals(); return [['Income', money(m.income)], ['Expense', money(m.expense)], [m.net < 0 ? 'Loss' : 'Profit', money(m.net)]]; }
   return [];
 }
 
 function renderZoneCard(key) {
   const card = $('zoneCard');
   const hint = $('mapHint');
+  $('farmOverview').classList.toggle('hidden', key !== 'all');
   if (key === 'all') { card.classList.add('hidden'); hint.classList.remove('hidden'); return; }
   const z = ZONES.find((x) => x.key === key);
   const stats = zoneStats(key);
   card.innerHTML = `
     <div class="zone-card-head"><span class="zone-card-ico" aria-hidden="true">${z.icon}</span><b>${z.label}</b></div>
     ${stats.length ? `<div class="zone-stats">${stats.map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
-    <button type="button" class="btn-primary zone-open" data-open="${z.key}">${z.open} →</button>`;
+    ${key === 'crops' ? `<div class="crop-list">${cropRows(8)}</div>` : ''}
+    <button type="button" class="btn-primary zone-open" data-open="${z.key}">${z.open} \u2192</button>`;
   hint.classList.add('hidden');
   card.classList.remove('hidden');
   card.classList.remove('zone-card-in'); void card.offsetWidth; card.classList.add('zone-card-in');

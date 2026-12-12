@@ -88,13 +88,14 @@ export function buildProfile(tag, state) {
 
   const open = ai.find((r) => r.pregStatus !== 'Calved' && r.pregStatus !== 'Repeat / Not Pregnant');
   const dam = wachi ? damOf(wachi) : '';
-  const kind = milker ? 'milker' : wachi ? 'wachi' : goat ? 'goat' : horse ? 'horse' : (sales[0]?.animal?.kind || 'other');
+  const died = (state.deaths || []).find((d) => sameAnimal(d.tag, displayTag)) || null;
+  const kind = milker ? 'milker' : wachi ? 'wachi' : goat ? 'goat' : horse ? 'horse' : (died?.kind || sales[0]?.animal?.kind || 'other');
   const sold = sales.length > 0 || ((goat || horse) && (goat || horse).status === 'Sold') || false;
 
   return {
-    tag: displayTag, kind, milker, wachi, goat, horse, record, dam, ai, health, protocols, calves, sales, sold, soldAsCalf,
+    tag: displayTag, kind, milker, wachi, goat, horse, record, dam, ai, health, protocols, calves, sales, sold, soldAsCalf, died,
     pregnancy: open || null,
-    inHerd: Boolean(record) && !sold && !['Sold', 'Died'].includes(record.status)
+    inHerd: Boolean(record) && !sold && !died && !['Sold', 'Died'].includes(record.status)
   };
 }
 
@@ -112,5 +113,6 @@ export function listAnimals(state) {
   (state.goats || []).forEach((g) => add(g.tag));
   (state.horses || []).forEach((h) => add(h.name));
   (state.cattleSales || []).forEach((s) => add(s.cowTag));
+  (state.deaths || []).forEach((d) => add(d.tag));
   return items.map((a) => buildProfile(a.tag, state));
 }

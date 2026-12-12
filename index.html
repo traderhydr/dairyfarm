@@ -319,6 +319,8 @@
     </section>
 
     <!-- How many animals: total, cows, buffaloes, heifers -->
+    <section id="homeHealth" aria-label="Farm health"></section>
+
     <section id="herdCard" class="herd-card" data-herd-counts role="button" tabindex="0" aria-label="Animals"></section>
 
     <section id="overviewSection" aria-label="Farm Overview Metrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -2052,6 +2054,7 @@
           </svg>
         </div>
         <p class="map-hint" id="mapHint"><span aria-hidden="true">👆</span> Tap an area to explore</p>
+        <div id="farmOverview" class="farm-overview"></div>
         <div id="zoneCard" class="zone-card hidden" aria-live="polite"></div>
         <div>
           <h3 class="section-h">Explore</h3>
@@ -2185,6 +2188,35 @@
       <div class="sheet-panel">
         <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
         <div id="profileBody" class="space-y-4"></div>
+      </div>
+    </div>
+    <div id="deathSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="deathSheetTitle">
+      <div class="sheet-backdrop" data-close-sheet></div>
+      <div class="sheet-panel">
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <h2 id="deathSheetTitle" class="text-base font-bold text-slate-900 pr-16">Animal died</h2>
+        <form id="deathForm" class="mt-4 space-y-3.5">
+          <input id="deathTag" type="hidden" />
+          <p id="deathWho" class="text-sm font-semibold"></p>
+          <div>
+            <label for="deathDate" class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+            <input id="deathDate" type="date" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="deathCause" class="block text-xs font-semibold text-slate-700 mb-1">Cause</label>
+            <select id="deathCause" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          </div>
+          <div>
+            <label for="deathLoss" class="block text-xs font-semibold text-slate-700 mb-1">Value lost (Rs., optional)</label>
+            <input id="deathLoss" type="number" min="0" inputmode="numeric" placeholder="0" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="deathNotes" class="block text-xs font-semibold text-slate-700 mb-1">Notes (optional)</label>
+            <input id="deathNotes" type="text" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <p class="text-xs text-slate-500">She leaves the herd list and counts. Her record stays and you can undo this from her profile.</p>
+          <button type="submit" class="btn-primary w-full">Save as died</button>
+        </form>
       </div>
     </div>
     <div id="farmSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="farmSheetTitle">

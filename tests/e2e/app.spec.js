@@ -2366,3 +2366,48 @@ test.describe('AI history in the profile', () => {
     await expect(page.locator('#animalsSection')).toBeVisible();
   });
 });
+
+test.describe('died animals and the farm overview', () => {
+  test('an animal can be saved as died from her profile, leaves the counts, and can be put back', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await tab(page, 'tabMilkersBtn');
+    await page.locator('.fab[data-open-sheet="milkersSheet"]').click();
+    await fill(page, 'milkerTag', 'Gori');
+    await fill(page, 'milkerBreed', 'Sahiwal');
+    await fill(page, 'milkerMorning', '4');
+    await fill(page, 'milkerEvening', '4');
+    await submit(page, 'milkerForm');
+    await tab(page, 'tabAnimalsBtn');
+    await expect(page.locator('#animalCategories .cat-tile').first()).toContainText('1');
+    await page.locator('#animalsListContainer [data-open-profile="Gori"]').click();
+    await page.locator('#profileBody [data-profile-action="died"]').click();
+    await expect(page.locator('#deathSheet')).toBeVisible();
+    await page.selectOption('#deathCause', 'Accident');
+    await submit(page, 'deathForm');
+    await expect(page.locator('#profileBody .died-panel')).toContainText('Accident');
+    await expect(page.locator('#profileBody [data-profile-action="ai"]')).toHaveCount(0);
+    await page.locator('#profileSheet [data-close-sheet]').first().evaluate((el) => el.click());
+    await expect(page.locator('#animalCategories .cat-tile').first()).toContainText('0');
+    await expect(page.locator('#animalsListContainer')).toContainText('Died');
+    await page.locator('#animalsListContainer [data-open-profile="Gori"]').click();
+    await page.locator('#profileBody [data-profile-action="undie"]').click();
+    await expect(page.locator('#profileBody .died-panel')).toHaveCount(0);
+  });
+
+  test('the overview shows farm health, animal area, accounting and the crops that were entered', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await loadSample(page);
+    await expect(page.locator('#homeHealth [data-farm-health]')).toContainText('Farm Health');
+    await tab(page, 'tabAnimalsBtn');
+    await expect(page.locator('#farmOverview')).toContainText('Animal Area');
+    await expect(page.locator('#farmOverview')).toContainText('Accounting');
+    await expect(page.locator('#farmOverview .crop-row').first()).toBeVisible();
+    await expect(page.locator('#farmOverview')).toContainText('Wheat');
+    await page.locator('#zoneChips [data-zone="crops"]').click();
+    await expect(page.locator('#zoneCard .crop-row').first()).toBeVisible();
+    await expect(page.locator('#farmOverview')).toBeHidden();
+  });
+});

@@ -1148,3 +1148,35 @@ body.dark-mode .zone-chip.active { background: var(--primary); border-color: var
 .ai-summary b { font-size: 1.3rem; color: var(--text); }
 .ai-summary span { font-size: 0.7rem; opacity: 0.75; }
 .ai-num { display: inline-block; background: var(--primary); color: #fff; border-radius: 999px; padding: 0 0.45rem; font-size: 0.7rem; margin-inline-end: 0.2rem; }
+
+/* ---- Farm overview: health ring, animal area, accounting, crops; died panel ---- */
+.farm-overview { display: grid; gap: 0.75rem; }
+.health-card { display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 1.25rem; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-2); }
+.health-ring { --c: #1f9d5a; flex: none; width: 4.6rem; height: 4.6rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--pct) * 1%), var(--surface-2) 0); position: relative; }
+.health-ring::before { content: ''; position: absolute; inset: 0.45rem; border-radius: 50%; background: var(--surface); }
+.health-ring b { position: relative; font-size: 1.05rem; color: var(--text); }
+.health-fair .health-ring { --c: #e0a020; } .health-bad .health-ring { --c: #d94a3d; } .health-none .health-ring { --c: var(--surface-2); }
+.health-text { display: grid; gap: 0.1rem; color: var(--text); }
+.health-k { font-size: 0.75rem; opacity: 0.7; font-weight: 700; }
+.health-text b { font-size: 1.25rem; }
+.health-note { font-size: 0.8rem; opacity: 0.75; }
+.ov-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 0.9rem 1rem; box-shadow: var(--shadow-2); display: grid; gap: 0.6rem; color: var(--text); cursor: pointer; animation: zoneUp 0.45s both; }
+.ov-card h4 { font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
+.ov-card h4 i { margin-inline-start: auto; font-style: normal; font-size: 0.75rem; font-weight: 600; opacity: 0.65; }
+.ov-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.ov-stats > div { background: var(--surface-2); border-radius: 0.85rem; padding: 0.55rem 0.5rem; display: grid; text-align: center; }
+.ov-stats b { font-size: 0.95rem; word-break: break-word; }
+.ov-stats span { font-size: 0.7rem; opacity: 0.7; }
+.crop-list { display: grid; gap: 0.5rem; }
+.crop-row { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem; background: var(--surface-2); border-radius: 0.9rem; }
+.crop-ico { font-size: 1.5rem; }
+.crop-main { display: grid; min-width: 0; flex: 1; } .crop-main b { font-size: 0.9rem; } .crop-main span { font-size: 0.72rem; opacity: 0.7; }
+.crop-side { display: grid; justify-items: end; gap: 0.15rem; }
+.crop-pill { font-size: 0.68rem; font-weight: 800; padding: 0.1rem 0.5rem; border-radius: 999px; background: #dcecd9; color: #1f4d33; }
+.crop-done { background: #e6e2d8; color: #55503f; }
+body.dark-mode .crop-pill { background: #1f3b2b; color: #8fe3b4; } body.dark-mode .crop-done { background: #2b2f2c; color: #b8bdb9; }
+.crop-net { font-size: 0.72rem; font-weight: 800; } .crop-net.pos { color: #1f8a50; } .crop-net.neg { color: #d04a3d; }
+.ov-empty { font-size: 0.85rem; opacity: 0.7; }
+.died-panel { background: var(--surface-2); border: 1px dashed var(--border); border-radius: 1rem; padding: 0.8rem; display: grid; gap: 0.4rem; color: var(--text); font-size: 0.85rem; }
+#homeHealth:empty { display: none; }
+.farm-overview.hidden, .zone-card.hidden, .map-hint.hidden { display: none; }
