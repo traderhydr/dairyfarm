@@ -212,17 +212,24 @@ export function initBreeding() {
     }
   });
 
+  function beginEdit(rec) {
+    editor.begin(rec.id, () => {
+      setField('cowTag', rec.cowTag); setField('aiSpecies', speciesOfRecord(state, rec)); setField('aiDate', rec.aiDate); setField('semenBull', rec.semenBull);
+      setField('pregStatus', rec.pregStatus); setField('cowNotes', rec.notes);
+      updateBreedingPreview();
+    });
+  }
+  // the cow's profile asks to edit one of her AI records
+  document.addEventListener('ai-edit', (e) => {
+    const rec = state.breedingRecords.find((r) => r.id === e.detail.id);
+    if (rec) beginEdit(rec);
+  });
+
   document.getElementById('breedingListContainer').addEventListener('click', (e) => {
     const editBtn = e.target.closest('[data-edit-cow]');
     if (editBtn) {
       const rec = state.breedingRecords.find(r => r.id === editBtn.getAttribute('data-edit-cow'));
-      if (rec) {
-        editor.begin(rec.id, () => {
-          setField('cowTag', rec.cowTag); setField('aiSpecies', speciesOfRecord(state, rec)); setField('aiDate', rec.aiDate); setField('semenBull', rec.semenBull);
-          setField('pregStatus', rec.pregStatus); setField('cowNotes', rec.notes);
-          updateBreedingPreview();
-        });
-      }
+      if (rec) beginEdit(rec);
       return;
     }
     const calveBtn = e.target.closest('[data-calve-cow]');

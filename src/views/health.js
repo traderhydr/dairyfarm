@@ -189,17 +189,24 @@ export function initHealth() {
     }
   });
 
+  function beginEdit(rec) {
+    editor.begin(rec.id, () => {
+      setField('healthTarget', rec.target); setField('healthType', rec.type); setField('healthDateGiven', rec.dateGiven);
+      setField('healthMedicine', rec.medicine); setField('healthDisease', rec.disease); setField('healthCost', rec.cost || 0);
+      updateHealthPreview();
+    });
+  }
+  // the animal's profile asks to edit one of her treatments
+  document.addEventListener('health-edit', (e) => {
+    const rec = state.healthRecords.find((r) => r.id === e.detail.id);
+    if (rec) beginEdit(rec);
+  });
+
   document.getElementById('healthListContainer').addEventListener('click', (e) => {
     const editBtn = e.target.closest('[data-edit-health]');
     if (editBtn) {
       const rec = state.healthRecords.find(r => r.id === editBtn.getAttribute('data-edit-health'));
-      if (rec) {
-        editor.begin(rec.id, () => {
-          setField('healthTarget', rec.target); setField('healthType', rec.type); setField('healthDateGiven', rec.dateGiven);
-          setField('healthMedicine', rec.medicine); setField('healthDisease', rec.disease); setField('healthCost', rec.cost || 0);
-          updateHealthPreview();
-        });
-      }
+      if (rec) beginEdit(rec);
       return;
     }
     const delBtn = e.target.closest('[data-delete-health]');

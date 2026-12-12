@@ -2188,9 +2188,8 @@ test.describe('profile and AI stay in step', () => {
     await fill(page, 'aiDate', '2026-09-01');
     await fill(page, 'pregStatus', 'Confirmed Pregnant');
     await submit(page, 'breedingForm');
-    await expect(page.locator('#breedingListContainer')).toContainText('Lali');
-    await tab(page, 'tabAnimalsBtn');
-    await page.locator('#animalsListContainer [data-open-profile="Lali"]').click();
+    await expect(page.locator('#profileSheet')).toBeVisible();   // back in her profile
+    await expect(page.locator('#animalsSection')).toBeVisible();  // never left the Animals tab
     await expect(page.locator('#profileBody')).toContainText('Confirmed Pregnant');
     await expect(page.locator('#profileBody')).toContainText('1 Sept 2026');
   });
@@ -2316,5 +2315,54 @@ test.describe('farm map', () => {
     await page.locator('#farmMap [data-zone="home"]').evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await page.locator('#zoneCard .zone-open').click();
     await expect(page.locator('#financeSection')).toBeVisible();
+  });
+});
+
+test.describe('AI history in the profile', () => {
+  test('a repeat AI is kept: numbered attempts, repeat count, editing and treatments without leaving the profile', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await tab(page, 'tabMilkersBtn');
+    await page.locator('.fab[data-open-sheet="milkersSheet"]').click();
+    await fill(page, 'milkerTag', 'Rani');
+    await fill(page, 'milkerBreed', 'Sahiwal');
+    await fill(page, 'milkerMorning', '5');
+    await fill(page, 'milkerEvening', '5');
+    await submit(page, 'milkerForm');
+    await tab(page, 'tabAnimalsBtn');
+    const open = () => page.locator('#animalsListContainer [data-open-profile="Rani"]').click();
+    await open();
+    await page.locator('#profileBody [data-profile-action="ai"]').click();
+    await fill(page, 'aiDate', '2026-01-10');
+    await fill(page, 'semenBull', 'Sahiwal HF');
+    await fill(page, 'pregStatus', 'Awaiting PD Check');
+    await submit(page, 'breedingForm');
+    await expect(page.locator('#profileBody .ai-summary')).toContainText('1');
+    // 20 days later she did not take: mark a repeat, which opens the next AI with the same semen
+    await page.locator('#profileBody [data-ai-act^="repeat:"]').click();
+    await expect(page.locator('#breedingSheet')).toBeVisible();
+    await expect(page.locator('#semenBull')).toHaveValue('Sahiwal HF');
+    await fill(page, 'aiDate', '2026-02-01');
+    await fill(page, 'pregStatus', 'Awaiting PD Check');
+    await submit(page, 'breedingForm');
+    await expect(page.locator('#profileBody')).toContainText('#2');
+    await expect(page.locator('#profileBody .ai-summary > div').nth(0)).toContainText('2');
+    await expect(page.locator('#profileBody .ai-summary > div').nth(1)).toContainText('1');
+    await expect(page.locator('#profileBody')).toContainText('Repeat / Not Pregnant');
+    // edit an attempt from the profile
+    await page.locator('#profileBody [data-ai-act^="edit:"]').first().click();
+    await fill(page, 'semenBull', 'Other bull');
+    await submit(page, 'breedingForm');
+    await expect(page.locator('#profileBody')).toContainText('Other bull');
+    // a treatment is added and edited from the profile too
+    await page.locator('#profileBody [data-profile-action="treat"]').click();
+    await fill(page, 'healthMedicine', 'Oxytocin');
+    await submit(page, 'healthForm');
+    await expect(page.locator('#profileBody')).toContainText('Oxytocin');
+    await page.locator('#profileBody [data-health-edit]').first().click();
+    await fill(page, 'healthMedicine', 'Cloprostenol');
+    await submit(page, 'healthForm');
+    await expect(page.locator('#profileBody')).toContainText('Cloprostenol');
+    await expect(page.locator('#animalsSection')).toBeVisible();
   });
 });

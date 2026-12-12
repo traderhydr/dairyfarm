@@ -231,18 +231,45 @@ function profileHtml(p) {
   if (mother && !hero.length) facts.push(mother);
   const notes = (p.record && p.record.notes) || '';
 
-  const ai = p.ai.map((r) => row(
-    `${formatDisplayDate(r.aiDate)} · ${escapeHtml(r.semenBull || 'Bull not noted')}`,
-    escapeHtml(r.pregStatus),
-    [r.pregStatus === 'Calved' ? '' : `Expected calving ${addDays(r.aiDate, gestationDays(speciesOfRecord(state, r)))}`, r.notes ? escapeHtml(r.notes) : ''].filter(Boolean).join(' · '),
-    delBtn('cow', r.id)
-  )).join('');
+  // AI history: oldest first, numbered inside the current cycle (a calving starts a new cycle)
+  const aiAsc = [...p.ai].sort((x, y) => String(x.aiDate).localeCompare(String(y.aiDate)));
+  let cycleStart = 0;
+  aiAsc.forEach((r, i) => { if (r.pregStatus === 'Calved') cycleStart = i + 1; });
+  const cycle = aiAsc.slice(cycleStart);
+  const repeats = cycle.filter((r) => r.pregStatus === 'Repeat / Not Pregnant').length;
+  const numberOf = new Map();
+  let n = 0;
+  aiAsc.forEach((r, i) => { n = i < cycleStart ? 0 : n + 1; numberOf.set(r.id, n); });
+  const aiBtn = (act, id, label, cls = '') => `<button type="button" data-ai-act="${act}:${escapeHtml(id)}" class="text-xs font-semibold px-2 py-1 rounded-lg border border-slate-200 ${cls}">${label}</button>`;
+  const aiRows = [...aiAsc].reverse().map((r) => {
+    const open = r.pregStatus === 'Awaiting PD Check';
+    const actions = [
+      aiBtn('edit', r.id, 'Edit'),
+      open && !p.sold ? aiBtn('preg', r.id, 'Pregnant ✓', 'text-emerald-700') : '',
+      open && !p.sold ? aiBtn('repeat', r.id, 'Not pregnant — repeat', 'text-amber-700') : '',
+      delBtn('cow', r.id)
+    ].filter(Boolean).join(' ');
+    const num = numberOf.get(r.id);
+    return row(
+      `${num ? `<span class="ai-num">#${num}</span> ` : ''}${formatDisplayDate(r.aiDate)} · ${escapeHtml(r.semenBull || 'Bull not noted')}`,
+      escapeHtml(r.pregStatus),
+      [r.pregStatus === 'Calved' || r.pregStatus === 'Repeat / Not Pregnant' ? '' : `Expected calving ${addDays(r.aiDate, gestationDays(speciesOfRecord(state, r)))}`, r.notes ? escapeHtml(r.notes) : ''].filter(Boolean).join(' · '),
+      `<div class="flex flex-wrap justify-end gap-1">${actions}</div>`
+    );
+  }).join('');
+  const aiSummary = p.ai.length ? `
+    <div class="ai-summary">
+      <div><b>${cycle.length}</b><span>AI this cycle</span></div>
+      <div><b>${repeats}</b><span>Repeats</span></div>
+      <div><b>${p.ai.length}</b><span>AI in all</span></div>
+    </div>` : '';
+  const ai = aiSummary + aiRows;
 
   const health = p.health.map((h) => row(
     `${formatDate(h.dateGiven)} · ${escapeHtml(h.type)}`,
     h.cost ? formatCurrency(h.cost) : '',
     [h.disease ? `Disease: ${escapeHtml(h.disease)}` : '', h.medicine ? escapeHtml(h.medicine) : ''].filter(Boolean).join(' · '),
-    delBtn('health', h.id)
+    `<button type="button" data-health-edit="${escapeHtml(h.id)}" class="text-xs font-semibold px-2 py-1 rounded-lg border border-slate-200">Edit</button> ${delBtn('health', h.id)}`
   )).join('');
 
   const calves = p.calves.map((c) => {
@@ -312,16 +339,22 @@ export function openProfile(tag) {
   openSheet('profileSheet');
 }
 
+// sheets opened from a profile (AI, treatment, protocol) bring the farmer back to that profile when they close
+let returnTo = null;
+const RETURN_SHEETS = ['breedingSheet', 'healthSheet', 'protocolStartSheet'];
+
 function startAction(action, p) {
   closeSheets();
   if (action === 'treat') {
-    switchTab('health');
+    returnTo = p.tag;
     openSheet('healthSheet');
     $('healthTarget').value = p.tag;
   } else if (action === 'ai') {
-    switchTab('breeding');
+    returnTo = p.tag;
     openSheet('breedingSheet');
     $('cowTag').value = p.tag;
+    $('aiSpecies').value = p.record && normalizeSpecies(p.record.species) === 'Buffalo' ? 'Buffalo' : 'Cow';
+    $('aiSpecies').dispatchEvent(new Event('change', { bubbles: true }));
   } else if (action === 'edit') {
     const [tab] = HOME[p.kind] || [];
     if (!tab || !p.record) return;
@@ -361,6 +394,14 @@ export function initAnimals() {
   });
   // tapping a part of the farm map zooms into it and shows its card; the card button opens that part of the app
   initFarmMap();
+  // the AI / treatment forms must open from inside a profile on any tab, so they live outside the tab sections
+  ['breedingSheet', 'healthSheet'].forEach((id) => { const el = $(id); if (el) document.body.appendChild(el); });
+  document.addEventListener('sheetclose', (e) => {
+    if (!returnTo || !RETURN_SHEETS.includes(e.detail.id)) return;
+    const tag = returnTo;
+    returnTo = null;
+    setTimeout(() => { if (!document.querySelector('.sheet:not(.hidden)')) openProfile(tag); }, 0);
+  });
   $('herdCard').addEventListener('click', () => switchTab('animals'));
   $('herdCard').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTab('animals'); } });
   $('animalsFilter').addEventListener('change', renderAnimals);
@@ -383,6 +424,34 @@ export function initAnimals() {
     if (addFromProfile) {
       const tag = $('profileBody').querySelector('[data-profile-tag]').getAttribute('data-profile-tag');
       startAdd(addFromProfile.getAttribute('data-profile-add'), tag);
+      return;
+    }
+    const aiAct = e.target.closest('[data-ai-act]');
+    if (aiAct) {
+      const [act, id] = aiAct.getAttribute('data-ai-act').split(':');
+      const rec = state.breedingRecords.find((r) => r.id === id);
+      if (!rec) return;
+      const tag = rec.cowTag;
+      if (act === 'edit') { closeSheets(); returnTo = tag; document.dispatchEvent(new CustomEvent('ai-edit', { detail: { id } })); }
+      else if (act === 'preg') { rec.pregStatus = 'Confirmed Pregnant'; commit('local-keep'); refreshProfile(); showToast('Marked pregnant.'); }
+      else if (act === 'repeat') {
+        rec.pregStatus = 'Repeat / Not Pregnant';
+        commit('local-keep');
+        refreshProfile();
+        showToast('Saved as a repeat. Add the next AI.');
+        const bull = rec.semenBull;
+        closeSheets(); returnTo = tag;
+        openSheet('breedingSheet');
+        $('cowTag').value = tag;
+        $('semenBull').value = bull || '';
+      }
+      return;
+    }
+    const hEdit = e.target.closest('[data-health-edit]');
+    if (hEdit) {
+      const id = hEdit.getAttribute('data-health-edit');
+      const rec = state.healthRecords.find((r) => r.id === id);
+      if (rec) { closeSheets(); returnTo = rec.target; document.dispatchEvent(new CustomEvent('health-edit', { detail: { id } })); }
       return;
     }
     const del = e.target.closest('[data-del-profile]');
