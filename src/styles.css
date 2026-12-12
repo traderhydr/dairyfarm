@@ -1110,3 +1110,35 @@ html[dir="rtl"] .pet-chev { transform: scaleX(-1); }
 [id$="ListContainer"] > div { background: var(--surface); border-color: transparent !important; box-shadow: var(--shadow-2); border-radius: var(--radius-card); }
 [id$="ListContainer"] > div .bg-white.rounded-lg, [id$="ListContainer"] > div .bg-white.rounded-xl { background: var(--surface-2); border-color: transparent; }
 body.dark-mode .quick-tile .quick-ico, body.dark-mode .kpi-card > div:first-child > span { background: var(--surface-2); }
+
+/* ---- Interactive farm map (zoom, chips, detail card, explore) ---- */
+.zone-chips { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.1rem 0 0.25rem; scrollbar-width: none; }
+.zone-chips::-webkit-scrollbar { display: none; }
+.zone-chip { flex: none; padding: 0.5rem 0.9rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-weight: 700; font-size: 0.85rem; transition: background 0.25s, color 0.25s, transform 0.2s; }
+.zone-chip.active { background: #1c2a21; color: #fff; border-color: #1c2a21; }
+.zone-chip:active { transform: scale(0.95); }
+body.dark-mode .zone-chip.active { background: var(--primary); border-color: var(--primary); }
+.farm-map.zoomed .zone-pill { opacity: 0; transition: opacity 0.3s; }
+.zone-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1rem; box-shadow: var(--shadow-2); display: grid; gap: 0.8rem; }
+.zone-card-in { animation: zoneUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes zoneUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.zone-card-head { display: flex; align-items: center; gap: 0.7rem; font-size: 1.1rem; }
+.zone-card-ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.9rem; background: var(--surface-2); font-size: 1.4rem; }
+.zone-stats { display: flex; gap: 0.6rem; }
+.zone-stats > div { flex: 1; background: var(--surface-2); border-radius: 0.9rem; padding: 0.6rem 0.7rem; display: grid; }
+.zone-stats b { font-size: 1.25rem; }
+.zone-stats span { font-size: 0.75rem; color: var(--text-muted, var(--text)); opacity: 0.75; }
+.zone-open { width: 100%; padding: 0.85rem; border-radius: 1rem; background: var(--primary); color: #fff; font-weight: 800; }
+.explore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.explore-card { display: flex; align-items: center; gap: 0.7rem; padding: 0.9rem; border-radius: 1.1rem; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-2); text-align: start; color: var(--text); animation: zoneUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 70ms); transition: transform 0.2s; }
+.explore-card:active { transform: scale(0.96); }
+.explore-ico { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 0.8rem; background: var(--surface-2); font-size: 1.25rem; }
+/* staggered entrance of list cards and category tiles */
+.cat-tile, [id$="ListContainer"] > div { animation: zoneUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.cat-tile:nth-child(2), [id$="ListContainer"] > div:nth-child(2) { animation-delay: 60ms; }
+.cat-tile:nth-child(3), [id$="ListContainer"] > div:nth-child(3) { animation-delay: 120ms; }
+.cat-tile:nth-child(4), [id$="ListContainer"] > div:nth-child(4) { animation-delay: 180ms; }
+.cat-tile:nth-child(n+5), [id$="ListContainer"] > div:nth-child(n+5) { animation-delay: 240ms; }
+.cat-tile { transition: transform 0.2s, box-shadow 0.2s; }
+.cat-tile:active { transform: scale(0.94); }
+@media (prefers-reduced-motion: reduce) { .zone-card-in, .explore-card, .cat-tile, [id$="ListContainer"] > div { animation: none; } }

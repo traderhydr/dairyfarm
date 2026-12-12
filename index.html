@@ -1989,6 +1989,7 @@
           <h2 id="farmMapTitle">My Farm</h2>
           <p id="farmMapSub" class="map-sub"></p>
         </div>
+        <div id="zoneChips" class="zone-chips" role="tablist" aria-label="Farm areas"></div>
         <div class="farm-map" id="farmMap">
           <svg viewBox="0 0 400 340" role="group" aria-label="Farm map" focusable="false">
             <defs>
@@ -2047,7 +2048,12 @@
             </g>
           </svg>
         </div>
-        <p class="map-hint"><span aria-hidden="true">👆</span> Tap an area to explore</p>
+        <p class="map-hint" id="mapHint"><span aria-hidden="true">👆</span> Tap an area to explore</p>
+        <div id="zoneCard" class="zone-card hidden" aria-live="polite"></div>
+        <div>
+          <h3 class="section-h">Explore</h3>
+          <div id="exploreGrid" class="explore-grid"></div>
+        </div>
         <div>
           <h3 class="section-h">Categories</h3>
           <div id="animalCategories" class="cat-grid" role="group" aria-label="Categories"></div>

@@ -13,6 +13,7 @@ import { breedingSectionHtml } from './protocols.js';
 import { switchTab } from '../ui/tabs.js';
 import { setMode } from '../ui/mode.js';
 import { farmProfile } from './farm.js';
+import { prefersReducedMotion } from '../ui/motion.js';
 
 const $ = (id) => document.getElementById(id);
 const KIND = { milker: 'Milker', wachi: 'Wachi', goat: 'Goat / Sheep', horse: 'Horse', other: 'Animal' };
@@ -358,19 +359,8 @@ export function initAnimals() {
     category = t.getAttribute('data-category');
     renderAnimals();
   });
-  // tapping a part of the farm map opens that part of the app
-  const goZone = (zone) => {
-    if (zone === 'home') switchTab('finance');
-    else if (zone === 'crops' || zone === 'lands') { setMode('crops'); switchTab(zone); }
-    else if (zone === 'animals') $('animalCategories').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else if (zone === 'milk') switchTab('milkers');
-    else if (zone === 'feed') switchTab('wanda');
-  };
-  $('farmMap').addEventListener('click', (e) => { const z = e.target.closest('[data-zone]'); if (z) goZone(z.getAttribute('data-zone')); });
-  $('farmMap').addEventListener('keydown', (e) => {
-    const z = e.target.closest && e.target.closest('[data-zone]');
-    if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goZone(z.getAttribute('data-zone')); }
-  });
+  // tapping a part of the farm map zooms into it and shows its card; the card button opens that part of the app
+  initFarmMap();
   $('herdCard').addEventListener('click', () => switchTab('animals'));
   $('herdCard').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTab('animals'); } });
   $('animalsFilter').addEventListener('change', renderAnimals);
@@ -428,5 +418,108 @@ export function initAnimals() {
       const tag = $('profileBody').querySelector('[data-profile-tag]').getAttribute('data-profile-tag');
       startAction(action.getAttribute('data-profile-action'), buildProfile(tag, state));
     }
+  });
+}
+
+// ---- Interactive farm map: chips, zoom, detail card, Explore tiles --------------------------------
+const FULL = [0, 0, 400, 340];
+const ZONES = [
+  { key: 'home', label: 'Cashbook', icon: '🏡', box: [10, 10, 124, 100], go: () => switchTab('finance'), open: 'Open cashbook' },
+  { key: 'crops', label: 'Crops', icon: '🌽', box: [146, 10, 244, 210], go: () => { setMode('crops'); switchTab('crops'); }, open: 'Open crops' },
+  { key: 'lands', label: 'Land', icon: '🌱', box: [10, 126, 124, 94], go: () => { setMode('crops'); switchTab('lands'); }, open: 'Open land' },
+  { key: 'animals', label: 'Animals', icon: '🐄', box: [10, 236, 252, 96], go: () => { zoomTo('all'); $('animalCategories').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, open: 'Open livestock' },
+  { key: 'milk', label: 'Milk', icon: '🥛', box: [270, 236, 122, 46], go: () => switchTab('milkers'), open: 'Open milk' },
+  { key: 'feed', label: 'Feed', icon: '🌾', box: [270, 288, 122, 44], go: () => switchTab('wanda'), open: 'Open feed' }
+];
+let currentZone = 'all';
+let zoomFrame = 0;
+let viewNow = [...FULL];
+
+function fitBox([x, y, w, h]) {
+  const pad = 14;
+  let W = w + pad * 2, H = h + pad * 2;
+  const ratio = FULL[2] / FULL[3];
+  if (W / H < ratio) W = H * ratio; else H = W / ratio;
+  W = Math.min(W, FULL[2]); H = Math.min(H, FULL[3]);
+  const cx = x + w / 2, cy = y + h / 2;
+  return [Math.max(0, Math.min(FULL[2] - W, cx - W / 2)), Math.max(0, Math.min(FULL[3] - H, cy - H / 2)), W, H];
+}
+
+function animateView(to) {
+  const svg = $('farmMap').querySelector('svg');
+  cancelAnimationFrame(zoomFrame);
+  const set = (v) => { viewNow = v; svg.setAttribute('viewBox', v.map((n) => +n.toFixed(2)).join(' ')); };
+  if (prefersReducedMotion()) { set(to); return; }
+  const from = [...viewNow];
+  const t0 = performance.now();
+  const dur = 650;
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / dur);
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    set(from.map((f, i) => f + (to[i] - f) * e));
+    if (k < 1) zoomFrame = requestAnimationFrame(step);
+  };
+  zoomFrame = requestAnimationFrame(step);
+}
+
+function zoneStats(key) {
+  const c = herdCounts(state);
+  if (key === 'animals') return [['Animals', c.total], ['Milkers', c.milkers ?? c.cows ?? 0], ['Heifers', c.wachi ?? c.heifers ?? 0]];
+  if (key === 'milk') return [['Milkers', c.milkers ?? c.cows ?? 0], ['Milk buyers', state.doodhi?.length || 0]];
+  if (key === 'crops') return [['Crops', state.crops?.length || 0]];
+  if (key === 'lands') return [['Plots', state.lands?.length || 0]];
+  return [];
+}
+
+function renderZoneCard(key) {
+  const card = $('zoneCard');
+  const hint = $('mapHint');
+  if (key === 'all') { card.classList.add('hidden'); hint.classList.remove('hidden'); return; }
+  const z = ZONES.find((x) => x.key === key);
+  const stats = zoneStats(key);
+  card.innerHTML = `
+    <div class="zone-card-head"><span class="zone-card-ico" aria-hidden="true">${z.icon}</span><b>${z.label}</b></div>
+    ${stats.length ? `<div class="zone-stats">${stats.map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
+    <button type="button" class="btn-primary zone-open" data-open="${z.key}">${z.open} →</button>`;
+  hint.classList.add('hidden');
+  card.classList.remove('hidden');
+  card.classList.remove('zone-card-in'); void card.offsetWidth; card.classList.add('zone-card-in');
+}
+
+function zoomTo(key) {
+  currentZone = key;
+  const z = ZONES.find((x) => x.key === key);
+  animateView(z ? fitBox(z.box) : FULL);
+  $('farmMap').classList.toggle('zoomed', Boolean(z));
+  renderZoneCard(key);
+  document.querySelectorAll('#zoneChips .zone-chip').forEach((b) => {
+    const on = b.dataset.zone === key;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+    if (on) b.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  });
+}
+
+function initFarmMap() {
+  const chips = [{ key: 'all', label: 'Overview', icon: '🗺️' }, ...ZONES];
+  $('zoneChips').innerHTML = chips.map((c) => `<button type="button" role="tab" class="zone-chip${c.key === 'all' ? ' active' : ''}" data-zone="${c.key}" aria-selected="${c.key === 'all'}"><span aria-hidden="true">${c.icon}</span> ${c.label}</button>`).join('');
+  const explore = [
+    ['🌱', 'My Crops', () => { setMode('crops'); switchTab('crops'); }],
+    ['🐄', 'Livestock', () => { zoomTo('animals'); $('animalCategories').scrollIntoView({ behavior: 'smooth', block: 'start' }); }],
+    ['🥛', 'Milk', () => switchTab('milkers')],
+    ['🌾', 'Feed', () => switchTab('wanda')]
+  ];
+  $('exploreGrid').innerHTML = explore.map(([i, l], n) => `<button type="button" class="explore-card" data-n="${n}" style="--i:${n}"><span class="explore-ico" aria-hidden="true">${i}</span><b>${l}</b></button>`).join('');
+  $('exploreGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) explore[Number(b.dataset.n)][2](); });
+  $('zoneChips').addEventListener('click', (e) => { const b = e.target.closest('[data-zone]'); if (b) zoomTo(b.dataset.zone); });
+  const pick = (el) => { const k = el.getAttribute('data-zone'); zoomTo(currentZone === k ? 'all' : k); };
+  $('farmMap').addEventListener('click', (e) => { const z = e.target.closest('[data-zone]'); if (z) pick(z); });
+  $('farmMap').addEventListener('keydown', (e) => {
+    const z = e.target.closest && e.target.closest('[data-zone]');
+    if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(z); }
+  });
+  $('zoneCard').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-open]');
+    if (b) ZONES.find((x) => x.key === b.dataset.open)?.go();
   });
 }
