@@ -118,7 +118,7 @@ function renderCategories() {
   $('farmMapTitle').textContent = p.farmName || 'My Farm';
   $('farmMapSub').textContent = `${c.total} animals`;
   $('farmOverview').innerHTML = overviewHtml();
-  $('homeHealth').innerHTML = healthRingHtml() + weatherHtml();
+  $('homeHealth').innerHTML = healthRingHtml(undefined, true) + weatherHtml(true);
   document.querySelectorAll('.farm-map [data-zone="home"] text').forEach((t) => { t.textContent = 'Accounts'; });
 }
 

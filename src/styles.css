@@ -1199,3 +1199,21 @@ body.dark-mode .weather-tip { background: rgba(255,255,255,0.08); }
 .weather-days i { font-style: normal; font-size: 1.2rem; } .weather-days small { opacity: 0.65; }
 .weather-empty { grid-template-columns: auto 1fr; align-items: center; }
 .weather-empty p { font-size: 0.85rem; font-weight: 600; }
+
+/* ---- Home: Farm Health + Weather side by side, overlapping the hero (as in the design) ---- */
+#homeHealth { grid-template-columns: 1fr 1fr; margin-top: -3rem; position: relative; z-index: 2; padding: 0 0.25rem; }
+#homeHealth:empty { display: none; }
+.health-mini { padding: 0.8rem 0.7rem; gap: 0.6rem; border-radius: 1.2rem; }
+.health-mini .health-ring { width: 3.5rem; height: 3.5rem; }
+.health-mini .health-ring::before { inset: 0.35rem; }
+.health-mini .health-ring b { font-size: 0.8rem; }
+.health-mini .health-text b { font-size: 1rem; }
+.health-mini .health-note { font-size: 0.7rem; }
+.health-mini .health-k { font-size: 0.68rem; }
+.weather-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 1.2rem; padding: 0.8rem 0.9rem; box-shadow: var(--shadow-2); display: grid; gap: 0.55rem; color: var(--text); align-content: center; }
+.wm-top { display: flex; align-items: center; gap: 0.6rem; }
+.wm-ico { font-size: 1.9rem; line-height: 1; }
+.wm-top > div { display: grid; } .wm-top b { font-size: 1.35rem; line-height: 1.1; } .wm-top span { font-size: 0.78rem; opacity: 0.7; }
+.wm-meta { display: flex; gap: 0.9rem; font-size: 0.78rem; font-weight: 700; } .wm-meta i { font-style: normal; font-size: 0.85rem; }
+.weather-mini-empty { grid-auto-flow: column; justify-content: start; align-items: center; gap: 0.5rem; }
+.wm-msg { font-size: 0.8rem; font-weight: 700; }

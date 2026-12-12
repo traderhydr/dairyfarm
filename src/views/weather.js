@@ -46,12 +46,18 @@ export async function ensureWeather() {
 
 const dayName = (iso, i) => (i === 0 ? 'Today' : new Date(iso + 'T12:00:00').toLocaleDateString('en', { weekday: 'short' }));
 
-export function weatherHtml() {
+export function weatherHtml(compact = false) {
   ensureWeather();
   const c = current;
   if (c.status === 'ok') {
     const w = c.data;
     const d = describeCode(w.code);
+    if (compact) {
+      return `<div class="weather-mini" data-weather>
+        <div class="wm-top"><span class="wm-ico" aria-hidden="true">${d.emoji}</span><div><b>${w.temp}°C</b><span>${d.label}</span></div></div>
+        <div class="wm-meta"><span><i aria-hidden="true">🌧️</i> ${w.rainChance}%</span><span><i aria-hidden="true">💧</i> ${w.humidity}%</span></div>
+      </div>`;
+    }
     return `<div class="weather-card" data-weather>
       <div class="weather-top"><span class="weather-ico" aria-hidden="true">${d.emoji}</span>
         <div><b class="weather-temp">${w.temp}°C</b><span class="weather-label">${d.label}</span></div>
@@ -64,5 +70,6 @@ export function weatherHtml() {
   const msg = c.status === 'noplace' ? 'Add your village in Farm Profile to see the weather.'
     : c.status === 'notfound' ? `Could not find "${escapeHtml(c.place || '')}". Try the nearest city in Farm Profile.`
       : c.status === 'offline' ? 'Weather needs internet. It will show when you are online.' : 'Loading weather…';
+  if (compact) return `<div class="weather-mini weather-mini-empty" data-weather><span class="wm-ico" aria-hidden="true">⛅</span><span class="wm-msg">${c.status === 'noplace' ? 'Add your village' : c.status === 'loading' ? 'Loading…' : 'Weather offline'}</span></div>`;
   return `<div class="weather-card weather-empty" data-weather><span class="weather-ico" aria-hidden="true">⛅</span><p>${msg}</p></div>`;
 }
