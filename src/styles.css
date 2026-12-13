@@ -373,12 +373,16 @@ details.insights > summary::-webkit-details-marker { display: none; }
 details.insights[open] > summary { border-bottom: 1px solid var(--border); }
 
 /* overview + reminders belong on the Cashbook (home) tab only */
+body:not([data-tab="finance"]) #homeHealth,
+body:not([data-tab="finance"]) #quickStats,
 body:not([data-tab="finance"]) #herdCard,
 body:not([data-tab="finance"]) #quickActions,
 body:not([data-tab="finance"]) #farmCard,
 body:not([data-tab="finance"]) #overviewSection,
 body:not([data-tab="finance"]) #farmAlertsSection { display: none; }
 /* an open ledger replaces the all-ledgers overview and reminders */
+body.ledger-open #homeHealth,
+body.ledger-open #quickStats,
 body.ledger-open #herdCard,
 body.ledger-open #quickActions,
 body.ledger-open #farmCard,
@@ -1284,3 +1288,4 @@ body.dark-mode .ev-overdue .ev-when { background: #4a1f1b; color: #ffb4ab; } bod
 .app-header { display: contents; }
 .app-header > .top-sticky { width: 100%; position: sticky; top: 0; z-index: 30; background: var(--header); color: var(--header-text); padding-top: env(safe-area-inset-top, 0px); }
 .mode-bar { padding-top: 0.15rem; }
+html { scroll-padding-top: calc(3.75rem + env(safe-area-inset-top, 0px)); scroll-padding-bottom: 6rem; }
