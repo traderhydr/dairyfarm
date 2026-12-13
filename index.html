@@ -578,6 +578,11 @@
         <span>Animals</span>
         <span id="animalsTabBadge" class="nav-badge">0</span>
       </button>
+      <button id="tabOverviewBtn" type="button" class="nav-item">
+        <span class="nav-ico" aria-hidden="true">🗓️</span>
+        <span>Overview</span>
+        <span id="overviewTabBadge" class="nav-badge">0</span>
+      </button>
       <button id="tabWandaBtn" type="button" class="nav-item">
         <span class="nav-ico" aria-hidden="true">🌽</span>
         <span>Feed</span>
@@ -930,6 +935,12 @@
     </section>
 
     <!-- TAB 3: MONTHLY WANDA & INSTALLMENTS -->
+    <!-- OVERVIEW: what is coming up for cows and crops -->
+    <section id="overviewTabSection" class="hidden grid-cols-1 gap-4">
+      <div class="map-head"><h2>Overview</h2><p class="map-sub">What is coming up next</p></div>
+      <div id="overviewTabBody" class="space-y-4"></div>
+    </section>
+
     <section id="wandaSection" class="hidden grid-cols-1 gap-4">
       <!-- Form Card: Add Monthly Feed Stock -->
       <!-- Add form (slide-up sheet) -->
@@ -964,6 +975,11 @@
               <label for="wandaRatePerBag" class="block text-xs font-semibold text-slate-700 mb-1">Rate per Bag (Rs.)</label>
               <input id="wandaRatePerBag" type="number" min="1" step="any" placeholder="e.g. 4100" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
+          </div>
+
+          <div>
+            <label for="wandaPerDay" class="block text-xs font-semibold text-slate-700 mb-1">Bags used per day (optional, warns before the feed finishes)</label>
+            <input id="wandaPerDay" type="number" min="0" step="any" placeholder="e.g. 1" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
 
           <!-- Auto Bill Preview -->
@@ -2255,6 +2271,32 @@
           </div>
           <p class="text-xs text-slate-500">She leaves the herd list and counts. Her record stays and you can undo this from her profile.</p>
           <button type="submit" class="btn-primary w-full">Save as died</button>
+        </form>
+      </div>
+    </div>
+    <div id="reminderSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="reminderSheetTitle">
+      <div class="sheet-backdrop" data-close-sheet></div>
+      <div class="sheet-panel">
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <h2 id="reminderSheetTitle" class="text-base font-bold text-slate-900 pr-16">New reminder</h2>
+        <form id="reminderForm" class="mt-4 space-y-3.5">
+          <div>
+            <label for="reminderSection" class="block text-xs font-semibold text-slate-700 mb-1">For</label>
+            <select id="reminderSection" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"><option value="cow">Cows</option><option value="crop">Crops</option></select>
+          </div>
+          <div>
+            <label for="reminderTitle" class="block text-xs font-semibold text-slate-700 mb-1">What to remember</label>
+            <input id="reminderTitle" type="text" required maxlength="80" placeholder="e.g. Call the doctor for Rani" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="reminderDate" class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+            <input id="reminderDate" type="date" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="reminderNote" class="block text-xs font-semibold text-slate-700 mb-1">Note (optional)</label>
+            <input id="reminderNote" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <button type="submit" class="btn-primary w-full">Save reminder</button>
         </form>
       </div>
     </div>

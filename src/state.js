@@ -19,7 +19,8 @@ const STORAGE_KEYS = {
   crops: 'dairy_farm_v1_crops',
   farmProfile: 'dairy_farm_v1_farm',
   protocols: 'dairy_farm_v1_protocols',
-  deaths: 'dairy_farm_v1_deaths'
+  deaths: 'dairy_farm_v1_deaths',
+  reminders: 'dairy_farm_v1_reminders'
 };
 
 export const COLLECTIONS = Object.keys(STORAGE_KEYS);

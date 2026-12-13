@@ -35,6 +35,7 @@ import { initHealth, renderHealth } from './views/health.js';
 import { initMilkers, renderMilkers } from './views/milkers.js';
 import { initSales, renderSales } from './views/sales.js';
 import { initSavings, renderSavings } from './views/savings.js';
+import { initOverviewTab, renderOverviewTab } from './views/overview-tab.js';
 import { initSplash } from './ui/splash.js';
 import { renderSummary } from './views/summary.js';
 import { renderTrends } from './views/trends.js';
@@ -47,6 +48,7 @@ function renderAll() {
   renderAlerts();
   renderLedgers();
   renderAnimals();
+  renderOverviewTab();
   renderTransactions();
   renderProfit();
   renderExpenseBreakdown();
@@ -93,6 +95,7 @@ function boot() {
   initLedgers();
   initProfit();
   initSplash();
+  initOverviewTab();
   initAnimals();
   initAlerts();
   initBreeding();

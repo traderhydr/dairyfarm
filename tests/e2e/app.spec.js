@@ -170,7 +170,7 @@ test.describe('layout', () => {
 
   test('bottom navigation has short labels and More opens the menu', async ({ page }) => {
     const labels = await page.locator('nav[aria-label="Farm Modules"] .nav-item span:not(.nav-badge):not(.nav-ico)').allTextContents();
-    expect(labels).toEqual(['Cashbook', 'Animals', 'Feed', 'More']);
+    expect(labels).toEqual(['Cashbook', 'Animals', 'Overview', 'Feed', 'More']);
     await page.locator('#openMoreBtn').click();
     await expect(page.locator('#sideMenuDrawer')).not.toHaveClass(/-translate-x-full/);
     await page.locator('#tabWachiBtn').click();
@@ -204,7 +204,7 @@ test.describe('layout', () => {
 
   test('no horizontal scrolling on a phone', async ({ page }) => {
     await loadSample(page);
-    for (const id of ['tabFinanceBtn', 'tabAnimalsBtn', 'tabBreedingBtn', 'tabWandaBtn']) {
+    for (const id of ['tabFinanceBtn', 'tabAnimalsBtn', 'tabBreedingBtn', 'tabOverviewBtn', 'tabWandaBtn']) {
       await tab(page, id);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, id).toBeLessThanOrEqual(0);
@@ -1861,7 +1861,7 @@ test.describe('easy to use for every farmer', () => {
   });
 
   test('every menu item and nav button has a picture', async ({ page }) => {
-    await expect(page.locator('#farmNav .nav-ico')).toHaveCount(3);
+    await expect(page.locator('#farmNav .nav-ico')).toHaveCount(4);
     await expect(page.locator('#sideMenuDrawer .drawer-ico')).toHaveCount(9);
     await expect(page.locator('#overviewSection .kpi-ico')).toHaveCount(6);
     await tab(page, 'tabWandaBtn');
@@ -2281,8 +2281,8 @@ test.describe('swipe between tabs', () => {
     await swipe(page, 300, 100);
     await expect(page.locator('#animalsSection')).toBeVisible();
     await swipe(page, 300, 100, '#animalsSection');
-    await expect(page.locator('#wandaSection')).toBeVisible();
-    await swipe(page, 100, 300, '#wandaSection');
+    await expect(page.locator('#overviewTabSection')).toBeVisible();
+    await swipe(page, 100, 300, '#overviewTabSection');
     await expect(page.locator('#animalsSection')).toBeVisible();
     await swipe(page, 100, 300, '#animalsSection');
     await swipe(page, 100, 300, '#financeSection');                       // already first: stays
@@ -2466,5 +2466,40 @@ test.describe('opening screen', () => {
     await page.goto('/?splash=1');
     await page.locator('#splash').click();
     await expect(page.locator('#splash')).toHaveCount(0, { timeout: 3000 });
+  });
+});
+
+test.describe('overview tab', () => {
+  test('lists a calving, a sick cow, low feed and a crop timetable, and keeps manual reminders', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await page.evaluate(() => {
+      const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+      const set = (k, v) => localStorage.setItem('dairy_farm_v1_' + k, JSON.stringify(v));
+      set('milkers', [{ id: 'm1', tag: 'Rani', breed: 'Sahiwal', species: 'Cow', morningMilk: 5, eveningMilk: 4 }]);
+      set('breeding', [{ id: 'b1', cowTag: 'Rani', species: 'Cow', aiDate: d(-278), pregStatus: 'Confirmed Pregnant', semenBull: 'X' }]);
+      set('health', [{ id: 'h1', target: 'Rani', type: 'Mastitis', dateGiven: d(-1), disease: 'Mastitis', medicine: 'Antibiotic', intervalDays: 7 }]);
+      set('wanda', [{ id: 'w1', monthLabel: 'Stock', purchaseDate: d(-27), bags: 30, bagsPerDay: 1, installments: [] }]);
+      set('crops', [{ id: 'c1', crop: 'Cotton', area: 2, areaUnit: 'Acre', sowingDate: d(-20), status: 'Growing', costs: [], harvests: [] }]);
+    });
+    await page.reload();
+    await tab(page, 'tabOverviewBtn');
+    await expect(page.locator('#overviewTabSection')).toBeVisible();
+    const cows = page.locator('#overviewTabBody .ov-sec').first();
+    await expect(cows).toContainText('Rani will calve');
+    await expect(cows).toContainText('Rani is sick');
+    await expect(cows).toContainText('Feed is about to finish');
+    const crops = page.locator('#overviewTabBody .ov-sec').nth(1);
+    await expect(crops).toContainText('Day 20');
+    await expect(crops).toContainText('Cotton: next water');
+    await expect(crops).toContainText('Cotton: next fertiliser');
+    // a manual reminder
+    await page.locator('[data-add-reminder="crop"]').click();
+    await fill(page, 'reminderTitle', 'Spray the cotton');
+    await submit(page, 'reminderForm');
+    await expect(crops).toContainText('Spray the cotton');
+    await page.locator('[data-rem-done]').click();
+    await expect(crops).not.toContainText('Spray the cotton');
   });
 });

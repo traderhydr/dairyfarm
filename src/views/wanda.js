@@ -172,6 +172,7 @@ export function initWanda() {
     const purchaseDate = document.getElementById('wandaPurchaseDate').value;
     const supplier = document.getElementById('wandaSupplier').value.trim();
     const bags = parseInt(document.getElementById('wandaBags').value, 10);
+    const bagsPerDay = parseFloat(document.getElementById('wandaPerDay').value) || 0;
     const ratePerBag = parseFloat(document.getElementById('wandaRatePerBag').value);
     const initialPaid = parseFloat(document.getElementById('wandaInitialPaid').value) || 0;
     const syncAdvance = document.getElementById('wandaSyncAdvance').checked;
@@ -182,7 +183,7 @@ export function initWanda() {
 
     const existing = editor.find(state.wandaBatches);
     if (existing) {
-      Object.assign(existing, { monthLabel, purchaseDate, supplier, bags, ratePerBag, totalBill });
+      Object.assign(existing, { monthLabel, purchaseDate, supplier, bags, ratePerBag, totalBill, bagsPerDay });
       commit();
       showToast('Feed stock updated. Payments and Cashbook entries are unchanged.');
       return;
@@ -218,6 +219,7 @@ export function initWanda() {
       bags,
       ratePerBag,
       totalBill,
+      bagsPerDay,
       installments
     });
 
@@ -226,6 +228,7 @@ export function initWanda() {
     document.getElementById('wandaSupplier').value = '';
     document.getElementById('wandaBags').value = '';
     document.getElementById('wandaRatePerBag').value = '';
+    document.getElementById('wandaPerDay').value = '';
     document.getElementById('wandaInitialPaid').value = '0';
     updateWandaFormPreview();
     showToast('Monthly Feed stock added!');
@@ -279,7 +282,7 @@ export function initWanda() {
       if (batch) {
         editor.begin(batch.id, () => {
           setField('wandaMonth', batch.monthLabel); setField('wandaPurchaseDate', batch.purchaseDate);
-          setField('wandaSupplier', batch.supplier); setField('wandaBags', batch.bags); setField('wandaRatePerBag', batch.ratePerBag);
+          setField('wandaSupplier', batch.supplier); setField('wandaBags', batch.bags); setField('wandaRatePerBag', batch.ratePerBag); setField('wandaPerDay', batch.bagsPerDay || '');
           updateWandaFormPreview();
         });
       }

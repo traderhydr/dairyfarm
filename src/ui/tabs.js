@@ -6,6 +6,7 @@ const SECTIONS = {
   finance: { section: 'financeSection', button: 'tabFinanceBtn', style: 'nav' },
   animals: { section: 'animalsSection', button: 'tabAnimalsBtn', style: 'nav' },
   breeding: { section: 'breedingSection', button: 'tabBreedingBtn', style: 'drawer', title: 'Cow AI' },
+  overview: { section: 'overviewTabSection', button: 'tabOverviewBtn', style: 'nav' },
   wanda: { section: 'wandaSection', button: 'tabWandaBtn', style: 'nav' },
   wachi: { section: 'wachiSection', button: 'tabWachiBtn', style: 'drawer', title: 'Wachi (Heifers)' },
   health: { section: 'healthSection', button: 'tabHealthBtn', style: 'drawer', title: 'Vaccination & Deworming' },
