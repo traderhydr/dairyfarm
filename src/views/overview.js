@@ -15,11 +15,11 @@ export const monthTotals = () => {
 export function healthRingHtml(h = farmHealth(state), mini = false) {
   const pct = h.percent === null ? 0 : h.percent;
   return `
-    <div class="health-card health-${h.tone}${mini ? ' health-mini' : ''}" data-farm-health>
+    <div class="health-card health-${h.tone}${mini ? ' health-mini' : ''}" data-farm-health role="button" tabindex="0" aria-label="Farm health: tap to see which animals need attention">
       <div class="health-ring" role="img" aria-label="Farm health ${h.percent === null ? 'not available' : h.percent + ' percent'}" style="--pct:${pct}">
         <b>${h.percent === null ? '—' : h.percent + '%'}</b>
       </div>
-      <div class="health-text"><span class="health-k">Farm Health</span><b>${h.label}</b><span class="health-note">${escapeHtml(h.note)}</span></div>
+      <div class="health-text"><span class="health-k">Farm Health</span><b>${h.label}</b><span class="health-note">${escapeHtml(h.note)}</span><span class="health-more">Details ›</span></div>
     </div>`;
 }
 

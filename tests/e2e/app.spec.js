@@ -2503,3 +2503,26 @@ test.describe('overview tab', () => {
     await expect(crops).not.toContainText('Spray the cotton');
   });
 });
+
+test.describe('farm health details', () => {
+  test('tapping the Farm Health card lists the animals that need attention and opens their profile', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await page.evaluate(() => {
+      const t = new Date(); const d = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+      const set = (k, v) => localStorage.setItem('dairy_farm_v1_' + k, JSON.stringify(v));
+      set('milkers', [{ id: 'm1', tag: 'Rani', breed: 'Sahiwal', species: 'Cow', morningMilk: 5, eveningMilk: 4 }, { id: 'm2', tag: 'Gori', breed: 'HF', species: 'Cow', morningMilk: 5, eveningMilk: 4 }]);
+      set('health', [{ id: 'h1', target: 'Gori', type: 'Mastitis', dateGiven: d, disease: 'Mastitis', medicine: 'Antibiotic' }]);
+    });
+    await page.reload();
+    await page.locator('#homeHealth [data-farm-health]').click();
+    await expect(page.locator('#farmHealthSheet')).toBeVisible();
+    await expect(page.locator('#farmHealthBody')).toContainText('Gori');
+    await expect(page.locator('#farmHealthBody')).toContainText('Mastitis');
+    await expect(page.locator('#farmHealthBody')).not.toContainText('Rani');
+    await page.locator('#farmHealthBody [data-open-profile="Gori"]').click();
+    await expect(page.locator('#profileSheet')).toBeVisible();
+    await expect(page.locator('#profileBody')).toContainText('Gori');
+  });
+});

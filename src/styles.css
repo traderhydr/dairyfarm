@@ -1014,7 +1014,7 @@ body { background: var(--bg); }
 .app-header { background: var(--header); border-bottom: none; }
 
 /* hero: illustrated farm scene with the greeting on top */
-.farm-card.farm-hero { position: relative; display: block; padding: 0; height: 12.5rem; overflow: hidden; border: none; border-radius: 1.6rem; box-shadow: var(--shadow-2); background: #cfe9d9; }
+.farm-card.farm-hero { position: relative; display: block; padding: 0; height: 15.5rem; overflow: hidden; border: none; border-radius: 1.6rem; box-shadow: var(--shadow-2); background: #cfe9d9; }
 .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-top { position: relative; display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem 1rem 0; }
 .farm-hero .farm-avatar { width: 3.1rem; height: 3.1rem; border: 3px solid #fff; background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
@@ -1271,3 +1271,11 @@ body.dark-mode .ev-overdue .ev-when { background: #4a1f1b; color: #ffb4ab; } bod
 .age-card { flex: none; min-width: 8.5rem; background: var(--surface-2); border-radius: 1rem; padding: 0.7rem; display: grid; gap: 0.1rem; color: var(--text); } .age-card b { font-size: 0.9rem; } .age-card span { font-size: 1.15rem; font-weight: 800; color: var(--primary); } .age-card i { font-style: normal; font-size: 0.7rem; opacity: 0.7; }
 #overviewTabBadge { position: absolute; top: 0.2rem; inset-inline-end: 22%; min-width: 1.1rem; height: 1.1rem; border-radius: 999px; background: #d94a3d; color: #fff; font-size: 0.65rem; font-weight: 800; align-items: center; justify-content: center; padding: 0 0.25rem; }
 #overviewTabBadge.has-urgent { display: inline-flex; }
+
+.health-card[data-farm-health] { cursor: pointer; transition: transform 0.2s; }
+.health-card[data-farm-health]:active { transform: scale(0.97); }
+.health-more { font-size: 0.7rem; font-weight: 800; color: var(--primary); margin-top: 0.15rem; }
+.hh-list { display: grid; gap: 0.5rem; }
+.hh-item { display: flex; align-items: center; gap: 0.7rem; width: 100%; text-align: start; background: var(--surface-2); border-radius: 1rem; padding: 0.7rem 0.8rem; color: var(--text); }
+.hh-item b { display: block; font-size: 0.95rem; } .hh-item span { font-size: 0.8rem; opacity: 0.75; } .hh-item i { margin-inline-start: auto; font-style: normal; font-size: 1.2rem; opacity: 0.5; }
+.hh-ok { text-align: center; padding: 1rem; font-weight: 700; color: var(--text); }

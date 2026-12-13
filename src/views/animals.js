@@ -426,6 +426,21 @@ export function initAnimals() {
   // tapping a part of the farm map zooms into it and shows its card; the card button opens that part of the app
   initFarmMap();
   document.addEventListener('weather-updated', renderAnimals);
+  document.body.appendChild($('farmHealthSheet'));
+  const showHealth = () => {
+    const h = farmHealth(state);
+    $('farmHealthBody').innerHTML = `${healthRingHtml(h).replace(' data-farm-health', '')}
+      ${h.issues.length ? `<p class="text-xs font-semibold text-slate-500">${h.issues.length === 1 ? 'This animal needs attention' : 'These animals need attention'} (tap to open her profile)</p>
+        <div class="hh-list">${h.issues.map((i) => `<button type="button" class="hh-item" data-open-profile="${escapeHtml(i.tag)}"><span aria-hidden="true">\u26A0\uFE0F</span><div><b>${escapeHtml(i.tag)}</b><span>${escapeHtml(i.text)}</span></div><i aria-hidden="true">&rsaquo;</i></button>`).join('')}</div>`
+        : `<p class="hh-ok">${h.percent === null ? 'Add animals to see their health.' : 'All animals are fine. Nothing needs attention.'}</p>`}
+      ${h.recentDeaths ? `<p class="text-xs text-slate-500">${h.recentDeaths} ${h.recentDeaths === 1 ? 'animal' : 'animals'} died in the last 90 days, which lowers the score.</p>` : ''}`;
+    openSheet('farmHealthSheet');
+  };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-farm-health]') && !e.target.closest('#farmHealthSheet')) showHealth(); });
+  document.addEventListener('keydown', (e) => {
+    const c = e.target.closest && e.target.closest('[data-farm-health]');
+    if (c && (e.key === 'Enter' || e.key === ' ') && !e.target.closest('#farmHealthSheet')) { e.preventDefault(); showHealth(); }
+  });
   $('deathCause').innerHTML = DEATH_CAUSES.map((c) => `<option value="${c}">${c}</option>`).join('');
   document.body.appendChild($('deathSheet'));
   $('deathForm').addEventListener('submit', (e) => {
