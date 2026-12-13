@@ -2451,3 +2451,20 @@ test.describe('quick stats', () => {
     await expect(page.locator('#cropsSection')).toBeVisible();
   });
 });
+
+test.describe('opening screen', () => {
+  test('shows the logo and app name on a fresh start, then goes away; a reload in the same session skips it', async ({ page }) => {
+    await page.goto('/?splash=1');
+    await expect(page.locator('#splash')).toBeVisible();
+    await expect(page.locator('#splash')).toContainText('Dairy Farm Manager');
+    await expect(page.locator('#splash img')).toBeVisible();
+    await expect(page.locator('#splash')).toHaveCount(0, { timeout: 6000 });
+    await page.goto('/');
+    await expect(page.locator('#splash')).toHaveCount(0);
+  });
+  test('a tap skips it', async ({ page }) => {
+    await page.goto('/?splash=1');
+    await page.locator('#splash').click();
+    await expect(page.locator('#splash')).toHaveCount(0, { timeout: 3000 });
+  });
+});

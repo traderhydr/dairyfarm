@@ -1231,3 +1231,24 @@ body.dark-mode .qs-green { background: #1f3b2b; } body.dark-mode .qs-brown { bac
 .qs-go { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--surface-2); font-size: 1.1rem; font-weight: 800; }
 .qs-card b { font-size: 1.5rem; line-height: 1.15; word-break: break-word; }
 .qs-label { font-size: 0.8rem; opacity: 0.7; }
+
+/* ---- Opening screen ---- */
+#splash { position: fixed; inset: 0; z-index: 300; background: #d6efe2; overflow: hidden; display: grid; place-items: center; transition: opacity 0.55s ease, transform 0.55s ease; }
+#splash.splash-out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.splash-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.splash-brand { position: relative; z-index: 2; text-align: center; margin-top: -22vh; color: #12301f; display: grid; justify-items: center; gap: 0.5rem; animation: splashRise 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.splash-brand img { border-radius: 1.4rem; box-shadow: 0 10px 30px rgba(20, 60, 35, 0.25); }
+.splash-brand h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+.splash-brand p { font-size: 0.95rem; font-weight: 600; opacity: 0.75; }
+@keyframes splashRise { from { opacity: 0; transform: translateY(24px) scale(0.94); } to { opacity: 1; transform: none; } }
+.sp-sun { animation: spSun 1.6s ease-out both; transform-origin: 310px 150px; }
+@keyframes spSun { from { transform: translateY(120px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sp-cloud { animation: spCloud 9s linear infinite alternate; }
+.sp-cloud.c2 { animation-duration: 12s; animation-direction: alternate-reverse; }
+@keyframes spCloud { from { transform: translateX(-22px); } to { transform: translateX(26px); } }
+.sp-blades { animation: spSpin 4s linear infinite; transform-origin: 0 0; }
+@keyframes spSpin { to { transform: rotate(360deg); } }
+.sp-cow { transform: translate(-60px, 628px); animation: spCow 3.2s ease-out 0.2s both; }
+@keyframes spCow { from { transform: translate(-60px, 628px); } to { transform: translate(150px, 628px); } }
+@media (prefers-reduced-motion: reduce) { #splash *, #splash { animation: none !important; transition: none !important; } .sp-cow { transform: translate(150px, 628px); } }
+body.splash-on { overflow: hidden; }

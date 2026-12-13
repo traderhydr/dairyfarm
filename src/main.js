@@ -35,6 +35,7 @@ import { initHealth, renderHealth } from './views/health.js';
 import { initMilkers, renderMilkers } from './views/milkers.js';
 import { initSales, renderSales } from './views/sales.js';
 import { initSavings, renderSavings } from './views/savings.js';
+import { initSplash } from './ui/splash.js';
 import { renderSummary } from './views/summary.js';
 import { renderTrends } from './views/trends.js';
 import { initWachi, renderWachi } from './views/wachi.js';
@@ -91,6 +92,7 @@ function boot() {
   initFinance();
   initLedgers();
   initProfit();
+  initSplash();
   initAnimals();
   initAlerts();
   initBreeding();
