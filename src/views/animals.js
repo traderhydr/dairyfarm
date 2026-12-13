@@ -15,7 +15,7 @@ import { setMode } from '../ui/mode.js';
 import { farmProfile } from './farm.js';
 import { prefersReducedMotion } from '../ui/motion.js';
 import { DEATH_CAUSES, recordDeath, restoreDeath } from '../lib/death.js';
-import { cropRows, healthRingHtml, monthTotals, overviewHtml } from './overview.js';
+import { cropRows, healthRingHtml, monthTotals, overviewHtml, quickStatsHtml } from './overview.js';
 import { farmHealth } from '../lib/farmhealth.js';
 import { weatherHtml } from './weather.js';
 import { todayStr } from '../lib/dates.js';
@@ -118,6 +118,7 @@ function renderCategories() {
   $('farmMapTitle').textContent = p.farmName || 'My Farm';
   $('farmMapSub').textContent = `${c.total} animals`;
   $('farmOverview').innerHTML = overviewHtml();
+  $('quickStats').innerHTML = quickStatsHtml();
   $('homeHealth').innerHTML = healthRingHtml(undefined, true) + weatherHtml(true);
   document.querySelectorAll('.farm-map [data-zone="home"] text').forEach((t) => { t.textContent = 'Accounts'; });
 }
@@ -434,6 +435,15 @@ export function initAnimals() {
     if (!dead) { closeSheets(); return; }
     commit();
     showToast(`${tag} saved as died.`);
+  });
+  $('quickStats').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-qs]');
+    if (!c) return;
+    const k = c.getAttribute('data-qs');
+    if (k === 'crops') { setMode('crops'); switchTab('crops'); }
+    else if (k === 'animals') switchTab('animals');
+    else if (k === 'milk') switchTab('milkers');
+    else $('overviewSection').scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   });
   $('farmOverview').addEventListener('click', (e) => {
     const c = e.target.closest('[data-ov]');

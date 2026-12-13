@@ -106,7 +106,10 @@ h3 { font-size: 1.0625rem; letter-spacing: -0.015em; }
 .fine a { color: var(--text); text-underline-offset: 3px; }
 
 /* hero */
-.hero { padding: 48px 0 24px; overflow: hidden; }
+.hero { padding: 48px 0 24px; overflow: hidden; position: relative; background: linear-gradient(180deg, #d4ebf6 0%, #e9f1e4 45%, transparent 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { background: linear-gradient(180deg, #14301f 0%, transparent 100%); } }
+:root[data-theme="dark"] .hero { background: linear-gradient(180deg, #14301f 0%, transparent 100%); }
+.hero .wrap { position: relative; z-index: 1; }
 .hero-grid { display: grid; gap: 40px; align-items: center; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }

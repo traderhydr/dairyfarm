@@ -14,11 +14,15 @@ const click = (page, id) => page.locator('#' + id).evaluate((el) => el.click());
 async function shot(name, dark, steps) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'light' });
   await page.addInitScript(() => { try { if (!localStorage.getItem('dairy_farm_lang')) localStorage.setItem('dairy_farm_lang', 'en'); } catch (e) { /* ignore */ } });
+  await page.route('**/geocoding-api.open-meteo.com/**', (r) => r.fulfill({ json: { results: [{ latitude: 30.8, longitude: 73.4, name: 'Okara' }] } }));
+  await page.route('**/api.open-meteo.com/**', (r) => r.fulfill({ json: { current: { temperature_2m: 28, relative_humidity_2m: 68, weather_code: 1, wind_speed_10m: 9 }, daily: { time: ['2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15'], temperature_2m_max: [28, 27, 26, 24], temperature_2m_min: [14, 13, 12, 12], weather_code: [1, 2, 3, 61], precipitation_probability_max: [15, 10, 30, 70] } } }));
   await page.goto(URL);
   await page.waitForTimeout(600);
   await click(page, 'resetDemoBtn');
   await click(page, 'modalConfirmBtn');
-  await page.waitForTimeout(300);
+  await page.evaluate(() => localStorage.setItem('dairy_farm_v1_farm', JSON.stringify([{ id: 'farm', ownerName: 'Ali', farmName: 'Green Valley Farm', location: 'Chak 12, Okara' }])));
+  await page.reload();
+  await page.waitForTimeout(1200);
   await steps(page);
   await page.waitForTimeout(1500); // let animations settle
   await page.locator('#toastBanner').evaluate((el) => el.classList.add('hidden')).catch(() => {});
@@ -30,7 +34,7 @@ async function shot(name, dark, steps) {
 }
 
 await shot('cashbook', false, async () => {});
-await shot('cows', false, async (p) => { await click(p, 'tabBreedingBtn'); });
+await shot('cows', false, async (p) => { await click(p, 'tabAnimalsBtn'); await p.locator('#zoneChips [data-zone="animals"]').click(); });
 await shot('savings', false, async (p) => {
   await p.locator('#openMoreBtn').click();
   await p.locator('#tabSavingsBtn').click();

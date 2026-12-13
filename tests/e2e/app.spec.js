@@ -2432,3 +2432,22 @@ test.describe('weather', () => {
     await expect(page.locator('#farmOverview .weather-days > div')).toHaveCount(4);
   });
 });
+
+test.describe('quick stats', () => {
+  test('Home shows four quick stat cards that open the matching tab', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await loadSample(page);
+    await expect(page.locator('#quickStats .qs-card')).toHaveCount(4);
+    await expect(page.locator('#quickStats')).toContainText('Milk per day');
+    await page.locator('#quickStats [data-qs="animals"]').click();
+    await expect(page.locator('#animalsSection')).toBeVisible();
+    await tab(page, 'tabFinanceBtn');
+    await page.locator('#quickStats [data-qs="milk"]').click();
+    await expect(page.locator('#milkersSection')).toBeVisible();
+    await tab(page, 'tabFinanceBtn');
+    await page.locator('#quickStats [data-qs="crops"]').click();
+    await expect(page.locator('#cropsSection')).toBeVisible();
+  });
+});

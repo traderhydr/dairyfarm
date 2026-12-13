@@ -59,3 +59,18 @@ export function overviewHtml() {
       <div class="crop-list">${cropRows(4)}</div>
     </section>`;
 }
+
+/** "Quick Stats": four big tappable cards on Home (crops, animals, milk a day, profit this month). */
+export function quickStatsHtml() {
+  const c = herdCounts(state);
+  const milk = (state.milkersList || []).reduce((n, m) => n + (Number(m.morningMilk) || 0) + (Number(m.eveningMilk) || 0), 0);
+  const m = monthTotals();
+  const card = (go, ico, tone, value, label) => `<button type="button" class="qs-card" data-qs="${go}"><span class="qs-top"><span class="qs-ico qs-${tone}" aria-hidden="true">${ico}</span><span class="qs-go" aria-hidden="true">›</span></span><b>${value}</b><span class="qs-label">${label}</span></button>`;
+  return `<h3 class="section-h">Quick Stats</h3>
+    <div class="qs-grid">
+      ${card('crops', '🌱', 'green', state.crops.length, 'Crops')}
+      ${card('animals', '🐄', 'brown', c.total, 'Animals')}
+      ${card('milk', '🥛', 'blue', `${Math.round(milk)} L`, 'Milk per day')}
+      ${card('profit', '💰', 'gold', (m.net < 0 ? '−' : '') + formatCurrency(Math.abs(m.net)), m.net < 0 ? 'Loss this month' : 'Profit this month')}
+    </div>`;
+}
