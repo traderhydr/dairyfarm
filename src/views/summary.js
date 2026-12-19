@@ -5,30 +5,24 @@ import { state } from '../state.js';
 
 export function renderSummary() {
   let totalIncome = 0;
-  let incomeCount = 0;
   let totalExpense = 0;
-  let expenseCount = 0;
 
   state.transactions.forEach(t => {
     const amt = Number(t.amount) || 0;
     if (t.type === 'income') {
       totalIncome += amt;
-      incomeCount++;
     } else {
       totalExpense += amt;
-      expenseCount++;
     }
   });
 
   const net = totalIncome - totalExpense;
   animateNumber(document.getElementById('totalIncomeDisplay'), totalIncome, formatCurrency);
-  document.getElementById('incomeCountDisplay').textContent = incomeCount + (incomeCount === 1 ? ' entry' : ' entries');
   animateNumber(document.getElementById('totalExpenseDisplay'), totalExpense, formatCurrency);
-  document.getElementById('expenseCountDisplay').textContent = expenseCount + (expenseCount === 1 ? ' entry' : ' entries');
 
   const netEl = document.getElementById('netBalanceDisplay');
   animateNumber(netEl, net, (v) => (v < 0 ? '- ' : '') + formatCurrency(Math.abs(v)));
-  netEl.className = 'text-lg sm:text-xl font-extrabold mt-1.5 ' + (net >= 0 ? 'text-emerald-700' : 'text-rose-600');
+  netEl.className = net >= 0 ? 'text-emerald-700' : 'text-rose-600';
 
   let totalFeedBill = 0;
   let totalFeedPaid = 0;
