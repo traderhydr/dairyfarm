@@ -1863,7 +1863,7 @@ test.describe('easy to use for every farmer', () => {
   test('every menu item and nav button has a picture', async ({ page }) => {
     await expect(page.locator('#farmNav .nav-ico')).toHaveCount(4);
     await expect(page.locator('#sideMenuDrawer .drawer-ico')).toHaveCount(9);
-    await expect(page.locator('#overviewSection .kpi-ico')).toHaveCount(3);
+    await expect(page.locator('#overviewSection .kpi-ico')).toHaveCount(6);
     await tab(page, 'tabWandaBtn');
     await expect(page.locator('#wandaSection .h-ico').first()).toBeVisible();
   });
@@ -2524,21 +2524,5 @@ test.describe('farm health details', () => {
     await page.locator('#farmHealthBody [data-open-profile="Gori"]').click();
     await expect(page.locator('#profileSheet')).toBeVisible();
     await expect(page.locator('#profileBody')).toContainText('Gori');
-  });
-});
-
-test.describe('home: ledgers and saving goals', () => {
-  test('the income / expense cards are gone; ledgers and saving goals are shown in their place', async ({ page }) => {
-    await page.goto('/');
-    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
-    await page.reload();
-    await loadSample(page);
-    await expect(page.locator('#overviewSection')).not.toContainText('Total Income');
-    await expect(page.locator('#overviewSection #ledgersCard')).toBeVisible();
-    await expect(page.locator('#ledgersCard .ledger-total')).toContainText('Balance');
-    await expect(page.locator('#homeSavings')).toContainText('Saving goals');
-    await expect(page.locator('#homeSavings .sg-row').first()).toBeVisible();
-    await page.locator('#homeSavings [data-home-savings]').first().click();
-    await expect(page.locator('#savingsSection')).toBeVisible();
   });
 });

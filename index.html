@@ -364,22 +364,32 @@
     <!-- How many animals: total, cows, buffaloes, heifers -->
     <section id="herdCard" class="herd-card" data-herd-counts role="button" tabindex="0" aria-label="Animals"></section>
 
-    <section id="overviewSection" aria-label="Ledgers, saving goals and farm numbers" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-      <div id="ledgersCard" class="col-span-2 sm:col-span-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900"><span class="h-ico" aria-hidden="true">📒</span>Ledgers</h2>
-          </div>
-          <button type="button" id="newLedgerBtn" class="btn-primary whitespace-nowrap">+ New ledger</button>
+    <section id="overviewSection" aria-label="Farm Overview Metrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Income</p>
+          <span class="kpi-ico" aria-hidden="true">💵</span>
         </div>
-        <div class="ledger-total" aria-label="All ledgers together">
-          <div><i>In</i><b id="totalIncomeDisplay">Rs. 0</b></div>
-          <div><i>Out</i><b id="totalExpenseDisplay">Rs. 0</b></div>
-          <div><i>Balance</i><b id="netBalanceDisplay">Rs. 0</b></div>
-        </div>
-        <div id="ledgerListContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <p id="totalIncomeDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-1.5">Rs. 0</p>
+        <p id="incomeCountDisplay" class="text-xs text-slate-400 mt-0.5">0 entries</p>
       </div>
-      <div id="homeSavings" class="col-span-2 sm:col-span-3"></div>
+
+      <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Expenses</p>
+          <span class="kpi-ico" aria-hidden="true">💸</span>
+        </div>
+        <p id="totalExpenseDisplay" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1.5">Rs. 0</p>
+        <p id="expenseCountDisplay" class="text-xs text-slate-400 mt-0.5">0 entries</p>
+      </div>
+
+      <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Net Balance</p>
+          <span class="kpi-ico" aria-hidden="true">📊</span>
+        </div>
+        <p id="netBalanceDisplay" class="text-lg sm:text-xl font-extrabold text-slate-800 mt-1.5">Rs. 0</p>
+      </div>
 
       <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
         <div class="flex items-center justify-between">
@@ -672,6 +682,16 @@
       </div>
 
       <!-- Ledgers: separate books; the overview above totals all of them -->
+      <div id="ledgersCard" class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900"><span class="h-ico" aria-hidden="true">📒</span>Ledgers</h2>
+          </div>
+          <button type="button" id="newLedgerBtn" class="btn-primary whitespace-nowrap">+ New ledger</button>
+        </div>
+        <div id="ledgerListContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
       <!-- Header shown while a single ledger is open -->
       <div id="ledgerHeader" class="hidden bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-3">
         <div class="flex items-center justify-between gap-2">
