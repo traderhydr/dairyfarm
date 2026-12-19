@@ -1831,15 +1831,11 @@ test.describe('breeding protocols in Urdu', () => {
 test.describe('easy to use for every farmer', () => {
   test('big picture buttons on the home screen open the right form in one tap', async ({ page }) => {
     await expect(page.locator('#quickActions .quick-tile')).toHaveCount(6);
-    await page.locator('[data-quick="expense"]').click();
-    await expect(page.locator('#financeSheet')).toBeVisible();
-    await expect(page.locator('#txType')).toHaveValue('expense');
-    await expect(page.locator('#txAmount')).toBeFocused();
-    await page.keyboard.press('Escape');
-    await page.locator('[data-quick="income"]').click();
-    await expect(page.locator('#txType')).toHaveValue('income');
-    await expect(page.locator('#txCategory')).toHaveValue('Milk Sale');
-    await page.keyboard.press('Escape');
+    await page.locator('[data-quick="ledgers"]').click();
+    await expect(page.locator('#ledgersCard')).toBeInViewport();
+    await page.locator('[data-quick="savings"]').click();
+    await expect(page.locator('#savingsSection')).toBeVisible();
+    await tab(page, 'tabFinanceBtn');
     await page.locator('[data-quick="ai"]').click();
     await expect(page.locator('#breedingSheet')).toBeVisible();
     await page.keyboard.press('Escape');
@@ -1853,12 +1849,6 @@ test.describe('easy to use for every farmer', () => {
     await expect(page.locator('#quickActions')).toBeHidden();                              // only on the home screen
   });
 
-  test('a quick income entry really saves', async ({ page }) => {
-    await page.locator('[data-quick="income"]').click();
-    await fill(page, 'txAmount', '2500');
-    await submit(page, 'financeForm');
-    await expect(page.locator('#totalIncomeDisplay')).toHaveText('Rs. 2,500');
-  });
 
   test('every menu item and nav button has a picture', async ({ page }) => {
     await expect(page.locator('#farmNav .nav-ico')).toHaveCount(4);
@@ -1918,7 +1908,7 @@ test.describe('easy to use for every farmer', () => {
 
   test('the pictures and big buttons work in Urdu', async ({ page }) => {
     await page.locator('#langToggleBtn').click();
-    await expect(page.locator('[data-quick="expense"]')).toContainText('خرچ');
+    await expect(page.locator('[data-quick="ledgers"]')).toContainText('کھاتے');
     await expect(page.locator('[data-quick="milk"]')).toContainText('دودھ');
     await page.locator('[data-quick="medicine"]').click();
     await expect(page.locator('#healthSheet')).toBeVisible();
