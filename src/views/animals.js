@@ -19,6 +19,7 @@ import { cropRows, healthRingHtml, monthTotals, overviewHtml, quickStatsHtml } f
 import { farmHealth } from '../lib/farmhealth.js';
 import { weatherHtml } from './weather.js';
 import { todayStr } from '../lib/dates.js';
+import { familyTree, renameAnimal, tagPending } from '../lib/family.js';
 
 const $ = (id) => document.getElementById(id);
 const KIND = { milker: 'Milker', wachi: 'Wachi', goat: 'Goat / Sheep', horse: 'Horse', other: 'Animal' };
@@ -195,6 +196,15 @@ function pregnancyPanel(p) {
   const gestation = gestationDays(speciesOfRecord(state, r));
   const prog = pregnancyProgress(r.aiDate, undefined, gestation);
   const confirmed = r.pregStatus === 'Confirmed Pregnant';
+  const due = Boolean(prog) && prog.left <= 0;
+  const id = escapeHtml(r.id);
+  const opt = (act, label, cls = '') => `<button type="button" data-ai-act="${act}:${id}" class="preg-opt ${cls}">${label}</button>`;
+  const menu = [
+    confirmed ? '' : opt('preg', 'Pregnant ✓', 'text-emerald-700'),
+    opt('repeat', 'Not pregnant — repeat', 'text-amber-700'),
+    due ? opt('calve', '\u{1F37C} Register calving', 'preg-calve') : '',
+    opt('edit', 'Edit AI record')
+  ].filter(Boolean).join('');
   return `
     <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 text-xs space-y-1.5">
       <div class="flex items-center justify-between gap-2">
@@ -203,6 +213,12 @@ function pregnancyPanel(p) {
       </div>
       ${prog ? `<p class="text-emerald-900">${confirmed ? 'Pregnant' : 'Since AI'}: ${pregnancyTexts(prog).elapsed} · ${pregnancyTexts(prog).toCalving}</p>
       <div class="w-full h-1.5 bg-white rounded-full overflow-hidden"><div class="h-full goal-fill rounded-full" style="width: ${prog.percent}%"></div></div>` : ''}
+      ${due ? '<p class="preg-due">The pregnancy time is complete. Has she calved?</p>' : ''}
+      <div class="preg-actions">
+        ${due ? `<button type="button" data-ai-act="calve:${id}" class="pa-btn pa-main preg-calve-main"><span aria-hidden="true">\u{1F37C}</span>Register calving</button>` : ''}
+        <button type="button" data-ai-act="menu:${id}" class="pa-btn" aria-expanded="false">Update \u25BE</button>
+      </div>
+      <div class="preg-menu hidden">${menu}</div>
     </div>`;
 }
 
@@ -213,6 +229,20 @@ function diedPanel(p) {
     <p>Cause: ${escapeHtml(d.cause || 'Unknown')}${d.loss ? ' \u00b7 Value lost ' + formatCurrency(d.loss) : ''}</p>
     ${d.notes ? `<p>${escapeHtml(d.notes)}</p>` : ''}
     <button type="button" data-profile-action="undie" data-death="${escapeHtml(d.id)}" class="pa-btn">Added by mistake? Put back in herd</button></div>`;
+}
+
+const SEX_ICON = { Female: '\u2640', Male: '\u2642' };
+function treeNode(n) {
+  const kids = n.kids.length ? `<ul>${n.kids.map(treeNode).join('')}</ul>` : '';
+  return `<li><span class="ft-node ft-kid">${n.sex ? `<i aria-hidden="true">${SEX_ICON[n.sex] || ''}</i>` : ''}${profileLink(n.tag)}${n.pending ? ' <em class="ft-pend">tag not added yet</em>' : ''}<small>${[n.born ? 'Born ' + formatDisplayDate(n.born) : '', n.status].filter(Boolean).join(' \u00b7 ')}</small></span>${kids}</li>`;
+}
+function familyHtml(p) {
+  const f = familyTree(p.tag, state);
+  if (!f.up.length && !f.down.length && !f.sire) return '';
+  const ups = f.up.map((a) => `<li><span class="ft-node"><small>${a.level}</small>${profileLink(a.tag)}</span><ul>`).join('');
+  const closeUps = f.up.map(() => '</ul></li>').join('');
+  const self = `<li><span class="ft-node ft-self"><small>${f.up.length ? 'This animal' : 'Mother'}</small><b>${escapeHtml(p.tag)}</b>${f.sire ? `<small>Father (bull): ${escapeHtml(f.sire)}</small>` : ''}</span>${f.down.length ? `<ul>${f.down.map(treeNode).join('')}</ul>` : ''}</li>`;
+  return `<details class="family-tree" open><summary><span aria-hidden="true">\u{1F333}</span> Family tree</summary><ul class="ft-root">${ups}${self}${closeUps}</ul></details>`;
 }
 
 function profileHtml(p) {
@@ -299,7 +329,7 @@ function profileHtml(p) {
     return row(
       profileLink(c.tag),
       status,
-      [c.born ? `Born ${formatDisplayDate(c.born)}` : '', c.weightKg ? `${escapeHtml(String(c.weightKg))} kg` : ''].filter(Boolean).join(' · ')
+      [c.sex ? escapeHtml(c.sex) : '', c.born ? `Born ${formatDisplayDate(c.born)}` : '', c.weightKg ? `${escapeHtml(String(c.weightKg))} kg` : '', tagPending(state, c.tag) ? 'tag number not added yet' : ''].filter(Boolean).join(' · ')
     );
   }).join('');
 
@@ -334,12 +364,14 @@ function profileHtml(p) {
     ${salePanel(p)}
     ${diedPanel(p)}
     ${pregnancyPanel(p)}
+    ${p.record && !p.sold && !p.died && tagPending(state, p.tag) ? `<div class="tag-pending"><span>This calf has no tag number yet.</span><button type="button" data-profile-action="settag" class="pa-btn pa-main">Add tag number</button></div>` : ''}
     ${breedingSectionHtml(p)}
     ${facts.length ? `<dl class="grid grid-cols-2 gap-2">${facts.map(([k, v]) => `
       <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><dt class="text-[10px] uppercase font-semibold text-slate-400">${k}</dt><dd class="text-xs font-bold text-slate-800 mt-0.5">${v}</dd></div>`).join('')}</dl>` : ''}
     ${notes ? `<p class="text-sm text-slate-700 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/60"><span aria-hidden="true">\u{1F4DD}</span> ${escapeHtml(notes)}</p>` : ''}
     ${actions}
     ${cattle ? section('<span aria-hidden="true">\u{1F489}</span> AI &amp; pregnancy', p.ai.length, ai, '\u2014') : ''}
+    ${cattle ? familyHtml(p) : ''}
     ${cattle ? section('<span aria-hidden="true">\u{1F42E}</span> Calves', p.calves.length, calves, '\u2014') : ''}
     ${section('<span aria-hidden="true">\u{1F48A}</span> Treatments', p.health.length, health, '\u2014')}`;
 }
@@ -363,7 +395,7 @@ export function openProfile(tag) {
 
 // sheets opened from a profile (AI, treatment, protocol) bring the farmer back to that profile when they close
 let returnTo = null;
-const RETURN_SHEETS = ['breedingSheet', 'healthSheet', 'protocolStartSheet', 'deathSheet'];
+const RETURN_SHEETS = ['breedingSheet', 'healthSheet', 'protocolStartSheet', 'deathSheet', 'tagSheet'];
 
 function startAction(action, p) {
   closeSheets();
@@ -377,6 +409,14 @@ function startAction(action, p) {
     $('cowTag').value = p.tag;
     $('aiSpecies').value = p.record && normalizeSpecies(p.record.species) === 'Buffalo' ? 'Buffalo' : 'Cow';
     $('aiSpecies').dispatchEvent(new Event('change', { bubbles: true }));
+  } else if (action === 'settag') {
+    returnTo = p.tag;
+    $('tagOld').value = p.tag;
+    $('tagWho').textContent = p.tag;
+    $('tagNew').value = '';
+    $('tagError').classList.add('hidden');
+    openSheet('tagSheet');
+    $('tagNew').focus();
   } else if (action === 'died') {
     returnTo = p.tag;
     $('deathTag').value = p.tag;
@@ -480,6 +520,19 @@ export function initAnimals() {
   $('herdCard').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTab('animals'); } });
   $('animalsFilter').addEventListener('change', renderAnimals);
 
+  { const ts = $('tagSheet'); if (ts) document.body.appendChild(ts); }
+  $('tagForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const oldTag = $('tagOld').value;
+    const next = $('tagNew').value.trim().replace(/\s+/g, ' ');
+    if (!next) return;
+    const clash = listAnimals(state).some((a) => a.tag !== oldTag && a.tag.toLowerCase() === next.toLowerCase());
+    if (clash) { $('tagError').classList.remove('hidden'); return; }
+    renameAnimal(state, oldTag, next);
+    returnTo = next;
+    commit();
+    showToast('Tag number saved.');
+  });
   document.addEventListener('profile-refresh', refreshProfile);
   document.addEventListener('open-profile', (e) => openProfile(e.detail.tag));
 
@@ -506,7 +559,12 @@ export function initAnimals() {
       const rec = state.breedingRecords.find((r) => r.id === id);
       if (!rec) return;
       const tag = rec.cowTag;
-      if (act === 'edit') { closeSheets(); returnTo = tag; document.dispatchEvent(new CustomEvent('ai-edit', { detail: { id } })); }
+      if (act === 'menu') {
+        const box = aiAct.closest('.rounded-xl');
+        const menu = box && box.querySelector('.preg-menu');
+        if (menu) { const show = menu.classList.toggle('hidden') === false; aiAct.setAttribute('aria-expanded', String(show)); }
+      } else if (act === 'calve') { closeSheets(); document.dispatchEvent(new CustomEvent('calve-open', { detail: { id, returnTo: tag } })); }
+      else if (act === 'edit') { closeSheets(); returnTo = tag; document.dispatchEvent(new CustomEvent('ai-edit', { detail: { id } })); }
       else if (act === 'preg') { rec.pregStatus = 'Confirmed Pregnant'; commit('local-keep'); refreshProfile(); showToast('Marked pregnant.'); }
       else if (act === 'repeat') {
         rec.pregStatus = 'Repeat / Not Pregnant';

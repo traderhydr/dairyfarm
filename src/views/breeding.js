@@ -1,6 +1,7 @@
 import { speciesOfRecord, speciesOfTag } from '../lib/animals.js';
 import { pregnancyProgress, pregnancyTexts, todayStr } from '../lib/dates.js';
 import { gestationDays, normalizeSpecies, speciesEmoji } from '../lib/species.js';
+import { pendingCalfName } from '../lib/family.js';
 import { markHtml, markOfTag } from '../lib/marks.js';
 import { addDays, escapeHtml, formatDisplayDate } from '../lib/format.js';
 import { commit, state } from '../state.js';
@@ -131,16 +132,21 @@ function openCalvingModal(cowRecord) {
   if (!cowRecord) return;
   document.getElementById('calvingRecordId').value = cowRecord.id;
   document.getElementById('calvingMotherSubtitle').textContent = `Mother: ${cowRecord.cowTag} • Bull/Semen: ${cowRecord.semenBull || 'Standard'}`;
-  const nextWachiNum = state.wachiList.length + 1;
-  const numStr = nextWachiNum < 10 ? '0' + nextWachiNum : String(nextWachiNum);
-  document.getElementById('calfTagInput').value = `Wachi #${numStr} (${cowRecord.cowTag} Calf)`;
+  document.getElementById('calfTagInput').value = '';
+  document.getElementById('calfTempName').textContent = pendingCalfName(state, cowRecord.cowTag);
+  document.getElementById('calvingDateInput').value = todayStr();
   document.getElementById('calfActionSelect').value = 'wachi';
   document.getElementById('calfDetailsFields').classList.remove('hidden');
   document.getElementById('calvingModal').classList.remove('hidden');
 }
 
-function closeCalvingModal() {
+let calvingReturn = null;   // the cow's profile to come back to after the calving form closes
+
+function closeCalvingModal(backToProfile = true) {
   document.getElementById('calvingModal').classList.add('hidden');
+  const tag = calvingReturn;
+  calvingReturn = null;
+  if (backToProfile && tag) setTimeout(() => document.dispatchEvent(new CustomEvent('open-profile', { detail: { tag } })), 0);
 }
 
 export function initBreeding() {
@@ -248,19 +254,26 @@ export function initBreeding() {
     showToast('Cow record removed.');
   });
 
+  // the cow's profile asks to register her calving; the form lives on the page so it opens from any tab
+  document.body.appendChild(document.getElementById('calvingModal'));
+  document.addEventListener('calve-open', (e) => {
+    const rec = state.breedingRecords.find((r) => r.id === e.detail.id);
+    if (!rec) return;
+    calvingReturn = e.detail.returnTo || null;
+    openCalvingModal(rec);
+  });
+
   // Calving Modal Listeners
-  document.getElementById('calvingCloseBtn').addEventListener('click', closeCalvingModal);
-  document.getElementById('calvingCancelBtn').addEventListener('click', closeCalvingModal);
+  document.getElementById('calvingCloseBtn').addEventListener('click', () => closeCalvingModal());
+  document.getElementById('calvingCancelBtn').addEventListener('click', () => closeCalvingModal());
 
   document.getElementById('calfActionSelect').addEventListener('change', (e) => {
     const fields = document.getElementById('calfDetailsFields');
     const tagInput = document.getElementById('calfTagInput');
     if (e.target.value === 'none') {
       fields.classList.add('hidden');
-      tagInput.removeAttribute('required');
     } else {
       fields.classList.remove('hidden');
-      tagInput.setAttribute('required', 'required');
     }
   });
 
@@ -275,7 +288,10 @@ export function initBreeding() {
 
     const calvingDate = document.getElementById('calvingDateInput').value;
     const action = document.getElementById('calfActionSelect').value;
-    const calfTag = document.getElementById('calfTagInput').value.trim();
+    const typedTag = document.getElementById('calfTagInput').value.trim();
+    const calfTag = action === 'none' ? '' : typedTag || pendingCalfName(state, rec.cowTag);
+    const tagPending = action !== 'none' && !typedTag;
+    const sex = action === 'male_sale' ? 'Male' : 'Female';
     const calfWeight = parseFloat(document.getElementById('calfBirthWeightInput').value) || 30;
     const updateMilker = document.getElementById('calvingUpdateMilkerCheck').checked;
     const freshAM = parseFloat(document.getElementById('freshMorningInput').value) || 0;
@@ -311,7 +327,7 @@ export function initBreeding() {
     // Baby record kept on the mother's AI record (shown in her profile)
     if (action !== 'none' && calfTag) {
       rec.calves = rec.calves || [];
-      rec.calves.push({ id: 'calf-' + Date.now(), tag: calfTag, date: calvingDate, weight: calfWeight, fate: action });
+      rec.calves.push({ id: 'calf-' + Date.now(), tag: calfTag, date: calvingDate, weight: calfWeight, fate: action, sex, ...(tagPending ? { tagPending: true } : {}) });
     }
 
     // 3. Route Newborn Calf
@@ -321,6 +337,10 @@ export function initBreeding() {
         tag: calfTag,
         species: speciesOfRecord(state, rec),
         damTag: rec.cowTag,
+        sex,
+        born: calvingDate,
+        ...(rec.semenBull ? { sire: rec.semenBull } : {}),
+        ...(tagPending ? { tagPending: true } : {}),
         breed: `${rec.semenBull || 'Dairy Cross'} (Dam: ${rec.cowTag})`,
         ageMonths: 1,
         weightKg: calfWeight,
@@ -330,7 +350,7 @@ export function initBreeding() {
     }
 
     commit();
-    closeCalvingModal();
+    closeCalvingModal(action !== 'male_sale');
 
     if (action === 'male_sale' && calfTag) {
       switchTab('sales');

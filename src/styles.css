@@ -1289,3 +1289,27 @@ body.dark-mode .ev-overdue .ev-when { background: #4a1f1b; color: #ffb4ab; } bod
 .app-header > .top-sticky { width: 100%; position: sticky; top: 0; z-index: 30; background: var(--header); color: var(--header-text); padding-top: env(safe-area-inset-top, 0px); }
 .mode-bar { padding-top: 0.15rem; }
 html { scroll-padding-top: calc(3.75rem + env(safe-area-inset-top, 0px)); scroll-padding-bottom: 6rem; }
+
+.preg-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.preg-due { font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 0.7rem; padding: 0.4rem 0.6rem; }
+.preg-menu { display: grid; gap: 0.35rem; margin-top: 0.4rem; }
+.preg-menu.hidden { display: none; }
+.preg-opt { text-align: left; font-weight: 700; padding: 0.55rem 0.8rem; border-radius: 0.8rem; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.preg-opt.preg-calve { background: var(--primary); color: #fff; border-color: var(--primary); }
+.tag-pending { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; padding: 0.7rem 0.9rem; border-radius: 1rem; background: #fef3c7; color: #78350f; font-size: 0.85rem; font-weight: 600; }
+body.dark-mode .tag-pending, body.dark-mode .preg-due { background: #3a2e12; color: #fde68a; }
+.family-tree { background: var(--surface); border: 1px solid var(--border); border-radius: 1.1rem; padding: 0.8rem 0.9rem; }
+.family-tree summary { font-weight: 800; cursor: pointer; }
+.family-tree ul { list-style: none; margin: 0.4rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--border); display: grid; gap: 0.5rem; }
+.family-tree ul.ft-root { border-left: none; padding-left: 0; }
+.ft-node { display: grid; gap: 0.05rem; padding: 0.45rem 0.7rem; border-radius: 0.8rem; background: var(--surface-2); font-size: 0.88rem; font-weight: 700; }
+.ft-node small { font-weight: 600; opacity: 0.65; font-size: 0.72rem; }
+.ft-node i { font-style: normal; margin-right: 0.3rem; color: var(--primary); font-weight: 800; }
+.ft-self { background: var(--primary); color: #fff; }
+.ft-self small { opacity: 0.85; }
+.ft-pend { font-style: normal; font-size: 0.7rem; color: #b45309; font-weight: 700; }
+.ft-node.ft-kid { display: block; }
+.ft-node.ft-kid small { display: block; }
+.ft-node.ft-kid a, .ft-node.ft-kid button { text-align: left; }
+.preg-actions .pa-btn { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.7rem 1rem; min-height: 0; white-space: nowrap; }
+.preg-actions .preg-calve-main { flex: 1 1 auto; }

@@ -222,9 +222,10 @@
         </div>
 
         <div id="calfDetailsFields" class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+          <p id="calfTagHint" class="col-span-2 text-xs text-slate-600">Calves get their ear tag after a week or a month. Until then the calf is saved as <b id="calfTempName">Calf 1 of her tag</b>. Add the real tag later from the calf's profile.</p>
           <div>
-            <label for="calfTagInput" class="block text-xs font-semibold text-slate-700 mb-1">Newborn Calf Tag / Name</label>
-            <input id="calfTagInput" type="text" placeholder="e.g. Wachi #03 (Moti)" required class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <label for="calfTagInput" class="block text-xs font-semibold text-slate-700 mb-1">Calf tag number (optional)</label>
+            <input id="calfTagInput" type="text" placeholder="Leave empty if not tagged yet" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
             <label for="calfBirthWeightInput" class="block text-xs font-semibold text-slate-700 mb-1">Birth Weight (kg)</label>
@@ -2245,6 +2246,24 @@
       <div class="sheet-panel">
         <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
         <div id="profileBody" class="space-y-4"></div>
+      </div>
+    </div>
+    <div id="tagSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="tagSheetTitle">
+      <div class="sheet-backdrop" data-close-sheet></div>
+      <div class="sheet-panel">
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <h2 id="tagSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add tag number</h2>
+        <form id="tagForm" class="mt-4 space-y-3.5">
+          <input id="tagOld" type="hidden" />
+          <p id="tagWho" class="text-sm font-semibold"></p>
+          <div>
+            <label for="tagNew" class="block text-xs font-semibold text-slate-700 mb-1">New tag / name</label>
+            <input id="tagNew" type="text" required placeholder="e.g. Wachi #12 (Moti)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <p id="tagError" class="hidden text-xs text-rose-600">Another animal already has this tag.</p>
+          <p class="text-xs text-slate-500">Her treatments, mother and family tree move to the new tag.</p>
+          <button type="submit" class="btn-primary w-full">Save tag</button>
+        </form>
       </div>
     </div>
     <div id="deathSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="deathSheetTitle">

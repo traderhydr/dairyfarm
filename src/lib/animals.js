@@ -7,7 +7,11 @@ import { normalizeSpecies } from './species.js';
 
 const words = (tag) => new Set(String(tag || '').toLowerCase().match(/[a-z0-9\u0600-\u06ff]+/g) || []);
 
+// "Calf 1 of Cow #07 (Chandi)" is the name a newborn gets until it has its own tag: it must never count as its mother
+const pendingCalf = (t) => /^\s*calf\s+\d+\s+of\s/i.test(String(t || ''));
+
 export function sameAnimal(a, b) {
+  if (pendingCalf(a) !== pendingCalf(b)) return false;
   const ta = words(a);
   const tb = words(b);
   if (!ta.size || !tb.size) return false;
@@ -74,11 +78,11 @@ export function buildProfile(tag, state) {
     if (found) Object.assign(found, Object.fromEntries(Object.entries(c).filter(([, v]) => v !== undefined && v !== '')));
     else calves.push({ ...c });
   };
-  ai.forEach((r) => (r.calves || []).forEach((c) => addCalf({ tag: c.tag, born: c.date, weightKg: c.weight })));
+  ai.forEach((r) => (r.calves || []).forEach((c) => addCalf({ tag: c.tag, born: c.date, weightKg: c.weight, sex: c.sex })));
   (state.wachiList || []).forEach((w) => {
     const dam = damOf(w);
     if (dam && sameAnimal(dam, displayTag) && !sameAnimal(w.tag, displayTag)) {
-      addCalf({ id: w.id, tag: w.tag, stage: w.stage, ageMonths: w.ageMonths, weightKg: w.weightKg, inHerd: true });
+      addCalf({ id: w.id, tag: w.tag, stage: w.stage, ageMonths: w.ageMonths, weightKg: w.weightKg, sex: w.sex, inHerd: true });
     }
   });
   calves.forEach((c) => {

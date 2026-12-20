@@ -1,3 +1,4 @@
+import { renameAnimal } from '../lib/family.js';
 import { escapeHtml } from '../lib/format.js';
 import { normalizeSpecies, speciesEmoji } from '../lib/species.js';
 import { markHtml, markOf, defaultMark } from '../lib/marks.js';
@@ -122,6 +123,7 @@ export function initWachi() {
 
     const existing = editor.find(state.wachiList);
     if (existing) {
+      if (existing.tag !== tag) renameAnimal(state, existing.tag, tag);
       Object.assign(existing, { tag, species, breed, ageMonths, weightKg, stage, notes, damTag, mark: markPicker.get() || existing.mark || defaultMark(tag) });
       if (!damTag) delete existing.damTag;
       commit();

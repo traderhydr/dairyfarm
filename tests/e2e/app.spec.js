@@ -2329,7 +2329,7 @@ test.describe('AI history in the profile', () => {
     await submit(page, 'breedingForm');
     await expect(page.locator('#profileBody .ai-summary')).toContainText('1');
     // 20 days later she did not take: mark a repeat, which opens the next AI with the same semen
-    await page.locator('#profileBody [data-ai-act^="repeat:"]').click();
+    await page.locator('#profileBody [data-ai-act^="repeat:"]').last().click();
     await expect(page.locator('#breedingSheet')).toBeVisible();
     await expect(page.locator('#semenBull')).toHaveValue('Sahiwal HF');
     await fill(page, 'aiDate', '2026-02-01');
@@ -2340,7 +2340,7 @@ test.describe('AI history in the profile', () => {
     await expect(page.locator('#profileBody .ai-summary > div').nth(1)).toContainText('1');
     await expect(page.locator('#profileBody')).toContainText('Repeat / Not Pregnant');
     // edit an attempt from the profile
-    await page.locator('#profileBody [data-ai-act^="edit:"]').first().click();
+    await page.locator('#profileBody [data-ai-act^="edit:"]').last().click();
     await fill(page, 'semenBull', 'Other bull');
     await submit(page, 'breedingForm');
     await expect(page.locator('#profileBody')).toContainText('Other bull');
@@ -2514,5 +2514,78 @@ test.describe('farm health details', () => {
     await page.locator('#farmHealthBody [data-open-profile="Gori"]').click();
     await expect(page.locator('#profileSheet')).toBeVisible();
     await expect(page.locator('#profileBody')).toContainText('Gori');
+  });
+});
+
+test.describe('calving from the cow profile and the family tree', () => {
+  const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
+  const setup = async (page, daysAgoAi) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await loadSample(page);
+    await page.evaluate((n) => {
+      const d = new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+      const list = JSON.parse(localStorage.getItem('dairy_farm_v1_breeding'));
+      list[0].aiDate = d; list[0].pregStatus = 'Confirmed Pregnant'; delete list[0].calves;
+      localStorage.setItem('dairy_farm_v1_breeding', JSON.stringify(list));
+    }, daysAgoAi);
+    await page.reload();
+    return (await read(page, 'dairy_farm_v1_breeding'))[0].cowTag;
+  };
+  const openCow = async (page, tag) => {
+    await tab(page, 'tabAnimalsBtn');
+    await page.locator(`#animalsListContainer [data-open-profile="${tag}"]`).click();
+  };
+
+  test('Register calving only appears once the pregnancy time is complete', async ({ page }) => {
+    const tag = await setup(page, 100);
+    await openCow(page, tag);
+    await expect(page.locator('#profileBody [data-ai-act^="calve:"]')).toHaveCount(0);
+    await page.locator('#profileBody [data-ai-act^="menu:"]').first().click();
+    await expect(page.locator('#profileBody .preg-menu')).toBeVisible();
+    await expect(page.locator('#profileBody .preg-menu')).not.toContainText('Register calving');
+  });
+
+  test('a newborn is named under the mother until the tag arrives, then the tree follows the new tag', async ({ page }) => {
+    const tag = await setup(page, 300);
+    await openCow(page, tag);
+    await expect(page.locator('#profileBody .preg-due')).toBeVisible();
+    await page.locator('#profileBody .preg-calve-main').click();
+    await expect(page.locator('#calvingModal')).toBeVisible();
+    await expect(page.locator('#calfTempName')).toHaveText(new RegExp(`^Calf \\d+ of `));
+    const name = await page.locator('#calfTempName').innerText();
+    await page.locator('#calvingModalForm button[type="submit"]').click();
+    // back on the mother's profile, the calf sits in her family tree
+    await expect(page.locator('#profileSheet')).toBeVisible();
+    await expect(page.locator('#profileBody .family-tree')).toContainText(name);
+    await expect(page.locator('#profileBody .family-tree')).toContainText('tag not added yet');
+    const wachi = (await read(page, 'dairy_farm_v1_wachi')).find((w) => w.tag === name);
+    expect(wachi.damTag).toBe(tag);
+    expect(wachi.tagPending).toBe(true);
+    // she is not mixed up with her own calf
+    await expect(page.locator('#profileBody [data-profile-tag]')).toHaveAttribute('data-profile-tag', tag);
+    // open the calf, add the real tag
+    await page.locator('#profileBody .family-tree [data-open-profile]').first().click();
+    await expect(page.locator('#profileBody .tag-pending')).toBeVisible();
+    await page.locator('#profileBody [data-profile-action="settag"]').click();
+    await page.locator('#tagNew').fill('Wachi #50 (Moti)');
+    await page.locator('#tagForm button[type="submit"]').click();
+    await expect(page.locator('#profileBody [data-profile-tag]')).toHaveAttribute('data-profile-tag', 'Wachi #50 (Moti)');
+    await expect(page.locator('#profileBody .tag-pending')).toHaveCount(0);
+    expect((await read(page, 'dairy_farm_v1_breeding'))[0].calves[0].tag).toBe('Wachi #50 (Moti)');
+    await page.locator('#profileBody .family-tree [data-open-profile]').first().click();
+    await expect(page.locator('#profileBody .family-tree')).toContainText('Wachi #50 (Moti)');
+    await expect(page.locator('#profileBody .family-tree')).not.toContainText('tag not added yet');
+  });
+
+  test('a typed tag is used as it is', async ({ page }) => {
+    const tag = await setup(page, 300);
+    await openCow(page, tag);
+    await page.locator('#profileBody .preg-calve-main').click();
+    await page.locator('#calfTagInput').fill('Wachi #51 (Gudi)');
+    await page.locator('#calvingModalForm button[type="submit"]').click();
+    await expect(page.locator('#profileBody .family-tree')).toContainText('Wachi #51 (Gudi)');
+    await expect(page.locator('#profileBody .family-tree')).not.toContainText('tag not added yet');
   });
 });
