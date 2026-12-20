@@ -100,6 +100,9 @@
         <img class="brand-mark" src="/icon-192.png" alt="" width="28" height="28" />
         <h1 class="ml-1.5 truncate">Dairy Farm Manager</h1>
       </div>
+      <button id="searchBtn" type="button" aria-label="Search" class="icon-btn">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path stroke-linecap="round" d="M20 20l-3.5-3.5" /></svg>
+      </button>
       <button id="accountBtn" type="button" class="hidden header-pill items-center gap-1.5">
           <span id="accountDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
           <span id="accountBtnLabel">Sign in to back up</span>
@@ -351,6 +354,7 @@
     <!-- Big one-tap buttons for the daily jobs -->
     <section id="homeHealth" aria-label="Farm health"></section>
 
+    <section id="homeToday" aria-label="Today"></section>
     <section id="quickStats" aria-label="Quick stats"></section>
 
     <section id="quickActions" class="quick-grid" aria-label="Quick actions">
@@ -692,6 +696,8 @@
         </div>
         <div id="ledgerListContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
+
+      <div id="homeSavings" aria-label="Saving goals"></div>
 
       <!-- Header shown while a single ledger is open -->
       <div id="ledgerHeader" class="hidden bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-3">
@@ -2263,6 +2269,35 @@
           <p id="tagError" class="hidden text-xs text-rose-600">Another animal already has this tag.</p>
           <p class="text-xs text-slate-500">Her treatments, mother and family tree move to the new tag.</p>
           <button type="submit" class="btn-primary w-full">Save tag</button>
+        </form>
+      </div>
+    </div>
+    <div id="searchSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="searchSheetTitle">
+      <div class="sheet-backdrop" data-close-sheet></div>
+      <div class="sheet-panel">
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <h2 id="searchSheetTitle" class="text-base font-bold text-slate-900 pr-16">Search everything</h2>
+        <input id="globalSearchInput" type="search" autocomplete="off" placeholder="Animal, amount, crop, note..." class="mt-3 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <div id="globalSearchResults" class="gs-results"></div>
+      </div>
+    </div>
+    <div id="quickSaveSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="quickSaveTitle">
+      <div class="sheet-backdrop" data-close-sheet></div>
+      <div class="sheet-panel">
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <h2 id="quickSaveTitle" class="text-base font-bold text-slate-900 pr-16">Add savings</h2>
+        <form id="quickSaveForm" class="mt-4 space-y-3.5">
+          <input id="quickSaveGoal" type="hidden" />
+          <p id="quickSaveWho" class="text-sm font-semibold"></p>
+          <div>
+            <label for="quickSaveAmount" class="block text-xs font-semibold text-slate-700 mb-1">Amount saved (Rs.)</label>
+            <input id="quickSaveAmount" type="number" min="1" inputmode="numeric" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="quickSaveDate" class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+            <input id="quickSaveDate" type="date" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <button type="submit" class="btn-primary w-full">Save</button>
         </form>
       </div>
     </div>

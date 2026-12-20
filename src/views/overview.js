@@ -3,9 +3,11 @@ import { herdCounts } from '../lib/herd.js';
 import { farmHealth } from '../lib/farmhealth.js';
 import { periodRange, rangeTotals } from '../lib/calc.js';
 import { cropDisplayName, cropTotals } from '../lib/crops.js';
-import { escapeHtml, formatCurrency } from '../lib/format.js';
+import { escapeHtml, formatCurrency, formatDisplayDate } from '../lib/format.js';
 import { state } from '../state.js';
 import { weatherHtml } from './weather.js';
+import { buildEvents } from '../lib/events.js';
+import { goalProgress, daysLeft } from '../lib/savings.js';
 
 export const monthTotals = () => {
   const { from, to } = periodRange('month');
@@ -73,4 +75,42 @@ export function quickStatsHtml() {
       ${card('milk', '🥛', 'blue', `${Math.round(milk)} L`, 'Milk per day')}
       ${card('profit', '💰', 'gold', (m.net < 0 ? '−' : '') + formatCurrency(Math.abs(m.net)), m.net < 0 ? 'Loss this month' : 'Profit this month')}
     </div>`;
+}
+
+/** "Today" card on Home: what is late, due today or due tomorrow. */
+export function homeTodayHtml() {
+  const ev = buildEvents(state);
+  const items = [...ev.cow, ...ev.crop].filter((e) => e.days <= 1).sort((a, b) => a.days - b.days);
+  const rows = items.slice(0, 5).map((e) => {
+    const cls = e.days < 0 ? 'late' : e.days === 0 ? 'today' : '';
+    const when = e.days < 0 ? `${-e.days} day${e.days === -1 ? '' : 's'} late` : e.days === 0 ? 'Today' : 'Tomorrow';
+    return `<button type="button" class="todo-row ${cls}" data-home-todo><span class="ev-ico" aria-hidden="true">${e.icon}</span><span><b>${escapeHtml(e.title)}</b><small>${when}</small></span></button>`;
+  }).join('');
+  return `<div class="todo-card">
+    <div class="todo-head"><h2><span class="h-ico" aria-hidden="true">\u2705</span>Today's to-do</h2><button type="button" class="btn-secondary text-xs px-3" data-home-todo>${items.length ? 'See all' : 'Overview'}</button></div>
+    ${rows || '<p class="todo-clear">All clear today. Nothing is due.</p>'}
+    ${items.length > 5 ? `<button type="button" class="sg-more" data-home-todo>${items.length - 5} more \u203a</button>` : ''}
+  </div>`;
+}
+
+/** Saving goals on Home: progress plus the last few times money was put aside. */
+export function homeSavingsHtml() {
+  const goals = [...(state.savingsGoals || [])].sort((a, b) => Number(goalProgress(a).reached) - Number(goalProgress(b).reached) || goalProgress(b).percent - goalProgress(a).percent);
+  const rows = goals.slice(0, 3).map((g) => {
+    const p = goalProgress(g);
+    const left = daysLeft(g);
+    const when = p.reached ? 'Goal reached' : left === null ? '' : left < 0 ? `${-left} days past` : left === 0 ? 'Due today' : `${left} days left`;
+    const hist = [...(g.contributions || [])].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3)
+      .map((c) => `<div><span>${formatDisplayDate(c.date)}${c.note ? ' \u00b7 ' + escapeHtml(c.note) : ''}</span><b>+ ${formatCurrency(c.amount)}</b></div>`).join('');
+    return `<div class="sg-row"><div class="sg-top"><b>${escapeHtml(g.name)}</b><span>${p.percent}%</span></div>
+      <div class="sg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.percent}"><i style="width:${p.percent}%"></i></div>
+      <small>${formatCurrency(p.saved)} of ${formatCurrency(p.target)}${when ? ' \u00b7 ' + when : ''}</small>
+      ${hist ? `<div class="sg-hist">${hist}</div>` : ''}
+      ${p.reached ? '' : `<div class="sg-actions"><button type="button" class="btn-secondary text-xs px-3" data-home-save="${escapeHtml(g.id)}">+ Add savings</button></div>`}</div>`;
+  }).join('');
+  return `<div class="sg-card">
+    <div class="sg-head"><h2><span class="h-ico" aria-hidden="true">\u{1F3AF}</span>Saving goals</h2><button type="button" class="btn-secondary text-xs px-3" data-home-savings>${goals.length ? 'Open' : '+ Add goal'}</button></div>
+    ${rows || '<p class="ov-empty">No saving goals yet. Set one to start saving for something big.</p>'}
+    ${goals.length > 3 ? `<button type="button" class="sg-more" data-home-savings>See all ${goals.length} goals \u203a</button>` : ''}
+  </div>`;
 }

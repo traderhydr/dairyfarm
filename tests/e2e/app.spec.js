@@ -2589,3 +2589,63 @@ test.describe('calving from the cow profile and the family tree', () => {
     await expect(page.locator('#profileBody .family-tree')).not.toContainText('tag not added yet');
   });
 });
+
+test.describe('search, today and saving history', () => {
+  const start = async (page) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await loadSample(page);
+  };
+
+  test('the search button finds an animal and opens her profile', async ({ page }) => {
+    await start(page);
+    await page.locator('#searchBtn').click();
+    await expect(page.locator('#searchSheet')).toBeVisible();
+    await page.locator('#globalSearchInput').fill('chandi');
+    await expect(page.locator('#globalSearchResults')).toContainText('Animals');
+    await page.locator('#globalSearchResults [data-gs]').first().click();
+    await expect(page.locator('#profileBody [data-profile-tag]')).toHaveAttribute('data-profile-tag', /Chandi/);
+  });
+
+  test('search finds cashbook entries and saving goals; nonsense shows a friendly message', async ({ page }) => {
+    await start(page);
+    await page.locator('#searchBtn').click();
+    await page.locator('#globalSearchInput').fill('zzzzqqq');
+    await expect(page.locator('#globalSearchResults')).toContainText('Nothing found');
+    await page.locator('#globalSearchInput').fill('cow');
+    await expect(page.locator('#globalSearchResults .gs-group').first()).toBeVisible();
+    await page.locator('#globalSearchInput').fill('shed');
+    await expect(page.locator('#globalSearchResults')).toContainText('Saving goals');
+    await page.locator('#globalSearchResults [data-gs]').first().click();
+    await expect(page.locator('#savingsSection')).toBeVisible();
+  });
+
+  test("Today's to-do shows what is due and is only on the Cashbook tab", async ({ page }) => {
+    await start(page);
+    await page.evaluate(() => {
+      const d = new Date().toISOString().slice(0, 10);
+      localStorage.setItem('dairy_farm_v1_reminders', JSON.stringify([{ id: 'r1', section: 'cow', title: 'Call the doctor', date: d, note: '', done: false }]));
+    });
+    await page.reload();
+    await expect(page.locator('#homeToday')).toContainText("Today's to-do");
+    await expect(page.locator('#homeToday')).toContainText('Call the doctor');
+    await page.locator('#homeToday [data-home-todo]').first().click();
+    await expect(page.locator('#overviewTabSection')).toBeVisible();
+    await expect(page.locator('#homeToday')).toBeHidden();
+  });
+
+  test('saving goals on Home show when and how much was saved, and + Add savings works', async ({ page }) => {
+    await start(page);
+    await expect(page.locator('#homeSavings .sg-row').first()).toBeVisible();
+    await expect(page.locator('#homeSavings .sg-hist').first()).toContainText('Rs.');
+    const before = await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_savings'))[0].contributions.length);
+    await page.locator('#homeSavings [data-home-save]').first().click();
+    await expect(page.locator('#quickSaveSheet')).toBeVisible();
+    await page.locator('#quickSaveAmount').fill('1234');
+    await page.locator('#quickSaveForm button[type="submit"]').click();
+    await expect(page.locator('#homeSavings')).toContainText('1,234');
+    const after = await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_savings')).reduce((n, g) => n + g.contributions.length, 0));
+    expect(after).toBeGreaterThan(before);
+  });
+});

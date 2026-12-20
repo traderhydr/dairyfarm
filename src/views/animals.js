@@ -15,7 +15,7 @@ import { setMode } from '../ui/mode.js';
 import { farmProfile } from './farm.js';
 import { prefersReducedMotion } from '../ui/motion.js';
 import { DEATH_CAUSES, recordDeath, restoreDeath } from '../lib/death.js';
-import { cropRows, healthRingHtml, monthTotals, overviewHtml, quickStatsHtml } from './overview.js';
+import { cropRows, healthRingHtml, homeSavingsHtml, homeTodayHtml, monthTotals, overviewHtml, quickStatsHtml } from './overview.js';
 import { farmHealth } from '../lib/farmhealth.js';
 import { weatherHtml } from './weather.js';
 import { todayStr } from '../lib/dates.js';
@@ -120,6 +120,8 @@ function renderCategories() {
   $('farmMapSub').textContent = `${c.total} animals`;
   $('farmOverview').innerHTML = overviewHtml();
   $('quickStats').innerHTML = quickStatsHtml();
+  $('homeToday').innerHTML = homeTodayHtml();
+  $('homeSavings').innerHTML = homeSavingsHtml();
   $('homeHealth').innerHTML = healthRingHtml(undefined, true) + weatherHtml(true);
   document.querySelectorAll('.farm-map [data-zone="home"] text').forEach((t) => { t.textContent = 'Accounts'; });
 }
@@ -490,6 +492,32 @@ export function initAnimals() {
     if (!dead) { closeSheets(); return; }
     commit();
     showToast(`${tag} saved as died.`);
+  });
+  $('homeToday').addEventListener('click', (e) => { if (e.target.closest('[data-home-todo]')) switchTab('overview'); });
+  $('homeSavings').addEventListener('click', (e) => {
+    if (e.target.closest('[data-home-savings]')) { switchTab('savings'); return; }
+    const save = e.target.closest('[data-home-save]');
+    if (!save) return;
+    const g = state.savingsGoals.find((x) => x.id === save.getAttribute('data-home-save'));
+    if (!g) return;
+    $('quickSaveGoal').value = g.id;
+    $('quickSaveWho').textContent = g.name;
+    $('quickSaveAmount').value = '';
+    $('quickSaveDate').value = todayStr();
+    openSheet('quickSaveSheet');
+    $('quickSaveAmount').focus();
+  });
+  { const q = $('quickSaveSheet'); if (q) document.body.appendChild(q); }
+  $('quickSaveForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const g = state.savingsGoals.find((x) => x.id === $('quickSaveGoal').value);
+    const amount = parseFloat($('quickSaveAmount').value);
+    const date = $('quickSaveDate').value;
+    if (!g || !date || !(amount > 0)) return;
+    g.contributions = g.contributions || [];
+    g.contributions.push({ id: 'gc-' + Date.now(), date, amount, note: '' });
+    commit();
+    showToast('Savings added.');
   });
   $('quickStats').addEventListener('click', (e) => {
     const c = e.target.closest('[data-qs]');

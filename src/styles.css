@@ -374,6 +374,7 @@ details.insights[open] > summary { border-bottom: 1px solid var(--border); }
 
 /* overview + reminders belong on the Cashbook (home) tab only */
 body:not([data-tab="finance"]) #homeHealth,
+body:not([data-tab="finance"]) #homeToday,
 body:not([data-tab="finance"]) #quickStats,
 body:not([data-tab="finance"]) #herdCard,
 body:not([data-tab="finance"]) #quickActions,
@@ -382,6 +383,8 @@ body:not([data-tab="finance"]) #overviewSection,
 body:not([data-tab="finance"]) #farmAlertsSection { display: none; }
 /* an open ledger replaces the all-ledgers overview and reminders */
 body.ledger-open #homeHealth,
+body.ledger-open #homeToday,
+body.ledger-open #homeSavings,
 body.ledger-open #quickStats,
 body.ledger-open #herdCard,
 body.ledger-open #quickActions,
@@ -1313,3 +1316,38 @@ body.dark-mode .tag-pending, body.dark-mode .preg-due { background: #3a2e12; col
 .ft-node.ft-kid a, .ft-node.ft-kid button { text-align: left; }
 .preg-actions .pa-btn { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.7rem 1rem; min-height: 0; white-space: nowrap; }
 .preg-actions .preg-calve-main { flex: 1 1 auto; }
+
+/* search */
+.gs-results { margin-top: 0.8rem; display: grid; gap: 0.9rem; max-height: 60vh; overflow-y: auto; }
+.gs-hint { opacity: 0.65; font-size: 0.85rem; }
+.gs-group h3 { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; margin-bottom: 0.3rem; }
+.gs-group h3 em { font-style: normal; background: var(--surface-2); border-radius: 999px; padding: 0 0.45rem; margin-left: 0.3rem; }
+.gs-item { display: grid; width: 100%; text-align: left; padding: 0.6rem 0.8rem; border-radius: 0.9rem; background: var(--surface-2); margin-bottom: 0.35rem; color: var(--text); }
+.gs-item b { font-size: 0.92rem; }
+.gs-item span { font-size: 0.78rem; opacity: 0.65; }
+/* today's to-do on Home */
+#homeToday:empty { display: none; }
+.todo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1rem; box-shadow: var(--shadow-2); color: var(--text); display: grid; gap: 0.6rem; }
+.todo-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.todo-head h2 { font-size: 1rem; font-weight: 800; }
+.todo-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 0.9rem; background: var(--surface-2); text-align: left; width: 100%; color: var(--text); }
+.todo-row .ev-ico { font-size: 1.25rem; }
+.todo-row b { display: block; font-size: 0.9rem; }
+.todo-row small { opacity: 0.65; font-size: 0.75rem; }
+.todo-row.late { background: #fde8e4; } .todo-row.today { background: #fdf3d0; }
+body.dark-mode .todo-row.late { background: #3d1f1b; } body.dark-mode .todo-row.today { background: #3a2e12; }
+.todo-clear { font-weight: 700; color: var(--primary); }
+/* saving goals on Home */
+#homeSavings:empty { display: none; }
+.sg-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1rem; display: grid; gap: 0.9rem; box-shadow: var(--shadow-2); color: var(--text); }
+.sg-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.sg-head h2 { font-size: 1rem; font-weight: 700; }
+.sg-row { display: grid; gap: 0.3rem; }
+.sg-top { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.9rem; } .sg-top span { font-weight: 800; color: var(--primary); }
+.sg-bar { height: 0.55rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; } .sg-bar i { display: block; height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.6s ease; }
+.sg-row small { opacity: 0.7; font-size: 0.78rem; }
+.sg-hist { display: grid; gap: 0.15rem; margin-top: 0.1rem; }
+.sg-hist div { display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.2rem 0.5rem; border-radius: 0.6rem; background: var(--surface-2); }
+.sg-hist b { color: var(--primary); }
+.sg-actions { display: flex; gap: 0.5rem; }
+.sg-more { text-align: left; font-size: 0.82rem; font-weight: 700; color: var(--primary); }
