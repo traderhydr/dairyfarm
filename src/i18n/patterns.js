@@ -16,6 +16,7 @@ export const PATTERNS = [
   [/^(\d+) entries$/, '$1 اندراجات'],
   [/^(\d+) entry$/, '$1 اندراج'],
   [/^(\d+) earlier entries?$/, '$1 پچھلے اندراجات'],
+  [/^Show all (\d+) entries ›$/, 'تمام $1 اندراجات دیکھیں ›'],
   [/^(\d+) Pregnant$/, '$1 حاملہ'],
   [/^(\d+) total AI records$/, 'کل $1 اے آئی ریکارڈ'],
   [/^(\d+) Milkers • (\d+) Wachi$/, '$1 دودھ دینے والیاں • $2 وچھیاں'],

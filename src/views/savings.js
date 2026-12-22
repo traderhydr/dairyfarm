@@ -41,10 +41,14 @@ function tile(label, value, tone = '') {
     </div>`;
 }
 
+const expandedGoals = new Set();
+
 function contributionRows(goal) {
   const all = goal.contributions || [];
   if (all.length === 0) return '<p class="text-xs text-slate-400 italic py-1">Nothing saved yet. Add your first amount below.</p>';
-  const recent = all.slice().reverse().slice(0, MAX_ROWS);
+  const open = expandedGoals.has(goal.id);
+  const sorted = all.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const recent = open ? sorted : sorted.slice(0, MAX_ROWS);
   const rows = recent.map((c) => `
     <div class="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-lg border border-slate-200/70">
       <div>
@@ -57,7 +61,10 @@ function contributionRows(goal) {
       </div>
     </div>`).join('');
   const more = all.length - recent.length;
-  return rows + (more > 0 ? `<p class="text-[11px] text-slate-400 px-1">+ ${more} earlier entr${more === 1 ? 'y' : 'ies'}</p>` : '');
+  const toggle = more > 0
+    ? `<button type="button" data-toggle-history="${escapeHtml(goal.id)}" class="text-xs font-semibold text-emerald-700 px-1 py-1">Show all ${all.length} entries &rsaquo;</button>`
+    : open && all.length > MAX_ROWS ? `<button type="button" data-toggle-history="${escapeHtml(goal.id)}" class="text-xs font-semibold text-emerald-700 px-1 py-1">Show fewer</button>` : '';
+  return rows + toggle;
 }
 
 function contributionForm(goal) {
@@ -269,6 +276,13 @@ export function initSavings() {
   });
 
   list.addEventListener('click', (e) => {
+    const tog = e.target.closest('[data-toggle-history]');
+    if (tog) {
+      const id = tog.getAttribute('data-toggle-history');
+      if (expandedGoals.has(id)) expandedGoals.delete(id); else expandedGoals.add(id);
+      renderSavings();
+      return;
+    }
     const editBtn = e.target.closest('[data-edit-goal]');
     if (editBtn) {
       const goal = state.savingsGoals.find((g) => g.id === editBtn.getAttribute('data-edit-goal'));

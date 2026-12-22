@@ -2649,3 +2649,26 @@ test.describe('search, today and saving history', () => {
     expect(after).toBeGreaterThan(before);
   });
 });
+
+test('savings history: "Show all" reveals the older entries and "Show fewer" hides them again', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+  await page.reload();
+  await loadSample(page);
+  await page.evaluate(() => {
+    const g = JSON.parse(localStorage.getItem('dairy_farm_v1_savings'));
+    g[0].contributions = Array.from({ length: 8 }, (_, i) => ({ id: 'x' + i, date: `2026-12-${String(10 + i).padStart(2, '0')}`, amount: 100 + i, note: '' }));
+    localStorage.setItem('dairy_farm_v1_savings', JSON.stringify(g));
+  });
+  await page.reload();
+  await tab(page, 'tabSavingsBtn');
+  const rows = page.locator('#savingsListContainer [data-delete-contribution]');
+  const card = page.locator('#savingsListContainer [data-toggle-history]').first();
+  await expect(card).toContainText('Show all 8 entries');
+  const first = await rows.count();
+  await card.click();
+  expect(await rows.count()).toBeGreaterThan(first);
+  await expect(page.locator('#savingsListContainer [data-toggle-history]').first()).toContainText('Show fewer');
+  await page.locator('#savingsListContainer [data-toggle-history]').first().click();
+  expect(await rows.count()).toBe(first);
+});
