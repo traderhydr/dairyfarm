@@ -83,8 +83,8 @@ export function renderTransactions() {
       <td class="py-3 pr-3 whitespace-nowrap text-xs text-slate-600">${formatDisplayDate(item.date)}</td>
       <td class="py-3 px-2">
         <div class="flex items-center gap-1.5">
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${badgeClass}">${escapeHtml(item.category)}</span>
-          ${ledger ? '' : `<span class="text-[11px] text-slate-500">${escapeHtml(names.get(ledgerIdOf(item, state.ledgers)))}</span>`}
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${badgeClass}">${escapeHtml(item.category)}</span>
+          ${ledger ? '' : `<span class="text-xs text-slate-500">${escapeHtml(names.get(ledgerIdOf(item, state.ledgers)))}</span>`}
         </div>
         ${item.note ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(item.note)}</p>` : ''}
       </td>
@@ -130,14 +130,14 @@ export function renderExpenseBreakdown() {
   if (totalIncome > 0) {
     const marginPct = Math.round(((totalIncome - totalExpense) / totalIncome) * 100);
     marginBadge.textContent = (marginPct >= 0 ? `+${marginPct}% Profit Margin` : `${marginPct}% Net Deficit`);
-    marginBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full border ' + (
+    marginBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full border ' + (
       marginPct >= 0
         ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
         : 'bg-rose-50 text-rose-700 border-rose-200'
     );
   } else {
     marginBadge.textContent = 'No Income Yet';
-    marginBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
+    marginBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
   }
 
   container.innerHTML = '';

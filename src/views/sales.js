@@ -108,8 +108,8 @@ export function renderSales() {
     const isProfit = profit >= 0;
 
     const profitBadge = isProfit
-      ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">+ ${formatCurrency(profit)} Profit</span>`
-      : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">- ${formatCurrency(Math.abs(profit))} Loss</span>`;
+      ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">+ ${formatCurrency(profit)} Profit</span>`
+      : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">- ${formatCurrency(Math.abs(profit))} Loss</span>`;
 
     const card = document.createElement('div');
     card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3';
@@ -134,15 +134,15 @@ export function renderSales() {
 
       <div class="grid grid-cols-3 gap-2">
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">Total Cost Spent</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">Total Cost Spent</span>
           <span class="text-xs sm:text-sm font-bold text-slate-700">${formatCurrency(cost)}</span>
         </div>
         <div class="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200">
-          <span class="block text-[10px] uppercase font-semibold text-emerald-700">Sale Price</span>
+          <span class="block text-xs uppercase font-semibold text-emerald-700">Sale Price</span>
           <span class="text-xs sm:text-sm font-bold text-emerald-900">${formatCurrency(price)}</span>
         </div>
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">Net Outcome</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">Net Outcome</span>
           <span class="text-xs sm:text-sm font-bold ${isProfit ? 'text-emerald-700' : 'text-rose-600'}">${isProfit ? '+ ' : '- '}${formatCurrency(Math.abs(profit))}</span>
         </div>
       </div>

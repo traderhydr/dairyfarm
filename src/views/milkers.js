@@ -68,7 +68,7 @@ export function renderMilkers() {
           <div class="flex flex-wrap items-center gap-2">
             ${markHtml(markOf(cow))}
             <h3 class="animal-title"><span aria-hidden="true">${speciesEmoji(cow.species)}</span> ${escapeHtml(cow.tag)}</h3>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${escapeHtml(cow.status)}</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${escapeHtml(cow.status)}</span>
           </div>
           <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(cow.breed)}</p>
         </div>
@@ -82,21 +82,21 @@ export function renderMilkers() {
 
       <div class="grid grid-cols-3 gap-2">
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <label class="block text-[10px] uppercase font-semibold text-slate-400">Morning (AM)</label>
+          <label class="block text-xs uppercase font-semibold text-slate-400">Morning (AM)</label>
           <div class="flex items-center gap-1 mt-0.5">
             <input type="number" min="0" step="0.5" value="${am}" data-edit-milker="${cow.id}" data-field="morningMilk" aria-label="Morning Milk Liters" class="w-16 rounded border border-slate-300 px-1.5 py-0.5 text-xs font-bold text-slate-800" />
             <span class="text-xs text-slate-500">L</span>
           </div>
         </div>
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <label class="block text-[10px] uppercase font-semibold text-slate-400">Evening (PM)</label>
+          <label class="block text-xs uppercase font-semibold text-slate-400">Evening (PM)</label>
           <div class="flex items-center gap-1 mt-0.5">
             <input type="number" min="0" step="0.5" value="${pm}" data-edit-milker="${cow.id}" data-field="eveningMilk" aria-label="Evening Milk Liters" class="w-16 rounded border border-slate-300 px-1.5 py-0.5 text-xs font-bold text-slate-800" />
             <span class="text-xs text-slate-500">L</span>
           </div>
         </div>
         <div class="bg-sky-50/80 p-2.5 rounded-lg border border-sky-200">
-          <span class="block text-[10px] uppercase font-semibold text-sky-700">Daily Total</span>
+          <span class="block text-xs uppercase font-semibold text-sky-700">Daily Total</span>
           <span class="text-sm font-bold text-sky-900">${dailyTotal} L/day</span>
         </div>
       </div>

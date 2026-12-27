@@ -77,7 +77,7 @@ export function renderCrops() {
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(cropDisplayName(c))}</h3>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${c.status === 'Harvested' ? 'bg-sky-100 text-sky-800 border-sky-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200'}">${escapeHtml(c.status || 'Growing')}</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${c.status === 'Harvested' ? 'bg-sky-100 text-sky-800 border-sky-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200'}">${escapeHtml(c.status || 'Growing')}</span>
           </div>
           <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(c.season || '')} ${escapeHtml(String(c.year || ''))} &bull; ${escapeHtml(String(c.area))} ${escapeHtml(c.areaUnit || '')}${landLabel(c) ? ' &bull; ' + escapeHtml(landLabel(c)) : ''}${c.ownership === 'Theeka' ? ' &bull; Theeka' : ''}</p>
         </div>
@@ -88,9 +88,9 @@ export function renderCrops() {
         </div>
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <div class="bg-white p-2.5 rounded-lg border border-slate-200/80"><span class="block text-[10px] uppercase font-semibold text-slate-400">Total Cost</span><span class="text-xs font-bold text-slate-800">${formatCurrency(t.cost)}</span></div>
-        <div class="bg-white p-2.5 rounded-lg border border-slate-200/80"><span class="block text-[10px] uppercase font-semibold text-slate-400">Income</span><span class="text-xs font-bold text-slate-800">${formatCurrency(t.income)}</span></div>
-        <div class="crop-result p-2.5 rounded-lg border" data-state="${s}"><span class="block text-[10px] uppercase font-semibold">${s === 'loss' ? 'Loss' : s === 'profit' ? 'Profit' : 'Profit / Loss'}</span><span class="text-xs font-bold">${s === 'none' ? '—' : signed(t.net)}</span></div>
+        <div class="bg-white p-2.5 rounded-lg border border-slate-200/80"><span class="block text-xs uppercase font-semibold text-slate-400">Total Cost</span><span class="text-xs font-bold text-slate-800">${formatCurrency(t.cost)}</span></div>
+        <div class="bg-white p-2.5 rounded-lg border border-slate-200/80"><span class="block text-xs uppercase font-semibold text-slate-400">Income</span><span class="text-xs font-bold text-slate-800">${formatCurrency(t.income)}</span></div>
+        <div class="crop-result p-2.5 rounded-lg border" data-state="${s}"><span class="block text-xs uppercase font-semibold">${s === 'loss' ? 'Loss' : s === 'profit' ? 'Profit' : 'Profit / Loss'}</span><span class="text-xs font-bold">${s === 'none' ? '—' : signed(t.net)}</span></div>
       </div>`;
     container.appendChild(card);
   });
@@ -105,7 +105,7 @@ const row = (left, right, extra = '') => `
   </div>`;
 const section = (title, body, empty) => `
   <section class="space-y-1">
-    <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${title}</h3>
+    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">${title}</h3>
     <div class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white px-3">${body || `<p class="py-3 text-xs text-slate-400 italic">${empty}</p>`}</div>
   </section>`;
 const INPUT = 'w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500';
@@ -159,17 +159,17 @@ function detailHtml(c) {
     </div>
     <div class="rounded-xl border p-3 flex items-center justify-between gap-3" id="cropDetailHero" data-state="${s}">
       <div>
-        <p class="text-[11px] font-bold uppercase tracking-wider">${s === 'loss' ? 'Loss' : s === 'profit' ? 'Profit' : 'Profit / Loss'}</p>
+        <p class="text-xs font-bold uppercase tracking-wider">${s === 'loss' ? 'Loss' : s === 'profit' ? 'Profit' : 'Profit / Loss'}</p>
         <p class="text-2xl font-extrabold mt-0.5">${s === 'none' ? 'Rs. 0' : signed(t.net)}</p>
       </div>
       <p class="text-xs font-semibold text-right">${t.margin === null ? (t.cost > 0 ? 'No income yet' : '') : (t.margin >= 0 ? '+' : '') + t.margin + '% margin'}</p>
     </div>
     <div class="grid grid-cols-2 gap-3">
-      <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Cost</p><p class="text-base font-extrabold text-rose-600 mt-1">${formatCurrency(t.cost)}</p></div>
-      <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Income</p><p class="text-base font-extrabold text-emerald-600 mt-1">${formatCurrency(t.income)}</p></div>
+      <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Cost</p><p class="text-base font-extrabold text-rose-600 mt-1">${formatCurrency(t.cost)}</p></div>
+      <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Income</p><p class="text-base font-extrabold text-emerald-600 mt-1">${formatCurrency(t.income)}</p></div>
     </div>
     <dl class="grid grid-cols-2 gap-2">${facts.map(([k, v]) => `
-      <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><dt class="text-[10px] uppercase font-semibold text-slate-400">${k}</dt><dd class="text-xs font-bold text-slate-800 mt-0.5">${v}</dd></div>`).join('')}</dl>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><dt class="text-xs uppercase font-semibold text-slate-400">${k}</dt><dd class="text-xs font-bold text-slate-800 mt-0.5">${v}</dd></div>`).join('')}</dl>
     ${c.notes ? `<p class="text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/60"><strong>Notes:</strong> ${escapeHtml(c.notes)}</p>` : ''}
 
     ${breakdown ? section('Where the money went', breakdown, '') : ''}

@@ -37,7 +37,7 @@ const HOME = {
 };
 
 const chip = (text, cls = 'bg-slate-100 text-slate-700 border-slate-200') =>
-  `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${cls}">${text}</span>`;
+  `<span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${cls}">${text}</span>`;
 
 function statusChip(p) {
   if (p.died) return chip('Died', 'bg-slate-200 text-slate-600 border-slate-300');
@@ -167,7 +167,7 @@ const row = (left, right, extra = '', action = '') => `
 
 const section = (title, count, body, empty) => `
   <section class="space-y-1">
-    <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${title}${count ? ` <span class="text-slate-500">(${count})</span>` : ''}</h3>
+    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">${title}${count ? ` <span class="text-slate-500">(${count})</span>` : ''}</h3>
     <div class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white px-3">${body || `<p class="py-3 text-xs text-slate-400 italic">${empty}</p>`}</div>
   </section>`;
 
@@ -354,7 +354,7 @@ function profileHtml(p) {
     ${p.record && !p.sold && !p.died && tagPending(state, p.tag) ? `<div class="tag-pending"><span>This calf has no tag number yet.</span><button type="button" data-profile-action="settag" class="pa-btn pa-main">Add tag number</button></div>` : ''}
     ${breedingSectionHtml(p)}
     ${facts.length ? `<dl class="grid grid-cols-2 gap-2">${facts.map(([k, v]) => `
-      <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><dt class="text-[10px] uppercase font-semibold text-slate-400">${k}</dt><dd class="text-xs font-bold text-slate-800 mt-0.5">${v}</dd></div>`).join('')}</dl>` : ''}
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><dt class="text-xs uppercase font-semibold text-slate-400">${k}</dt><dd class="text-xs font-bold text-slate-800 mt-0.5">${v}</dd></div>`).join('')}</dl>` : ''}
     ${notes ? `<p class="text-sm text-slate-700 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/60"><span aria-hidden="true">\u{1F4DD}</span> ${escapeHtml(notes)}</p>` : ''}
     ${actions}
     ${cattle ? section('<span aria-hidden="true">\u{1F489}</span> AI &amp; pregnancy', p.ai.length, ai, '\u2014') : ''}

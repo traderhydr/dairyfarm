@@ -76,12 +76,12 @@ export function openDay(date) {
     </div>`;
   const group = (title, type, ico) => {
     const rows = d.entries.filter((t) => t.type === type);
-    return rows.length ? `<section class="space-y-1"><h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400"><span aria-hidden="true">${ico}</span> ${title} (${rows.length})</h3><div class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white px-3">${rows.map(entry).join('')}</div></section>` : '';
+    return rows.length ? `<section class="space-y-1"><h3 class="text-xs font-bold uppercase tracking-wider text-slate-400"><span aria-hidden="true">${ico}</span> ${title} (${rows.length})</h3><div class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white px-3">${rows.map(entry).join('')}</div></section>` : '';
   };
   $('dayBody').innerHTML = `
     <div class="rounded-xl border p-3 flex items-center justify-between gap-3 day-hero" data-state="${tone}">
       <div>
-        <p class="text-[11px] font-bold uppercase tracking-wider">${tone === 'loss' ? 'Loss' : tone === 'profit' ? 'Profit' : 'Profit / Loss'}</p>
+        <p class="text-xs font-bold uppercase tracking-wider">${tone === 'loss' ? 'Loss' : tone === 'profit' ? 'Profit' : 'Profit / Loss'}</p>
         <p class="text-2xl font-extrabold mt-0.5">${d.entries.length ? signed(d.net) : 'Rs. 0'}</p>
       </div>
       <p class="text-xs font-semibold text-right">In ${formatCurrency(d.income)}<br />Out ${formatCurrency(d.expense)}</p>

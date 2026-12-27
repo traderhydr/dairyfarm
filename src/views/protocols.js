@@ -46,8 +46,8 @@ export function protocolTaskCard(rec) {
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
           <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(rec.type)}</h3>
-          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border bg-amber-100 text-amber-900 border-amber-300">Breeding Protocol</span>
-          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusClass}">${escapeHtml(rec.status === 'Scheduled' ? 'Scheduled' : rec.status)}</span>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-amber-100 text-amber-900 border-amber-300">Breeding Protocol</span>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${statusClass}">${escapeHtml(rec.status === 'Scheduled' ? 'Scheduled' : rec.status)}</span>
         </div>
         <p class="text-xs text-slate-600 mt-0.5">Animal: <button type="button" data-open-profile="${escapeHtml(rec.target)}" class="font-semibold text-slate-800 underline decoration-slate-300">${escapeHtml(rec.target)}</button>${stepOf}</p>
       </div>
@@ -92,7 +92,7 @@ function activeCard(view) {
     <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-3 space-y-2.5" data-active-protocol="${escapeHtml(protocol.id)}">
       <div class="flex items-center justify-between gap-2">
         <p class="font-bold text-sm text-slate-900">${escapeHtml(protocol.templateName)}</p>
-        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-amber-100 text-amber-900 border-amber-300">Active</span>
+        <span class="text-xs font-semibold px-2 py-0.5 rounded-full border bg-amber-100 text-amber-900 border-amber-300">Active</span>
       </div>
       <p class="text-xs text-slate-600">Day 0: ${escapeHtml(dateTimeText(protocol.day0))}</p>
       ${next ? `<p class="text-sm font-bold ${DUE_COLOR[due.state]}">Step ${Number(next.stepIndex) + 1} of ${Number(total)}: ${escapeHtml(next.type)} &mdash; ${escapeHtml(due.text)}</p>`
@@ -148,11 +148,11 @@ export function breedingSectionHtml(profile) {
     </div>` : '';
   return `
     <section class="space-y-2" data-breeding-section>
-      <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Breeding / Reproduction</h3>
+      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Breeding / Reproduction</h3>
       ${active ? activeCard(protocolView(state, active)) : ''}
       ${pd}
       ${startBtn}
-      ${views.length ? `<div class="rounded-xl border border-slate-200 bg-white px-3 divide-y divide-slate-100"><p class="py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Past protocols (${views.length})</p>${views.map(historyRow).join('')}</div>`
+      ${views.length ? `<div class="rounded-xl border border-slate-200 bg-white px-3 divide-y divide-slate-100"><p class="py-2 text-xs font-bold uppercase tracking-wider text-slate-400">Past protocols (${views.length})</p>${views.map(historyRow).join('')}</div>`
         : ''}
     </section>`;
 }

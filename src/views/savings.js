@@ -36,7 +36,7 @@ function tile(label, value, tone = '') {
   const valueColor = tone === 'good' ? 'text-emerald-900' : 'text-slate-800';
   return `
     <div class="${toneClasses} p-2.5 rounded-lg border">
-      <span class="block text-[10px] uppercase font-semibold ${labelColor}">${label}</span>
+      <span class="block text-xs uppercase font-semibold ${labelColor}">${label}</span>
       <span class="text-xs sm:text-sm font-bold ${valueColor}">${value}</span>
     </div>`;
 }
@@ -57,7 +57,7 @@ function contributionRows(goal) {
       </div>
       <div class="flex items-center gap-2">
         <span class="font-bold text-emerald-700">+ ${formatCurrency(c.amount)}</span>
-        <button type="button" data-delete-contribution="${c.id}" data-goal-id="${goal.id}" class="text-[11px] text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded hover:bg-rose-50 transition">Remove</button>
+        <button type="button" data-delete-contribution="${c.id}" data-goal-id="${goal.id}" class="text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded hover:bg-rose-50 transition">Remove</button>
       </div>
     </div>`).join('');
   const more = all.length - recent.length;
@@ -77,7 +77,7 @@ function contributionForm(goal) {
         <input type="text" name="note" placeholder="Note (optional)" aria-label="Note" class="${INPUT}" />
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-        <label class="flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer">
+        <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
           <input type="checkbox" name="syncCashbook" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
           <span>Also add to Cashbook</span>
         </label>
@@ -90,8 +90,8 @@ function goalCard(goal) {
   const progress = goalProgress(goal);
   const perMonth = suggestedMonthly(goal);
   const badge = progress.reached
-    ? '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Goal reached</span>'
-    : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-200">${progress.percent}% saved</span>`;
+    ? '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Goal reached</span>'
+    : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-200">${progress.percent}% saved</span>`;
   const subtitle = goal.notes
     ? escapeHtml(goal.notes)
     : goal.targetDate ? `Target date ${formatDisplayDate(goal.targetDate)}` : 'Set aside a little at a time';
@@ -132,7 +132,7 @@ function goalCard(goal) {
     </div>
 
     <div class="space-y-1.5">
-      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Savings history</p>
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Savings history</p>
       ${contributionRows(goal)}
     </div>
 

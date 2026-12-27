@@ -128,7 +128,7 @@ export function renderAlerts() {
     card.innerHTML = `
       <div class="flex items-center justify-between gap-1.5">
         <span class="font-bold text-xs text-slate-900">${escapeHtml(a.title)}</span>
-        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${a.color}">${escapeHtml(a.tag)}</span>
+        <span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${a.color}">${escapeHtml(a.tag)}</span>
       </div>
       <p class="text-xs text-slate-600 leading-snug">${escapeHtml(a.detail)}</p>
     `;

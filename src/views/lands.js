@@ -41,7 +41,7 @@ export function renderLands() {
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(l.name)}</h3>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${theeka ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-emerald-100 text-emerald-800 border-emerald-200'}">${theeka ? 'Theeka (Rented)' : 'Own land'}</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${theeka ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-emerald-100 text-emerald-800 border-emerald-200'}">${theeka ? 'Theeka (Rented)' : 'Own land'}</span>
           </div>
           ${l.owner ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(l.owner)}</p>` : ''}
         </div>
@@ -51,7 +51,7 @@ export function renderLands() {
         </div>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${tiles.map(([k, v]) => `
-        <div class="bg-white p-2.5 rounded-lg border border-slate-200/80"><span class="block text-[10px] uppercase font-semibold text-slate-400">${k}</span><span class="text-xs font-bold text-slate-800">${escapeHtml(v)}</span></div>`).join('')}</div>
+        <div class="bg-white p-2.5 rounded-lg border border-slate-200/80"><span class="block text-xs uppercase font-semibold text-slate-400">${k}</span><span class="text-xs font-bold text-slate-800">${escapeHtml(v)}</span></div>`).join('')}</div>
       ${l.notes ? `<p class="text-xs text-slate-600 bg-white px-3 py-2 rounded-lg border border-slate-200/60"><strong>Notes:</strong> ${escapeHtml(l.notes)}</p>` : ''}`;
     container.appendChild(card);
   });

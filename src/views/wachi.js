@@ -49,7 +49,7 @@ export function renderWachi() {
           <div class="flex flex-wrap items-center gap-2">
             ${markHtml(markOf(wachi))}
             <h3 class="animal-title"><span aria-hidden="true">${speciesEmoji(wachi.species)}</span> ${escapeHtml(wachi.tag)}</h3>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${escapeHtml(wachi.stage)}</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${escapeHtml(wachi.stage)}</span>
           </div>
           <p class="text-xs text-slate-500 mt-0.5">Breed / Mother: <span class="font-medium text-slate-700">${escapeHtml(wachi.breed)}</span></p>
         </div>
@@ -74,15 +74,15 @@ export function renderWachi() {
 
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">Current Age</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">Current Age</span>
           <span class="text-xs font-bold text-slate-800">${escapeHtml(String(wachi.ageMonths))} Months</span>
         </div>
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">Approx. Weight</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">Approx. Weight</span>
           <span class="text-xs font-bold text-slate-800">${escapeHtml(String(wachi.weightKg))} kg</span>
         </div>
         <div class="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200 col-span-2 sm:col-span-1">
-          <span class="block text-[10px] uppercase font-semibold text-emerald-700">1st AI Target Guide</span>
+          <span class="block text-xs uppercase font-semibold text-emerald-700">1st AI Target Guide</span>
           <span class="text-xs font-semibold text-emerald-900">${wachi.weightKg >= 250 || wachi.ageMonths >= 15 ? 'Ready for Breeding Check' : 'Target: ~15 mo / 250+ kg'}</span>
         </div>
       </div>

@@ -151,7 +151,7 @@
           <label id="accountPasswordLabel" for="accountPassword" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
           <input id="accountPassword" type="password" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
-        <label id="accountTermsField" class="hidden flex items-start gap-2 text-[11px] text-slate-600">
+        <label id="accountTermsField" class="hidden flex items-start gap-2 text-xs text-slate-600">
           <input id="accountTerms" type="checkbox" class="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
           <span>I agree to the <a href="privacy.html" target="_blank" rel="noopener" class="text-emerald-700 font-semibold underline">Privacy Policy</a>.</span>
         </label>
@@ -171,7 +171,7 @@
         <button id="accountSyncNowBtn" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">Sync now</button>
         <button id="accountSignOutBtn" type="button" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold px-4 py-2.5 rounded-xl transition">Sign out</button>
         <button id="accountDeleteBtn" type="button" class="w-full text-xs text-rose-600 hover:bg-rose-50 font-semibold px-3 py-2 rounded-xl transition">Delete my account and data</button>
-        <p class="text-[11px] text-slate-400 text-center"><a href="privacy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a></p>
+        <p class="text-xs text-slate-400 text-center"><a href="privacy.html" target="_blank" rel="noopener" class="underline">Privacy Policy</a></p>
       </div>
     </div>
   </div>
@@ -197,7 +197,7 @@
     <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-100 max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">1-Click Calving Workflow</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">1-Click Calving Workflow</span>
           <h3 class="text-base font-bold text-slate-900 mt-1.5">Register Newborn Calf &amp; Fresh Milker</h3>
           <p id="calvingMotherSubtitle" class="text-xs text-slate-500 mt-0.5">Mother: —</p>
         </div>
@@ -242,11 +242,11 @@
           </label>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label for="freshMorningInput" class="block text-[11px] font-semibold text-sky-800 mb-0.5">Fresh Morning Milk (L)</label>
+              <label for="freshMorningInput" class="block text-xs font-semibold text-sky-800 mb-0.5">Fresh Morning Milk (L)</label>
               <input id="freshMorningInput" type="number" min="0" step="0.5" value="10" class="w-full rounded-lg border border-sky-300 bg-white px-2.5 py-1.5 text-xs font-semibold" />
             </div>
             <div>
-              <label for="freshEveningInput" class="block text-[11px] font-semibold text-sky-800 mb-0.5">Fresh Evening Milk (L)</label>
+              <label for="freshEveningInput" class="block text-xs font-semibold text-sky-800 mb-0.5">Fresh Evening Milk (L)</label>
               <input id="freshEveningInput" type="number" min="0" step="0.5" value="9.5" class="w-full rounded-lg border border-sky-300 bg-white px-2.5 py-1.5 text-xs font-semibold" />
             </div>
           </div>
@@ -274,7 +274,7 @@
     <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-white/80 max-h-[90vh] overflow-y-auto space-y-4">
       <div class="flex items-start justify-between gap-2 border-b border-slate-200/80 pb-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Mobile App Setup</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Mobile App Setup</span>
           <h3 class="text-base font-extrabold text-slate-900 mt-1">Install on Android &amp; iPhone (iOS)</h3>
           <p class="text-xs text-slate-500">This app is pre-configured with full-screen mobile icons and offline browser storage.</p>
         </div>
@@ -442,7 +442,7 @@
     <section id="overviewSection" aria-label="Farm Overview Metrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
       <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
         <div class="flex items-center justify-between">
-          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Income</p>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Income</p>
           <span class="kpi-ico" aria-hidden="true">💵</span>
         </div>
         <p id="totalIncomeDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-1.5">Rs. 0</p>
@@ -451,7 +451,7 @@
 
       <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
         <div class="flex items-center justify-between">
-          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Expenses</p>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Expenses</p>
           <span class="kpi-ico" aria-hidden="true">💸</span>
         </div>
         <p id="totalExpenseDisplay" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1.5">Rs. 0</p>
@@ -460,7 +460,7 @@
 
       <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
         <div class="flex items-center justify-between">
-          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Net Balance</p>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Net Balance</p>
           <span class="kpi-ico" aria-hidden="true">📊</span>
         </div>
         <p id="netBalanceDisplay" class="text-lg sm:text-xl font-extrabold text-slate-800 mt-1.5">Rs. 0</p>
@@ -468,7 +468,7 @@
 
       <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
         <div class="flex items-center justify-between">
-          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Feed Due</p>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Feed Due</p>
           <span class="kpi-ico" aria-hidden="true">🌽</span>
         </div>
         <p id="wandaDueDisplay" class="text-lg sm:text-xl font-extrabold text-indigo-600 mt-1.5">Rs. 0</p>
@@ -477,7 +477,7 @@
 
       <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
         <div class="flex items-center justify-between">
-          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">AI &amp; Pregnancy</p>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">AI &amp; Pregnancy</p>
           <span class="kpi-ico" aria-hidden="true">🐂</span>
         </div>
         <p id="pregnantCountDisplay" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1.5">0 Pregnant</p>
@@ -486,7 +486,7 @@
 
       <div class="kpi-card bg-white p-3.5 rounded-2xl border border-slate-200/90">
         <div class="flex items-center justify-between">
-          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Milkers &amp; Wachi</p>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Milkers &amp; Wachi</p>
           <span class="kpi-ico" aria-hidden="true">🥛</span>
         </div>
         <p id="herdMilkersDisplay" class="text-lg sm:text-xl font-extrabold text-sky-600 mt-1.5">0 L/day</p>
@@ -525,13 +525,13 @@
 
         <!-- Extra Farm Modules (Moved from Main Bar) -->
         <div class="space-y-2 farm-only">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 px-1">More</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 px-1">More</p>
           <button id="tabMilkersBtn" type="button" class="w-full px-3.5 py-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left">
             <span class="flex items-center gap-2">
               <span class="drawer-ico" aria-hidden="true">🥛</span>
               <span>Milkers</span>
             </span>
-            <span id="milkersTabBadge" class="text-[11px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            <span id="milkersTabBadge" class="text-xs bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
           </button>
 
           <button id="tabBreedingBtn" type="button" class="w-full px-3.5 py-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left">
@@ -539,7 +539,7 @@
               <span class="drawer-ico" aria-hidden="true">🐂</span>
               <span>Cow AI</span>
             </span>
-            <span id="breedingTabBadge" class="text-[11px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            <span id="breedingTabBadge" class="text-xs bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
           </button>
 
           <button id="tabWachiBtn" type="button" class="w-full px-3.5 py-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left">
@@ -547,7 +547,7 @@
               <span class="drawer-ico" aria-hidden="true">🐮</span>
               <span>Wachi (Heifers)</span>
             </span>
-            <span id="wachiTabBadge" class="text-[11px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            <span id="wachiTabBadge" class="text-xs bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
           </button>
 
           <button id="tabGoatsBtn" type="button" class="w-full px-3.5 py-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left">
@@ -555,7 +555,7 @@
               <span class="drawer-ico" aria-hidden="true">🐐</span>
               <span>Goats &amp; Sheep</span>
             </span>
-            <span id="goatsTabBadge" class="text-[11px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            <span id="goatsTabBadge" class="text-xs bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
           </button>
 
           <button id="tabHorsesBtn" type="button" class="w-full px-3.5 py-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left">
@@ -563,7 +563,7 @@
               <span class="drawer-ico" aria-hidden="true">🐴</span>
               <span>Horses</span>
             </span>
-            <span id="horsesTabBadge" class="text-[11px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            <span id="horsesTabBadge" class="text-xs bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
           </button>
 
           <button id="tabHealthBtn" type="button" class="w-full px-3.5 py-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left">
@@ -571,7 +571,7 @@
               <span class="drawer-ico" aria-hidden="true">💉</span>
               <span>Vaccination &amp; Deworming</span>
             </span>
-            <span id="healthTabBadge" class="text-[11px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            <span id="healthTabBadge" class="text-xs bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
           </button>
 
           <button id="tabSalesBtn" type="button" class="w-full px-3.5 py-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left">
@@ -579,7 +579,7 @@
               <span class="drawer-ico" aria-hidden="true">🤝</span>
               <span>Sold Cows</span>
             </span>
-            <span id="salesTabBadge" class="text-[11px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            <span id="salesTabBadge" class="text-xs bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
           </button>
 
           <button id="tabDoodhiBtn" type="button" class="w-full px-3.5 py-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left">
@@ -587,7 +587,7 @@
               <span class="drawer-ico" aria-hidden="true">🚚</span>
               <span>Milk Buyers (Doodhi)</span>
             </span>
-            <span id="doodhiTabBadge" class="text-[11px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            <span id="doodhiTabBadge" class="text-xs bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
           </button>
 
           <button id="tabSavingsBtn" type="button" class="w-full px-3.5 py-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left">
@@ -595,20 +595,20 @@
               <span class="drawer-ico" aria-hidden="true">🏦</span>
               <span>Savings Goals</span>
             </span>
-            <span id="savingsTabBadge" class="text-[11px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+            <span id="savingsTabBadge" class="text-xs bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full">0</span>
           </button>
         </div>
 
         <!-- App settings & data tools (moved out of the header to keep it compact) -->
         <div class="space-y-2 pt-2 border-t border-slate-200/70">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">App</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">App</p>
           <button id="openInstallGuideBtn" type="button" class="drawer-action is-primary">Install App (Android / iPhone)</button>
           <button id="remindersBtn" type="button" class="drawer-action hidden"><span id="remindersBtnLabel">Reminders: Off</span></button>
           <button id="themeToggleBtn" type="button" class="drawer-action"><span id="themeToggleLabel">Dark Mode</span></button>
         </div>
 
         <div class="space-y-2 pt-2 border-t border-slate-200/70">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Your data</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">Your data</p>
           <button id="backupJsonBtn" type="button" class="drawer-action">Save Backup (.json)</button>
           <label for="restoreJsonInput" class="cursor-pointer drawer-action">Restore Backup</label>
           <input id="restoreJsonInput" type="file" accept=".json,application/json" class="hidden" />
@@ -617,13 +617,13 @@
         </div>
 
         <div class="space-y-2 pt-2 border-t border-slate-200/70">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Start fresh</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">Start fresh</p>
           <button id="resetDemoBtn" type="button" class="drawer-action">Load Sample Data</button>
           <button id="clearAllBtn" type="button" class="drawer-action is-danger">Clear All Records</button>
         </div>
       </div>
 
-      <div class="pt-3 border-t border-slate-200/70 text-[11px] text-slate-500 flex items-center justify-between">
+      <div class="pt-3 border-t border-slate-200/70 text-xs text-slate-500 flex items-center justify-between">
         <span id="drawerVersion">Dairy Farm Manager</span>
         <span class="font-semibold text-emerald-700">Auto-Saved</span>
       </div>
@@ -779,10 +779,10 @@
         <h2 id="ledgerTitle" class="text-lg font-bold text-slate-900 truncate"></h2>
         <p id="ledgerNote" class="hidden text-xs text-slate-500 -mt-2"></p>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Income</p><p id="ledgerIncome" class="text-lg font-extrabold text-emerald-600 mt-1"></p><p id="ledgerIncomeCount" class="text-xs text-slate-400"></p></div>
-          <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Expenses</p><p id="ledgerExpense" class="text-lg font-extrabold text-rose-600 mt-1"></p><p id="ledgerExpenseCount" class="text-xs text-slate-400"></p></div>
-          <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Balance</p><p id="ledgerNet" class="text-lg font-extrabold mt-1"></p><p class="text-xs text-slate-400">Income &minus; expenses</p></div>
-          <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Entries</p><p id="ledgerEntryCount" class="text-lg font-extrabold text-slate-800 mt-1">0</p><p class="text-xs text-slate-400">In this ledger</p></div>
+          <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Income</p><p id="ledgerIncome" class="text-lg font-extrabold text-emerald-600 mt-1"></p><p id="ledgerIncomeCount" class="text-xs text-slate-400"></p></div>
+          <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Expenses</p><p id="ledgerExpense" class="text-lg font-extrabold text-rose-600 mt-1"></p><p id="ledgerExpenseCount" class="text-xs text-slate-400"></p></div>
+          <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Balance</p><p id="ledgerNet" class="text-lg font-extrabold mt-1"></p><p class="text-xs text-slate-400">Income &minus; expenses</p></div>
+          <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Entries</p><p id="ledgerEntryCount" class="text-lg font-extrabold text-slate-800 mt-1">0</p><p class="text-xs text-slate-400">In this ledger</p></div>
         </div>
       </div>
 
@@ -820,14 +820,14 @@
         </div>
         <div class="rounded-xl border p-3 flex items-center justify-between gap-3" id="profitHero">
           <div>
-            <p id="profitLabel" class="text-[11px] font-bold uppercase tracking-wider">Profit</p>
+            <p id="profitLabel" class="text-xs font-bold uppercase tracking-wider">Profit</p>
             <p id="profitNet" class="text-2xl font-extrabold mt-0.5">Rs. 0</p>
           </div>
           <p id="profitMargin" class="text-xs font-semibold text-right"></p>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Income</p><p id="profitIncome" class="text-base font-extrabold text-emerald-600 mt-1">Rs. 0</p></div>
-          <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Expenses</p><p id="profitExpense" class="text-base font-extrabold text-rose-600 mt-1">Rs. 0</p></div>
+          <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Income</p><p id="profitIncome" class="text-base font-extrabold text-emerald-600 mt-1">Rs. 0</p></div>
+          <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Expenses</p><p id="profitExpense" class="text-base font-extrabold text-rose-600 mt-1">Rs. 0</p></div>
         </div>
         <details class="profit-days" open>
           <summary class="text-xs font-semibold text-slate-600 cursor-pointer select-none py-1"><span id="profitDaysTitle">Day by day</span></summary>
@@ -849,7 +849,7 @@
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Visual Expense Breakdown</h3>
-            <span id="profitMarginBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0% Margin</span>
+            <span id="profitMarginBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0% Margin</span>
           </div>
           <div id="expenseBreakdownContainer" class="space-y-2.5"></div>
         </div>
@@ -858,7 +858,7 @@
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Last 6 Months</h3>
-            <span class="flex items-center gap-3 text-[11px] text-slate-500">
+            <span class="flex items-center gap-3 text-xs text-slate-500">
               <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Income</span>
               <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Expenses</span>
             </span>
@@ -1099,13 +1099,13 @@
 
         <div id="wandaSummary" class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Feed Summary</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Feed Summary</p>
             <p id="wandaSummaryBags" class="text-xs text-slate-500"></p>
           </div>
           <div class="grid grid-cols-3 gap-2">
-            <div class="ledger-stat"><p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Feed Cost</p><p id="wandaTotalCost" class="text-[13px] whitespace-nowrap font-extrabold text-slate-900 mt-1">Rs. 0</p></div>
-            <div class="ledger-stat"><p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Paid</p><p id="wandaTotalPaid" class="text-[13px] whitespace-nowrap font-extrabold text-emerald-600 mt-1">Rs. 0</p></div>
-            <div class="ledger-stat"><p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Balance Due</p><p id="wandaTotalDue" class="text-[13px] whitespace-nowrap font-extrabold text-rose-600 mt-1">Rs. 0</p></div>
+            <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Feed Cost</p><p id="wandaTotalCost" class="text-sm whitespace-nowrap font-extrabold text-slate-900 mt-1">Rs. 0</p></div>
+            <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Paid</p><p id="wandaTotalPaid" class="text-sm whitespace-nowrap font-extrabold text-emerald-600 mt-1">Rs. 0</p></div>
+            <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Balance Due</p><p id="wandaTotalDue" class="text-sm whitespace-nowrap font-extrabold text-rose-600 mt-1">Rs. 0</p></div>
           </div>
           <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Feed paid"><div id="wandaTotalBar" class="goal-fill h-full rounded-full" style="width: 0%"></div></div>
         </div>
@@ -1199,7 +1199,7 @@
             <h2 class="text-base font-bold text-slate-900"><span class="h-ico" aria-hidden="true">🥛</span>Milking Cows</h2>
           </div>
           <div class="bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-xl text-right">
-            <span class="block text-[10px] uppercase font-semibold text-sky-600">Total Farm Daily Milk</span>
+            <span class="block text-xs uppercase font-semibold text-sky-600">Total Farm Daily Milk</span>
             <span id="farmTotalMilkBanner" class="text-sm font-bold text-sky-900">0 L / day</span>
           </div>
         </div>
@@ -1215,25 +1215,25 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div>
-              <label for="milkSaleDate" class="block text-[10px] font-semibold uppercase text-emerald-900 mb-0.5">Sale Date</label>
+              <label for="milkSaleDate" class="block text-xs font-semibold uppercase text-emerald-900 mb-0.5">Sale Date</label>
               <input id="milkSaleDate" type="date" required class="w-full rounded-lg border border-emerald-300 bg-white px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
-              <label for="milkSaleLiters" class="block text-[10px] font-semibold uppercase text-emerald-900 mb-0.5">Herd Milk (L)</label>
+              <label for="milkSaleLiters" class="block text-xs font-semibold uppercase text-emerald-900 mb-0.5">Herd Milk (L)</label>
               <input id="milkSaleLiters" type="number" min="0.5" step="0.5" value="39.5" required class="w-full rounded-lg border border-emerald-300 bg-white px-2 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
-              <label for="milkHomeUse" class="block text-[10px] font-semibold uppercase text-emerald-900 mb-0.5">Home/Calf Use (L)</label>
+              <label for="milkHomeUse" class="block text-xs font-semibold uppercase text-emerald-900 mb-0.5">Home/Calf Use (L)</label>
               <input id="milkHomeUse" type="number" min="0" step="0.5" value="2" required class="w-full rounded-lg border border-emerald-300 bg-white px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
-              <label for="milkRatePerLiter" class="block text-[10px] font-semibold uppercase text-emerald-900 mb-0.5">Rate (Rs./L)</label>
+              <label for="milkRatePerLiter" class="block text-xs font-semibold uppercase text-emerald-900 mb-0.5">Rate (Rs./L)</label>
               <input id="milkRatePerLiter" type="number" min="1" step="any" value="200" required class="w-full rounded-lg border border-emerald-300 bg-white px-2 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-            <span id="quickMilkFormulaText" class="text-[11px] font-medium text-emerald-800">Net Sold: 37.5 L &times; Rs. 200/L</span>
+            <span id="quickMilkFormulaText" class="text-xs font-medium text-emerald-800">Net Sold: 37.5 L &times; Rs. 200/L</span>
             <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg shadow-2xs transition">
               + Log Milk Income to Cashbook
             </button>
@@ -1478,7 +1478,7 @@
 
           <div id="saleCalvesBox" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
             <p class="text-xs font-semibold text-slate-700">Sell with her calf?</p>
-            <p class="text-[11px] text-slate-500">Tick a calf to sell it with her.</p>
+            <p class="text-xs text-slate-500">Tick a calf to sell it with her.</p>
             <div id="saleCalvesList" class="space-y-1.5"></div>
           </div>
 
@@ -1539,15 +1539,15 @@
         <!-- Sales Summary Banner -->
         <div class="grid grid-cols-3 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/90">
           <div>
-            <span class="block text-[10px] uppercase font-semibold text-slate-400">Total Cost Spent</span>
+            <span class="block text-xs uppercase font-semibold text-slate-400">Total Cost Spent</span>
             <span id="salesTotalCostBanner" class="text-xs sm:text-sm font-bold text-slate-700">Rs. 0</span>
           </div>
           <div>
-            <span class="block text-[10px] uppercase font-semibold text-slate-400">Total Sale Revenue</span>
+            <span class="block text-xs uppercase font-semibold text-slate-400">Total Sale Revenue</span>
             <span id="salesTotalRevBanner" class="text-xs sm:text-sm font-bold text-emerald-700">Rs. 0</span>
           </div>
           <div>
-            <span class="block text-[10px] uppercase font-semibold text-slate-400">Net Cattle Profit</span>
+            <span class="block text-xs uppercase font-semibold text-slate-400">Net Cattle Profit</span>
             <span id="salesNetProfitBanner" class="text-xs sm:text-sm font-bold text-emerald-800">Rs. 0</span>
           </div>
         </div>
@@ -1641,7 +1641,7 @@
             <h2 class="text-base font-bold text-slate-900"><span class="h-ico" aria-hidden="true">🚚</span>Milk Buyers (Doodhi)</h2>
           </div>
           <div class="bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-xl text-right">
-            <span class="block text-[10px] uppercase font-semibold text-sky-700">Total Doodhi Receivable</span>
+            <span class="block text-xs uppercase font-semibold text-sky-700">Total Doodhi Receivable</span>
             <span id="doodhiTotalReceivableBanner" class="text-sm font-bold text-sky-950">Rs. 0</span>
           </div>
         </div>
@@ -1737,7 +1737,7 @@
             <p id="goatsSummary" class="text-xs text-slate-500"></p>
           </div>
           <div class="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-right">
-            <span class="block text-[10px] uppercase font-semibold text-slate-500">Total Animals</span>
+            <span class="block text-xs uppercase font-semibold text-slate-500">Total Animals</span>
             <span id="goatsTotalBanner" class="text-sm font-bold text-slate-900">0</span>
           </div>
         </div>
@@ -1828,7 +1828,7 @@
             <p id="horsesSummary" class="text-xs text-slate-500"></p>
           </div>
           <div class="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-right">
-            <span class="block text-[10px] uppercase font-semibold text-slate-500">Monthly Feed &amp; Care</span>
+            <span class="block text-xs uppercase font-semibold text-slate-500">Monthly Feed &amp; Care</span>
             <span id="horsesCostBanner" class="text-sm font-bold text-slate-900">Rs. 0</span>
           </div>
         </div>
@@ -1871,7 +1871,7 @@
               <input id="cropYear" type="number" min="2000" max="2100" step="1" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 pt-1">Land</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 pt-1">Land</p>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="cropLand" class="block text-xs font-semibold text-slate-700 mb-1">Land / Field</label>
@@ -1902,7 +1902,7 @@
               <input id="cropSowing" type="date"  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 pt-1">Seed</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 pt-1">Seed</p>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="cropSeedVariety" class="block text-xs font-semibold text-slate-700 mb-1">Seed Variety / Details</label>
@@ -1914,7 +1914,7 @@
             </div>
           </div>
           <p id="cropSeedNeeded" class="hidden text-xs text-slate-500 -mt-1.5"></p>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 pt-1">Water</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 pt-1">Water</p>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="cropWater" class="block text-xs font-semibold text-slate-700 mb-1">Water Source</label>
@@ -1930,8 +1930,8 @@
               <input id="cropNotes" type="text" placeholder="e.g. Sown after cotton picking" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           <div id="cropInitialBox" class="space-y-3.5 rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Costs so far (Rs. - leave empty if none)</p>
-            <p class="text-[11px] text-slate-500 -mt-2">More costs and harvests can be added later.</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Costs so far (Rs. - leave empty if none)</p>
+            <p class="text-xs text-slate-500 -mt-2">More costs and harvests can be added later.</p>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="cRent" class="block text-xs font-semibold text-slate-700 mb-1">Land Rent / Theeka (Rs.)</label>
@@ -1980,7 +1980,7 @@
               <input id="cOther" type="number" min="0" step="any" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 pt-1">Harvest so far (optional)</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 pt-1">Harvest so far (optional)</p>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="cYieldQty" class="block text-xs font-semibold text-slate-700 mb-1">Total Yield</label>
@@ -2018,14 +2018,14 @@
         </div>
         <div id="cropsHero" class="rounded-xl border p-3 flex items-center justify-between gap-3">
           <div>
-            <p id="cropsHeroLabel" class="text-[11px] font-bold uppercase tracking-wider">Profit / Loss</p>
+            <p id="cropsHeroLabel" class="text-xs font-bold uppercase tracking-wider">Profit / Loss</p>
             <p id="cropsHeroNet" class="text-2xl font-extrabold mt-0.5">Rs. 0</p>
           </div>
           <p id="cropsHeroSub" class="text-xs font-semibold text-right"></p>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Cost</p><p id="cropsCost" class="text-base font-extrabold text-rose-600 mt-1">Rs. 0</p></div>
-          <div class="ledger-stat"><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Income</p><p id="cropsIncome" class="text-base font-extrabold text-emerald-600 mt-1">Rs. 0</p></div>
+          <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Cost</p><p id="cropsCost" class="text-base font-extrabold text-rose-600 mt-1">Rs. 0</p></div>
+          <div class="ledger-stat"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Income</p><p id="cropsIncome" class="text-base font-extrabold text-emerald-600 mt-1">Rs. 0</p></div>
         </div>
         <details class="profit-days">
           <summary class="text-xs font-semibold text-slate-600 cursor-pointer select-none py-1">Profit by crop</summary>
@@ -2104,7 +2104,7 @@
             <p id="landsSummary" class="text-xs text-slate-500"></p>
           </div>
           <div class="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-right">
-            <span class="block text-[10px] uppercase font-semibold text-slate-500">Total Land</span>
+            <span class="block text-xs uppercase font-semibold text-slate-500">Total Land</span>
             <span id="landsTotalBanner" class="text-sm font-bold text-slate-900">0 acres</span>
           </div>
         </div>
@@ -2218,7 +2218,7 @@
             <h2 class="text-base font-bold text-slate-900"><span class="h-ico" aria-hidden="true">🏦</span>Savings Goals</h2>
           </div>
           <div class="bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-xl text-right">
-            <span class="block text-[10px] uppercase font-semibold text-sky-700">Total saved</span>
+            <span class="block text-xs uppercase font-semibold text-sky-700">Total saved</span>
             <span id="savingsTotalBanner" class="text-sm font-bold text-sky-950">Rs. 0</span>
           </div>
         </div>

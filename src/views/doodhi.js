@@ -54,8 +54,8 @@ export function renderDoodhi() {
     const isSettled = remAmount <= 0;
 
     const statusBadge = isSettled
-      ? '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Account Settled</span>'
-      : '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-200">Balance Receivable</span>';
+      ? '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Account Settled</span>'
+      : '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-200">Balance Receivable</span>';
 
     const payRowsHtml = payments.length === 0
       ? '<p class="text-xs text-slate-400 italic py-1">No payments received yet.</p>'
@@ -67,7 +67,7 @@ export function renderDoodhi() {
             </div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-emerald-700">+ ${formatCurrency(p.amount)}</span>
-              <button type="button" data-delete-doodhi-pay="${p.id}" data-doodhi-id="${acc.id}" class="text-[11px] text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded hover:bg-rose-50 transition">
+              <button type="button" data-delete-doodhi-pay="${p.id}" data-doodhi-id="${acc.id}" class="text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded hover:bg-rose-50 transition">
                 Remove
               </button>
             </div>
@@ -95,21 +95,21 @@ export function renderDoodhi() {
 
       <div class="grid grid-cols-3 gap-2">
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">Total Milk Bill</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">Total Milk Bill</span>
           <span class="text-xs sm:text-sm font-bold text-slate-800">${formatCurrency(totalBill)}</span>
         </div>
         <div class="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200">
-          <span class="block text-[10px] uppercase font-semibold text-emerald-700">Received So Far</span>
+          <span class="block text-xs uppercase font-semibold text-emerald-700">Received So Far</span>
           <span class="text-xs sm:text-sm font-bold text-emerald-800">${formatCurrency(recdAmount)}</span>
         </div>
         <div class="bg-sky-50/70 p-2.5 rounded-lg border border-sky-200">
-          <span class="block text-[10px] uppercase font-semibold text-sky-700">Balance Due</span>
+          <span class="block text-xs uppercase font-semibold text-sky-700">Balance Due</span>
           <span class="text-xs sm:text-sm font-bold text-sky-950">${formatCurrency(remAmount)}</span>
         </div>
       </div>
 
       <div class="space-y-1">
-        <div class="flex justify-between text-[11px] font-medium text-slate-600">
+        <div class="flex justify-between text-xs font-medium text-slate-600">
           <span>Settlement Progress (${payments.length} receipt${payments.length === 1 ? '' : 's'})</span>
           <span>${pct}% Received</span>
         </div>
@@ -119,7 +119,7 @@ export function renderDoodhi() {
       </div>
 
       <div class="space-y-1.5">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Payments Received History</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Payments Received History</p>
         ${payRowsHtml}
       </div>
 
@@ -132,7 +132,7 @@ export function renderDoodhi() {
           <input type="text" name="payNote" placeholder="Note (e.g. Final settlement)" aria-label="Payment Note" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <label class="flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer">
+          <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
             <input type="checkbox" name="syncCashbook" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
             <span>Also add to Cashbook</span>
           </label>

@@ -52,8 +52,8 @@ export function renderWanda() {
     const isFullyPaid = remainingAmount <= 0;
 
     const statusBadge = isFullyPaid
-      ? '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Fully Paid</span>'
-      : '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">Installments Active</span>';
+      ? '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Fully Paid</span>'
+      : '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">Installments Active</span>';
 
     const instRowsHtml = installments.length === 0
       ? '<p class="text-xs text-slate-400 italic py-1">No installments paid yet.</p>'
@@ -65,7 +65,7 @@ export function renderWanda() {
             </div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-emerald-700">${formatCurrency(inst.amount)}</span>
-              <button type="button" data-delete-inst="${inst.id}" data-batch-id="${batch.id}" class="text-[11px] text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded hover:bg-rose-50 transition">
+              <button type="button" data-delete-inst="${inst.id}" data-batch-id="${batch.id}" class="text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded hover:bg-rose-50 transition">
                 Remove
               </button>
             </div>
@@ -94,22 +94,22 @@ export function renderWanda() {
       <!-- Bill Breakdown Grid -->
       <div class="grid grid-cols-3 gap-2">
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">Total Stock Bill</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">Total Stock Bill</span>
           <span class="text-xs sm:text-sm font-bold text-slate-800">${formatCurrency(totalBill)}</span>
         </div>
         <div class="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200">
-          <span class="block text-[10px] uppercase font-semibold text-emerald-700">Paid So Far</span>
+          <span class="block text-xs uppercase font-semibold text-emerald-700">Paid So Far</span>
           <span class="text-xs sm:text-sm font-bold text-emerald-800">${formatCurrency(paidAmount)}</span>
         </div>
         <div class="bg-indigo-50/70 p-2.5 rounded-lg border border-indigo-200">
-          <span class="block text-[10px] uppercase font-semibold text-indigo-700">Remaining Due</span>
+          <span class="block text-xs uppercase font-semibold text-indigo-700">Remaining Due</span>
           <span class="text-xs sm:text-sm font-bold text-indigo-900">${formatCurrency(remainingAmount)}</span>
         </div>
       </div>
 
       <!-- Repayment Progress Bar -->
       <div class="space-y-1">
-        <div class="flex justify-between text-[11px] font-medium text-slate-600">
+        <div class="flex justify-between text-xs font-medium text-slate-600">
           <span>Monthly Repayment Progress (${installments.length} installment${installments.length === 1 ? '' : 's'})</span>
           <span>${percentPaid}% Paid</span>
         </div>
@@ -120,7 +120,7 @@ export function renderWanda() {
 
       <!-- Installment History List -->
       <div class="space-y-1.5">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Installment History</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Installment History</p>
         ${instRowsHtml}
       </div>
 
@@ -134,7 +134,7 @@ export function renderWanda() {
           <input type="text" name="instNote" placeholder="Note (e.g. 3rd week payment)" aria-label="Installment Note" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <label class="flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer">
+          <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
             <input type="checkbox" name="syncCashbook" checked class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
             <span>Also add to Cashbook</span>
           </label>

@@ -68,7 +68,7 @@ export function renderBreeding() {
           <div class="flex flex-wrap items-center gap-2">
             ${markOfTag(state, record.cowTag) ? markHtml(markOfTag(state, record.cowTag)) : ''}
             <h3 class="animal-title"><span aria-hidden="true">${speciesEmoji(species)}</span> ${escapeHtml(record.cowTag)}</h3>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${escapeHtml(record.pregStatus)}</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${escapeHtml(record.pregStatus)}</span>
           </div>
           <p class="text-xs text-slate-500 mt-0.5">Bull / Semen: <span class="font-medium text-slate-700">${escapeHtml(record.semenBull || 'Not specified')}</span></p>
         </div>
@@ -92,19 +92,19 @@ export function renderBreeding() {
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">AI Date</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">AI Date</span>
           <span class="text-xs font-bold text-slate-800">${formatDisplayDate(record.aiDate)}</span>
         </div>
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">21-Day Heat Check</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">21-Day Heat Check</span>
           <span class="text-xs font-semibold text-slate-700">${heatDate}</span>
         </div>
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">60-Day PD Check</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">60-Day PD Check</span>
           <span class="text-xs font-semibold text-slate-700">${pdDate}</span>
         </div>
         <div class="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200">
-          <span class="block text-[10px] uppercase font-semibold text-emerald-700">Expected Calving</span>
+          <span class="block text-xs uppercase font-semibold text-emerald-700">Expected Calving</span>
           <span class="text-xs font-bold text-emerald-900">${calvingDate}</span>
         </div>
       </div>

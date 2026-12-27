@@ -2131,7 +2131,7 @@ test.describe('animal marks', () => {
     const badge = page.locator('#milkersListContainer .mark[data-color="red"]').first();
     await expect(badge).toHaveText('🐃');
     const size = await page.locator('#milkersListContainer .animal-title').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
-    expect(size).toBeGreaterThanOrEqual(19);
+    expect(size).toBeGreaterThanOrEqual(18);
   });
 });
 

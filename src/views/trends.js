@@ -51,8 +51,8 @@ export function renderTrends() {
       <line x1="${PAD.left}" x2="${W - PAD.right}" y1="${H - PAD.bottom}" y2="${H - PAD.bottom}" stroke="#cbd5e1" stroke-width="1"/>
       ${bars}
     </svg>
-    <table class="w-full text-[11px] mt-2">
-      <thead><tr class="text-slate-400 uppercase text-[10px]">
+    <table class="w-full text-xs mt-2">
+      <thead><tr class="text-slate-400 uppercase text-xs">
         <th class="text-left font-semibold py-1 pr-2">Month</th><th class="text-right font-semibold py-1 px-2">Income</th>
         <th class="text-right font-semibold py-1 px-2">Expenses</th><th class="text-right font-semibold py-1 pl-2">Net</th>
       </tr></thead>

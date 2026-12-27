@@ -66,7 +66,7 @@ export function renderHealth() {
         <div>
           <div class="flex items-center gap-2">
             <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(rec.type)}</h3>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(rec.status || 'Scheduled Booster')}</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(rec.status || 'Scheduled Booster')}</span>
           </div>
           <p class="text-xs text-slate-600 mt-0.5">Group / Animal: <span class="font-semibold text-slate-800">${escapeHtml(rec.target)}</span>${rec.disease ? ` &bull; Disease: <span class="font-semibold text-slate-800">${escapeHtml(rec.disease)}</span>` : ''}</p>
         </div>
@@ -84,15 +84,15 @@ export function renderHealth() {
 
       <div class="grid grid-cols-3 gap-2">
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">Date Given</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">Date Given</span>
           <span class="text-xs font-bold text-slate-800">${formatDisplayDate(rec.dateGiven)}</span>
         </div>
         <div class="bg-teal-50/80 p-2.5 rounded-lg border border-teal-200">
-          <span class="block text-[10px] uppercase font-semibold text-teal-700">Next Repeat Due</span>
+          <span class="block text-xs uppercase font-semibold text-teal-700">Next Repeat Due</span>
           <span class="text-xs font-bold text-teal-900">${nextDue}</span>
         </div>
         <div class="bg-white p-2.5 rounded-lg border border-slate-200/80">
-          <span class="block text-[10px] uppercase font-semibold text-slate-400">Medicine &amp; Cost</span>
+          <span class="block text-xs uppercase font-semibold text-slate-400">Medicine &amp; Cost</span>
           <span class="text-xs font-semibold text-slate-700">${escapeHtml(rec.medicine || 'Standard')} (${formatCurrency(rec.cost || 0)})</span>
         </div>
       </div>
