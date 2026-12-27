@@ -217,6 +217,7 @@
             <select id="calfActionSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
               <option value="wachi">Female Calf (Wachi) &rarr; Add to Wachi Tab</option>
               <option value="male_sale">Male Calf (Wacha) &rarr; Pre-fill in Sold Cows Tab</option>
+              <option value="died">Calf died during calving (stillborn)</option>
               <option value="none">Only Mark Cow as Calved</option>
             </select>
           </div>
@@ -250,6 +251,11 @@
             </div>
           </div>
         </div>
+
+        <label class="flex items-center gap-2 text-xs font-semibold text-rose-800 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2.5 cursor-pointer select-none">
+          <input id="calvingMotherDied" type="checkbox" class="rounded border-rose-300" />
+          <span>The mother died during calving</span>
+        </label>
 
         <div class="flex justify-end gap-2 pt-2">
           <button id="calvingCancelBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">

@@ -84,7 +84,7 @@ export function familyTree(tag, state) {
     const sex = c.sex || sexOf(cp, c) || (cp.wachi ? 'Female' : '');
     const key = c.tag;
     const kids = depth > 1 && !seen.includes(key) ? below(cp, depth - 1, [...seen, key]) : [];
-    return { tag: c.tag, born: c.born || '', sex, pending: tagPending(state, c.tag), status: c.sale ? 'Sold' : cp.died ? 'Died' : c.inHerd ? 'In herd' : '', kids };
+    return { tag: c.tag, born: c.born || '', sex, pending: tagPending(state, c.tag), status: c.sale ? 'Sold' : c.died || cp.died ? 'Died' : c.inHerd ? 'In herd' : '', kids };
   });
   return { up, sire, down: below(profile, 2, [profile.tag]) };
 }

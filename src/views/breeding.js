@@ -1,4 +1,5 @@
-import { speciesOfRecord, speciesOfTag } from '../lib/animals.js';
+import { buildProfile, speciesOfRecord, speciesOfTag } from '../lib/animals.js';
+import { recordDeath } from '../lib/death.js';
 import { pregnancyProgress, pregnancyTexts, todayStr } from '../lib/dates.js';
 import { gestationDays, normalizeSpecies, speciesEmoji } from '../lib/species.js';
 import { pendingCalfName } from '../lib/family.js';
@@ -136,6 +137,7 @@ function openCalvingModal(cowRecord) {
   document.getElementById('calfTempName').textContent = pendingCalfName(state, cowRecord.cowTag);
   document.getElementById('calvingDateInput').value = todayStr();
   document.getElementById('calfActionSelect').value = 'wachi';
+  document.getElementById('calvingMotherDied').checked = false;
   document.getElementById('calfDetailsFields').classList.remove('hidden');
   document.getElementById('calvingModal').classList.remove('hidden');
 }
@@ -288,18 +290,20 @@ export function initBreeding() {
 
     const calvingDate = document.getElementById('calvingDateInput').value;
     const action = document.getElementById('calfActionSelect').value;
+    const calfDied = action === 'died';
+    const motherDied = document.getElementById('calvingMotherDied').checked;
     const typedTag = document.getElementById('calfTagInput').value.trim();
     const calfTag = action === 'none' ? '' : typedTag || pendingCalfName(state, rec.cowTag);
-    const tagPending = action !== 'none' && !typedTag;
-    const sex = action === 'male_sale' ? 'Male' : 'Female';
+    const tagPending = action !== 'none' && !calfDied && !typedTag;
+    const sex = calfDied ? '' : action === 'male_sale' ? 'Male' : 'Female';
     const calfWeight = parseFloat(document.getElementById('calfBirthWeightInput').value) || 30;
-    const updateMilker = document.getElementById('calvingUpdateMilkerCheck').checked;
+    const updateMilker = document.getElementById('calvingUpdateMilkerCheck').checked && !motherDied;
     const freshAM = parseFloat(document.getElementById('freshMorningInput').value) || 0;
     const freshPM = parseFloat(document.getElementById('freshEveningInput').value) || 0;
 
     // 1. Mark Cow AI Record as Calved
     rec.pregStatus = 'Calved';
-    const calfNote = action !== 'none' && calfTag ? `Calved on ${formatDisplayDate(calvingDate)} (${calfTag}, ${calfWeight} kg)` : `Calved on ${formatDisplayDate(calvingDate)}`;
+    const calfNote = calfDied ? `Calved on ${formatDisplayDate(calvingDate)} (calf died during calving)` : action !== 'none' && calfTag ? `Calved on ${formatDisplayDate(calvingDate)} (${calfTag}, ${calfWeight} kg)` : `Calved on ${formatDisplayDate(calvingDate)}`;
     rec.notes = rec.notes ? `${rec.notes} | ${calfNote}` : calfNote;
 
     // 2. Update or Add Mother in Tab 4: Milkers
@@ -327,7 +331,7 @@ export function initBreeding() {
     // Baby record kept on the mother's AI record (shown in her profile)
     if (action !== 'none' && calfTag) {
       rec.calves = rec.calves || [];
-      rec.calves.push({ id: 'calf-' + Date.now(), tag: calfTag, date: calvingDate, weight: calfWeight, fate: action, sex, ...(tagPending ? { tagPending: true } : {}) });
+      rec.calves.push({ id: 'calf-' + Date.now(), tag: calfTag, date: calvingDate, weight: calfWeight, fate: action, sex, ...(calfDied ? { died: true } : {}), ...(tagPending ? { tagPending: true } : {}) });
     }
 
     // 3. Route Newborn Calf
@@ -349,10 +353,16 @@ export function initBreeding() {
       });
     }
 
-    commit();
-    closeCalvingModal(action !== 'male_sale');
+    if (motherDied) {
+      recordDeath(state, buildProfile(rec.cowTag, state), { date: calvingDate, cause: 'Calving problem', notes: calfDied ? 'Calf also died' : '' });
+    }
 
-    if (action === 'male_sale' && calfTag) {
+    commit();
+    closeCalvingModal(action !== 'male_sale' && !motherDied);
+
+    if (motherDied || calfDied) {
+      showToast(motherDied ? 'Calving saved. The mother is marked as died.' : 'Calving saved. The calf is recorded as died.');
+    } else if (action === 'male_sale' && calfTag) {
       switchTab('sales');
       openSheet('salesSheet');
       document.getElementById('saleCowTag').value = `${calfTag} — Male Calf of ${rec.cowTag}`;

@@ -78,7 +78,7 @@ export function buildProfile(tag, state) {
     if (found) Object.assign(found, Object.fromEntries(Object.entries(c).filter(([, v]) => v !== undefined && v !== '')));
     else calves.push({ ...c });
   };
-  ai.forEach((r) => (r.calves || []).forEach((c) => addCalf({ tag: c.tag, born: c.date, weightKg: c.weight, sex: c.sex })));
+  ai.forEach((r) => (r.calves || []).forEach((c) => addCalf({ tag: c.tag, born: c.date, weightKg: c.weight, sex: c.sex, died: c.died })));
   (state.wachiList || []).forEach((w) => {
     const dam = damOf(w);
     if (dam && sameAnimal(dam, displayTag) && !sameAnimal(w.tag, displayTag)) {

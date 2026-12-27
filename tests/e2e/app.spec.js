@@ -2691,3 +2691,36 @@ test('a long cashbook shows 60 entries first and "Show more" reveals the rest', 
   await page.locator('#txSearch').fill('n149');
   await expect(rows).toHaveCount(1);
 });
+
+test.describe('death during calving', () => {
+  const setup = async (page) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await loadSample(page);
+    await tab(page, 'tabBreedingBtn');
+  };
+  test('a calf that died is recorded on the cow, not added to Wachi, and shows as died in the family tree', async ({ page }) => {
+    await setup(page);
+    const wachiBefore = (await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_wachi')))).length;
+    await page.locator('[data-calve-cow]').first().click();
+    await fill(page, 'calfActionSelect', 'died');
+    await submit(page, 'calvingModalForm');
+    const wachi = await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_wachi')));
+    expect(wachi.length).toBe(wachiBefore);
+    const ai = (await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_breeding')))).find((r) => (r.calves || []).some((c) => c.died));
+    expect(ai.pregStatus).toBe('Calved');
+    await tab(page, 'tabAnimalsBtn');
+    await page.locator(`#animalsListContainer [data-open-profile="${ai.cowTag}"]`).click();
+    await expect(page.locator('#profileBody .family-tree')).toContainText('Died');
+  });
+  test('"the mother died during calving" marks her as died', async ({ page }) => {
+    await setup(page);
+    const tag = await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_breeding'))[0].cowTag);
+    await page.locator('[data-calve-cow]').first().click();
+    await page.locator('#calvingMotherDied').check();
+    await submit(page, 'calvingModalForm');
+    const deaths = await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_deaths') || '[]'));
+    expect(deaths.some((d) => d.tag === tag && d.cause === 'Calving problem')).toBe(true);
+  });
+});
