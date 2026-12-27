@@ -2329,7 +2329,8 @@ test.describe('AI history in the profile', () => {
     await submit(page, 'breedingForm');
     await expect(page.locator('#profileBody .ai-summary')).toContainText('1');
     // 20 days later she did not take: mark a repeat, which opens the next AI with the same semen
-    await page.locator('#profileBody [data-ai-act^="repeat:"]').last().click();
+    await page.locator('#profileBody [data-ai-act^="menu:"]').first().click();
+    await page.locator('#profileBody [data-ai-act^="repeat:"]').first().click();
     await expect(page.locator('#breedingSheet')).toBeVisible();
     await expect(page.locator('#semenBull')).toHaveValue('Sahiwal HF');
     await fill(page, 'aiDate', '2026-02-01');

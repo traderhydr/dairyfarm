@@ -294,18 +294,14 @@ function profileHtml(p) {
   aiAsc.forEach((r, i) => { n = i < cycleStart ? 0 : n + 1; numberOf.set(r.id, n); });
   const aiBtn = (act, id, label, cls = '') => `<button type="button" data-ai-act="${act}:${escapeHtml(id)}" class="text-xs font-semibold px-2 py-1 rounded-lg border border-slate-200 ${cls}">${label}</button>`;
   const aiRows = [...aiAsc].reverse().map((r) => {
-    const open = r.pregStatus === 'Awaiting PD Check';
-    const actions = [
-      aiBtn('edit', r.id, 'Edit'),
-      open && !p.sold ? aiBtn('preg', r.id, 'Pregnant ✓', 'text-emerald-700') : '',
-      open && !p.sold ? aiBtn('repeat', r.id, 'Not pregnant — repeat', 'text-amber-700') : '',
-      delBtn('cow', r.id)
-    ].filter(Boolean).join(' ');
+    // the running pregnancy is managed in the panel above (Update menu); its history row only names it
+    const current = p.pregnancy && p.pregnancy.id === r.id && !p.sold;
+    const actions = current ? delBtn('cow', r.id) : [aiBtn('edit', r.id, 'Edit'), delBtn('cow', r.id)].join(' ');
     const num = numberOf.get(r.id);
     return row(
       `${num ? `<span class="ai-num">#${num}</span> ` : ''}${formatDisplayDate(r.aiDate)} · ${escapeHtml(r.semenBull || 'Bull not noted')}`,
-      escapeHtml(r.pregStatus),
-      [r.pregStatus === 'Calved' || r.pregStatus === 'Repeat / Not Pregnant' ? '' : `Expected calving ${addDays(r.aiDate, gestationDays(speciesOfRecord(state, r)))}`, r.notes ? escapeHtml(r.notes) : ''].filter(Boolean).join(' · '),
+      current ? 'Current (see above)' : escapeHtml(r.pregStatus),
+      current ? '' : r.notes ? escapeHtml(r.notes) : '',
       `<div class="flex flex-wrap justify-end gap-1">${actions}</div>`
     );
   }).join('');
@@ -323,17 +319,6 @@ function profileHtml(p) {
     [h.disease ? `Disease: ${escapeHtml(h.disease)}` : '', h.medicine ? escapeHtml(h.medicine) : ''].filter(Boolean).join(' · '),
     `<button type="button" data-health-edit="${escapeHtml(h.id)}" class="text-xs font-semibold px-2 py-1 rounded-lg border border-slate-200">Edit</button> ${delBtn('health', h.id)}`
   )).join('');
-
-  const calves = p.calves.map((c) => {
-    const status = c.sale
-      ? `Sold ${formatDisplayDate(c.sale.saleDate)}${c.sale.withCalves && c.sale.withCalves.some((x) => x.tag === c.tag) ? ' with mother' : ''}`
-      : c.inHerd ? `In herd${c.stage ? ' · ' + escapeHtml(c.stage) : ''}` : 'Not in herd list';
-    return row(
-      profileLink(c.tag),
-      status,
-      [c.sex ? escapeHtml(c.sex) : '', c.born ? `Born ${formatDisplayDate(c.born)}` : '', c.weightKg ? `${escapeHtml(String(c.weightKg))} kg` : '', tagPending(state, c.tag) ? 'tag number not added yet' : ''].filter(Boolean).join(' · ')
-    );
-  }).join('');
 
   const cattle = p.kind === 'milker' || p.kind === 'wachi' || p.kind === 'other';
   const editBtn = p.record
@@ -374,7 +359,6 @@ function profileHtml(p) {
     ${actions}
     ${cattle ? section('<span aria-hidden="true">\u{1F489}</span> AI &amp; pregnancy', p.ai.length, ai, '\u2014') : ''}
     ${cattle ? familyHtml(p) : ''}
-    ${cattle ? section('<span aria-hidden="true">\u{1F42E}</span> Calves', p.calves.length, calves, '\u2014') : ''}
     ${section('<span aria-hidden="true">\u{1F48A}</span> Treatments', p.health.length, health, '\u2014')}`;
 }
 
