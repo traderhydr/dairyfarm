@@ -357,6 +357,74 @@
     <section id="homeHealth" aria-label="Farm health"></section>
 
     <section id="homeToday" aria-label="Today"></section>
+    <section id="homeMap" class="list-card space-y-4" aria-label="My farm">
+        <div class="map-head">
+          <h2 id="farmMapTitle">My Farm</h2>
+          <p id="farmMapSub" class="map-sub"></p>
+        </div>
+        <div id="zoneChips" class="zone-chips" role="tablist" aria-label="Farm areas"></div>
+        <div class="farm-map" id="farmMap">
+          <svg viewBox="0 0 400 340" role="group" aria-label="Farm map" focusable="false">
+            <defs>
+              <symbol id="mCow" viewBox="0 0 34 20" width="34" height="20"><rect x="7" y="13" width="3" height="6" fill="#444"/><rect x="21" y="13" width="3" height="6" fill="#444"/><ellipse cx="15" cy="10" rx="13" ry="7.5" fill="#fff"/><path d="M8 5q5-3 8 1t-3 5q-5 1-5-6z" fill="#2f2f2f"/><circle cx="22" cy="8" r="3" fill="#2f2f2f"/><circle cx="28" cy="8" r="5" fill="#fff"/><circle cx="30.5" cy="9" r="2.2" fill="#f4b6b6"/><circle cx="27" cy="5.6" r="1" fill="#2f2f2f"/></symbol>
+              <pattern id="mRows" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#8a5a3a"/><circle cx="7" cy="5" r="3.2" fill="#4f9d4a"/></pattern>
+              <pattern id="mCorn" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#8a5a3a"/><path d="M6 10V3M3 6l3 2 3-2M3 3l3 2 3-2" stroke="#9cc24b" stroke-width="1.5" fill="none" stroke-linecap="round"/></pattern>
+              <pattern id="mVeg" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#7a4e30"/><circle cx="8" cy="8" r="5" fill="#5bb04e"/></pattern>
+            </defs>
+            <rect width="400" height="340" rx="22" fill="#cfe5b0"/>
+            <path d="M0 116H400M0 226H400M140 0V230" stroke="#e7c98e" stroke-width="9"/>
+            <!-- House -->
+            <g data-zone="home" role="button" tabindex="0" aria-label="Cashbook">
+              <rect x="10" y="10" width="124" height="100" rx="12" fill="#a9d68a"/>
+              <rect x="36" y="30" width="62" height="44" rx="4" fill="#ede3cf"/><path d="M30 36l37-24 37 24z" fill="#d6453d"/><rect x="58" y="50" width="16" height="24" fill="#8a6a4a"/>
+              <circle cx="22" cy="40" r="9" fill="#3f8f45"/><circle cx="22" cy="76" r="8" fill="#4f9d4a"/><rect x="104" y="82" width="14" height="22" rx="4" fill="#4a86d8"/>
+              <g class="zone-pill"><rect x="40" y="2" width="54" height="18" rx="9"/><text x="67" y="15" text-anchor="middle">Cashbook</text></g>
+            </g>
+            <!-- Crops (two plots) -->
+            <g data-zone="crops" role="button" tabindex="0" aria-label="Crops">
+              <rect x="146" y="10" width="244" height="100" rx="12" fill="#a9d68a"/>
+              <rect x="154" y="18" width="228" height="84" rx="8" fill="url(#mRows)"/>
+              <rect x="146" y="128" width="244" height="92" rx="12" fill="#a9d68a"/>
+              <rect x="154" y="136" width="228" height="76" rx="8" fill="url(#mCorn)"/>
+              <g class="zone-pill"><rect x="238" y="2" width="60" height="18" rx="9"/><text x="268" y="15" text-anchor="middle">Crops</text></g>
+            </g>
+            <!-- Land -->
+            <g data-zone="lands" role="button" tabindex="0" aria-label="Land">
+              <rect x="10" y="126" width="124" height="94" rx="12" fill="#a9d68a"/>
+              <rect x="18" y="136" width="108" height="76" rx="8" fill="url(#mVeg)"/>
+              <g class="zone-pill"><rect x="42" y="118" width="50" height="18" rx="9"/><text x="67" y="131" text-anchor="middle">Land</text></g>
+            </g>
+            <!-- Animals -->
+            <g data-zone="animals" role="button" tabindex="0" aria-label="Animals">
+              <rect x="10" y="236" width="252" height="96" rx="14" fill="#a9d68a"/>
+              <rect x="16" y="242" width="240" height="84" rx="10" fill="#bfe39a" stroke="#8a6a4a" stroke-width="2.5" stroke-dasharray="3 5"/>
+              <rect x="24" y="252" width="40" height="28" rx="3" fill="#d6453d"/><path d="M20 254l24-14 24 14z" fill="#b8352f"/>
+              <circle cx="148" cy="288" r="10" fill="#e8b24a"/><circle cx="148" cy="288" r="5" fill="#c98f2c"/>
+              <g>
+                <use href="#mCow" x="92" y="250"/><use href="#mCow" x="176" y="254" transform="translate(0 0)"/>
+                <use href="#mCow" x="186" y="296"/><use href="#mCow" x="72" y="296"/>
+              </g>
+              <g class="zone-pill"><rect x="112" y="228" width="62" height="18" rx="9"/><text x="143" y="241" text-anchor="middle">Animals</text></g>
+            </g>
+            <!-- Milk tanks -->
+            <g data-zone="milk" role="button" tabindex="0" aria-label="Milk">
+              <rect x="270" y="236" width="122" height="46" rx="12" fill="#a8d4ee"/>
+              <circle cx="304" cy="259" r="15" fill="#4a86d8"/><circle cx="304" cy="259" r="9" fill="#8fc0ee"/><circle cx="352" cy="259" r="15" fill="#4a86d8"/><circle cx="352" cy="259" r="9" fill="#8fc0ee"/>
+              <g class="zone-pill"><rect x="304" y="228" width="50" height="18" rx="9"/><text x="329" y="241" text-anchor="middle">Milk</text></g>
+            </g>
+            <!-- Feed storage -->
+            <g data-zone="feed" role="button" tabindex="0" aria-label="Feed">
+              <rect x="270" y="288" width="122" height="44" rx="12" fill="#d9dde0"/>
+              <rect x="280" y="296" width="52" height="28" rx="3" fill="#6f8aa8"/><path d="M276 298l30-12 30 12z" fill="#55708f"/>
+              <circle cx="360" cy="310" r="10" fill="#c6cdd2"/><circle cx="376" cy="316" r="8" fill="#bcc4ca"/>
+              <g class="zone-pill"><rect x="304" y="280" width="50" height="18" rx="9"/><text x="329" y="293" text-anchor="middle">Feed</text></g>
+            </g>
+          </svg>
+        </div>
+        <p class="map-hint" id="mapHint"><span aria-hidden="true">👆</span> Tap an area to explore</p>
+        <div id="farmOverview" class="farm-overview"></div>
+        <div id="zoneCard" class="zone-card hidden" aria-live="polite"></div>
+    </section>
     <section id="quickStats" aria-label="Quick stats"></section>
 
     <section id="quickActions" class="quick-grid" aria-label="Quick actions">
@@ -2054,72 +2122,6 @@
     <!-- ANIMAL PROFILES -->
     <section id="animalsSection" class="hidden grid-cols-1 gap-4">
       <div class="list-card space-y-4">
-        <div class="map-head">
-          <h2 id="farmMapTitle">My Farm</h2>
-          <p id="farmMapSub" class="map-sub"></p>
-        </div>
-        <div id="zoneChips" class="zone-chips" role="tablist" aria-label="Farm areas"></div>
-        <div class="farm-map" id="farmMap">
-          <svg viewBox="0 0 400 340" role="group" aria-label="Farm map" focusable="false">
-            <defs>
-              <symbol id="mCow" viewBox="0 0 34 20" width="34" height="20"><rect x="7" y="13" width="3" height="6" fill="#444"/><rect x="21" y="13" width="3" height="6" fill="#444"/><ellipse cx="15" cy="10" rx="13" ry="7.5" fill="#fff"/><path d="M8 5q5-3 8 1t-3 5q-5 1-5-6z" fill="#2f2f2f"/><circle cx="22" cy="8" r="3" fill="#2f2f2f"/><circle cx="28" cy="8" r="5" fill="#fff"/><circle cx="30.5" cy="9" r="2.2" fill="#f4b6b6"/><circle cx="27" cy="5.6" r="1" fill="#2f2f2f"/></symbol>
-              <pattern id="mRows" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#8a5a3a"/><circle cx="7" cy="5" r="3.2" fill="#4f9d4a"/></pattern>
-              <pattern id="mCorn" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#8a5a3a"/><path d="M6 10V3M3 6l3 2 3-2M3 3l3 2 3-2" stroke="#9cc24b" stroke-width="1.5" fill="none" stroke-linecap="round"/></pattern>
-              <pattern id="mVeg" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#7a4e30"/><circle cx="8" cy="8" r="5" fill="#5bb04e"/></pattern>
-            </defs>
-            <rect width="400" height="340" rx="22" fill="#cfe5b0"/>
-            <path d="M0 116H400M0 226H400M140 0V230" stroke="#e7c98e" stroke-width="9"/>
-            <!-- House -->
-            <g data-zone="home" role="button" tabindex="0" aria-label="Cashbook">
-              <rect x="10" y="10" width="124" height="100" rx="12" fill="#a9d68a"/>
-              <rect x="36" y="30" width="62" height="44" rx="4" fill="#ede3cf"/><path d="M30 36l37-24 37 24z" fill="#d6453d"/><rect x="58" y="50" width="16" height="24" fill="#8a6a4a"/>
-              <circle cx="22" cy="40" r="9" fill="#3f8f45"/><circle cx="22" cy="76" r="8" fill="#4f9d4a"/><rect x="104" y="82" width="14" height="22" rx="4" fill="#4a86d8"/>
-              <g class="zone-pill"><rect x="40" y="2" width="54" height="18" rx="9"/><text x="67" y="15" text-anchor="middle">Cashbook</text></g>
-            </g>
-            <!-- Crops (two plots) -->
-            <g data-zone="crops" role="button" tabindex="0" aria-label="Crops">
-              <rect x="146" y="10" width="244" height="100" rx="12" fill="#a9d68a"/>
-              <rect x="154" y="18" width="228" height="84" rx="8" fill="url(#mRows)"/>
-              <rect x="146" y="128" width="244" height="92" rx="12" fill="#a9d68a"/>
-              <rect x="154" y="136" width="228" height="76" rx="8" fill="url(#mCorn)"/>
-              <g class="zone-pill"><rect x="238" y="2" width="60" height="18" rx="9"/><text x="268" y="15" text-anchor="middle">Crops</text></g>
-            </g>
-            <!-- Land -->
-            <g data-zone="lands" role="button" tabindex="0" aria-label="Land">
-              <rect x="10" y="126" width="124" height="94" rx="12" fill="#a9d68a"/>
-              <rect x="18" y="136" width="108" height="76" rx="8" fill="url(#mVeg)"/>
-              <g class="zone-pill"><rect x="42" y="118" width="50" height="18" rx="9"/><text x="67" y="131" text-anchor="middle">Land</text></g>
-            </g>
-            <!-- Animals -->
-            <g data-zone="animals" role="button" tabindex="0" aria-label="Animals">
-              <rect x="10" y="236" width="252" height="96" rx="14" fill="#a9d68a"/>
-              <rect x="16" y="242" width="240" height="84" rx="10" fill="#bfe39a" stroke="#8a6a4a" stroke-width="2.5" stroke-dasharray="3 5"/>
-              <rect x="24" y="252" width="40" height="28" rx="3" fill="#d6453d"/><path d="M20 254l24-14 24 14z" fill="#b8352f"/>
-              <circle cx="148" cy="288" r="10" fill="#e8b24a"/><circle cx="148" cy="288" r="5" fill="#c98f2c"/>
-              <g>
-                <use href="#mCow" x="92" y="250"/><use href="#mCow" x="176" y="254" transform="translate(0 0)"/>
-                <use href="#mCow" x="186" y="296"/><use href="#mCow" x="72" y="296"/>
-              </g>
-              <g class="zone-pill"><rect x="112" y="228" width="62" height="18" rx="9"/><text x="143" y="241" text-anchor="middle">Animals</text></g>
-            </g>
-            <!-- Milk tanks -->
-            <g data-zone="milk" role="button" tabindex="0" aria-label="Milk">
-              <rect x="270" y="236" width="122" height="46" rx="12" fill="#a8d4ee"/>
-              <circle cx="304" cy="259" r="15" fill="#4a86d8"/><circle cx="304" cy="259" r="9" fill="#8fc0ee"/><circle cx="352" cy="259" r="15" fill="#4a86d8"/><circle cx="352" cy="259" r="9" fill="#8fc0ee"/>
-              <g class="zone-pill"><rect x="304" y="228" width="50" height="18" rx="9"/><text x="329" y="241" text-anchor="middle">Milk</text></g>
-            </g>
-            <!-- Feed storage -->
-            <g data-zone="feed" role="button" tabindex="0" aria-label="Feed">
-              <rect x="270" y="288" width="122" height="44" rx="12" fill="#d9dde0"/>
-              <rect x="280" y="296" width="52" height="28" rx="3" fill="#6f8aa8"/><path d="M276 298l30-12 30 12z" fill="#55708f"/>
-              <circle cx="360" cy="310" r="10" fill="#c6cdd2"/><circle cx="376" cy="316" r="8" fill="#bcc4ca"/>
-              <g class="zone-pill"><rect x="304" y="280" width="50" height="18" rx="9"/><text x="329" y="293" text-anchor="middle">Feed</text></g>
-            </g>
-          </svg>
-        </div>
-        <p class="map-hint" id="mapHint"><span aria-hidden="true">👆</span> Tap an area to explore</p>
-        <div id="farmOverview" class="farm-overview"></div>
-        <div id="zoneCard" class="zone-card hidden" aria-live="polite"></div>
         <div>
           <h3 class="section-h">Explore</h3>
           <div id="exploreGrid" class="explore-grid"></div>

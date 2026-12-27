@@ -375,6 +375,7 @@ details.insights[open] > summary { border-bottom: 1px solid var(--border); }
 /* overview + reminders belong on the Cashbook (home) tab only */
 body:not([data-tab="finance"]) #homeHealth,
 body:not([data-tab="finance"]) #homeToday,
+body:not([data-tab="finance"]) #homeMap,
 body:not([data-tab="finance"]) #quickStats,
 body:not([data-tab="finance"]) #herdCard,
 body:not([data-tab="finance"]) #quickActions,
@@ -384,6 +385,7 @@ body:not([data-tab="finance"]) #farmAlertsSection { display: none; }
 /* an open ledger replaces the all-ledgers overview and reminders */
 body.ledger-open #homeHealth,
 body.ledger-open #homeToday,
+body.ledger-open #homeMap,
 body.ledger-open #homeSavings,
 body.ledger-open #quickStats,
 body.ledger-open #herdCard,
@@ -1460,3 +1462,4 @@ a, button, input, select, textarea, summary, [role="button"] { touch-action: man
 html, body { overscroll-behavior-y: none; }
 .animal-card { content-visibility: auto; contain-intrinsic-size: auto 6.5rem; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.zone-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(14, 159, 110, 0.28); }
