@@ -26,6 +26,7 @@ test.beforeEach(async ({ page }) => {
       if (!sessionStorage.getItem('__lang_init')) {
         sessionStorage.setItem('__lang_init', '1');
         if (!localStorage.getItem('dairy_farm_lang')) localStorage.setItem('dairy_farm_lang', 'en');
+        if (!localStorage.getItem('dairy_start_tab')) localStorage.setItem('dairy_start_tab', 'finance');
       }
     } catch (e) { /* ignore */ }
   });
@@ -2723,4 +2724,14 @@ test.describe('death during calving', () => {
     const deaths = await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_deaths') || '[]'));
     expect(deaths.some((d) => d.tag === tag && d.cause === 'Calving problem')).toBe(true);
   });
+});
+
+test('the Animals screen (farm map and overview) is the home screen when the app opens', async ({ page }) => {
+  await page.evaluate(() => localStorage.removeItem('dairy_start_tab'));
+  await page.reload();
+  await expect(page.locator('#animalsSection')).toBeVisible();
+  await expect(page.locator('#farmOverview')).toBeVisible();
+  await expect(page.locator('#quickActions')).toBeHidden();
+  await tab(page, 'tabFinanceBtn');
+  await expect(page.locator('#quickActions')).toBeVisible();
 });
