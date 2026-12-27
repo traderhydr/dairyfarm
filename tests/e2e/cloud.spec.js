@@ -56,7 +56,6 @@ test.beforeEach(async ({ page }) => {
       if (!sessionStorage.getItem('__lang_init')) {
         sessionStorage.setItem('__lang_init', '1');
         if (!localStorage.getItem('dairy_farm_lang')) localStorage.setItem('dairy_farm_lang', 'en');
-        if (!localStorage.getItem('dairy_start_tab')) localStorage.setItem('dairy_start_tab', 'finance');
       }
     } catch (e) { /* ignore */ }
   });

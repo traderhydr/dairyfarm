@@ -11,7 +11,7 @@ import { playEnter } from './ui/motion.js';
 import { initSheets } from './ui/sheets.js';
 import { initTheme } from './ui/theme.js';
 import { initModal } from './ui/modal.js';
-import { initTabs, switchTab } from './ui/tabs.js';
+import { initTabs } from './ui/tabs.js';
 import { initSwipe } from './ui/swipe.js';
 import { initAlerts, renderAlerts } from './views/alerts.js';
 import { initAnimals, renderAnimals } from './views/animals.js';
@@ -119,11 +119,6 @@ function boot() {
   initDataManagement();
   initModal();
   initMode();
-  // the farm screen (map and overview) is the home screen every time the app opens; tests pin 'finance'
-  try {
-    const start = localStorage.getItem('dairy_start_tab') || 'animals';
-    if (document.body.dataset.mode !== 'crops' && start !== 'finance') switchTab(start);
-  } catch (e) { /* private mode */ }
   initTextSize();
   initConfirmDelete();
   initQuick();

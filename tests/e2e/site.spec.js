@@ -41,7 +41,7 @@ test.describe('landing page', () => {
     await page.goto(ROOT);
     await page.locator('.nav').getByRole('link', { name: 'Open the app' }).click();
     await expect(page).toHaveURL(new RegExp(`${APP}$`));
-    await expect(page.locator('#animalsSection')).toBeVisible();
+    await expect(page.locator('#totalIncomeDisplay')).toBeVisible();
   });
 
   test('links to the privacy policy and every in-page link target exists', async ({ page }) => {
@@ -81,7 +81,7 @@ test.describe('moving the app to /app/ does not strand anyone', () => {
   test('email sign-in and password-reset links that land on the front page are forwarded with their token', async ({ page }) => {
     await page.goto(`${ROOT}#access_token=abc123&refresh_token=r1&type=recovery`);
     await expect(page).toHaveURL(new RegExp(`${APP}#access_token=abc123&refresh_token=r1&type=recovery$`));
-    await expect(page.locator('#animalsSection')).toBeVisible();
+    await expect(page.locator('#totalIncomeDisplay')).toBeVisible();
 
     await page.goto(`${ROOT}?code=pkce-code-1`);
     await expect(page).toHaveURL(new RegExp(`${APP}\\?code=pkce-code-1$`));
@@ -114,7 +114,7 @@ test.describe('moving the app to /app/ does not strand anyone', () => {
     expect(scope).toMatch(/\/dairyfarm\/app\/$/);
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('#animalsSection')).toBeVisible();
+    await expect(page.locator('#totalIncomeDisplay')).toBeVisible();
   });
 
   test('the retired root service worker removes only its own cache and unregisters itself', async ({ page }) => {
