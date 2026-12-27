@@ -136,7 +136,7 @@
           <h3 id="accountTitle" class="text-base font-bold text-slate-900">Sign in</h3>
           <p id="accountSubtitle" class="text-xs text-slate-500 mt-0.5">Back up your farm records and use them on any phone.</p>
         </div>
-        <button id="accountCloseBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2.5 py-1 rounded-lg hover:bg-slate-100">Close &times;</button>
+        <button id="accountCloseBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2.5 py-1 rounded-lg hover:bg-slate-100 close-x" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <p id="accountError" role="alert" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
@@ -201,9 +201,7 @@
           <h3 class="text-base font-bold text-slate-900 mt-1.5">Register Newborn Calf &amp; Fresh Milker</h3>
           <p id="calvingMotherSubtitle" class="text-xs text-slate-500 mt-0.5">Mother: —</p>
         </div>
-        <button id="calvingCloseBtn" type="button" class="text-xs text-slate-400 hover:text-slate-700 px-2 py-1 rounded-lg">
-          Close
-        </button>
+        <button id="calvingCloseBtn" type="button" class="text-xs text-slate-400 hover:text-slate-700 px-2 py-1 rounded-lg close-x" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <form id="calvingModalForm" class="mt-4 space-y-3.5">
@@ -274,9 +272,7 @@
           <h3 class="text-base font-extrabold text-slate-900 mt-1">Install on Android &amp; iPhone (iOS)</h3>
           <p class="text-xs text-slate-500">This app is pre-configured with full-screen mobile icons and offline browser storage.</p>
         </div>
-        <button id="closeInstallGuideBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2.5 py-1 rounded-lg hover:bg-slate-100">
-          Close &times;
-        </button>
+        <button id="closeInstallGuideBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2.5 py-1 rounded-lg hover:bg-slate-100 close-x" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div class="space-y-3 text-xs text-slate-700">
@@ -450,9 +446,7 @@
               <h2 class="text-sm font-extrabold text-slate-900">Menu</h2>
             </div>
           </div>
-          <button id="closeSideMenuBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition">
-            Close &times;
-          </button>
+          <button id="closeSideMenuBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition close-x" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
 
         <!-- Extra Farm Modules (Moved from Main Bar) -->
@@ -628,7 +622,7 @@
       <div id="financeSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="financeSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="financeSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add Income or Expense</h2>
         <form id="financeForm" class="mt-4 space-y-3.5">
           <div>
@@ -722,7 +716,7 @@
       <div id="ledgerSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="ledgerSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <h2 id="ledgerSheetTitle" class="text-base font-bold text-slate-900 pr-16">New Ledger</h2>
           <form id="ledgerForm" class="mt-4 space-y-3.5">
             <div>
@@ -852,7 +846,7 @@
       <div id="breedingSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="breedingSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="breedingSheetTitle" class="text-base font-bold text-slate-900 pr-16">Record Cow AI &amp; Pregnancy</h2>
         <form id="breedingForm" class="mt-4 space-y-3.5">
           <div class="grid grid-cols-2 gap-3">
@@ -956,7 +950,7 @@
       <div id="wandaSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="wandaSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="wandaSheetTitle" class="text-base font-bold text-slate-900 pr-16">Purchase Monthly Feed Stock</h2>
         <form id="wandaForm" class="mt-4 space-y-3.5">
           <div class="grid grid-cols-2 gap-3">
@@ -1063,7 +1057,7 @@
       <div id="milkersSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="milkersSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="milkersSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add Milker (Milking Cow)</h2>
         <form id="milkerForm" class="mt-4 space-y-3.5">
           <div class="grid grid-cols-2 gap-3">
@@ -1193,7 +1187,7 @@
       <div id="wachiSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="wachiSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="wachiSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add Wachi (Heifer)</h2>
         <form id="wachiForm" class="mt-4 space-y-3.5">
           <div class="grid grid-cols-2 gap-3">
@@ -1289,7 +1283,7 @@
       <div id="healthSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="healthSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="healthSheetTitle" class="text-base font-bold text-slate-900 pr-16">Log Vaccination or Deworming</h2>
         <form id="healthForm" class="mt-4 space-y-3.5">
           <div>
@@ -1387,7 +1381,7 @@
       <div id="salesSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="salesSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="salesSheetTitle" class="text-base font-bold text-slate-900 pr-16">Record Sold Cow / Wachi</h2>
         <form id="salesForm" class="mt-4 space-y-3.5">
           <div>
@@ -1505,7 +1499,7 @@
       <div id="doodhiSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="doodhiSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="doodhiSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add Milk Buyer (Doodhi) Khata</h2>
         <form id="doodhiForm" class="mt-4 space-y-3.5">
           <div class="grid grid-cols-2 gap-3">
@@ -1598,7 +1592,7 @@
       <div id="goatsSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="goatsSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <h2 id="goatsSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add Goat / Sheep</h2>
           <form id="goatForm" class="mt-4 space-y-3.5">
           <div class="grid grid-cols-2 gap-3">
@@ -1689,7 +1683,7 @@
       <div id="horsesSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="horsesSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <h2 id="horsesSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add Horse</h2>
           <form id="horseForm" class="mt-4 space-y-3.5">
           <div class="grid grid-cols-2 gap-3">
@@ -1780,7 +1774,7 @@
       <div id="cropsSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="cropsSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <h2 id="cropsSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add Crop</h2>
           <form id="cropForm" class="mt-4 space-y-3.5">
           <div class="grid grid-cols-2 gap-3">
@@ -1938,7 +1932,7 @@
       <div id="cropDetailSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="cropDetailTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <div id="cropDetailBody" class="space-y-4"></div>
         </div>
       </div>
@@ -1982,7 +1976,7 @@
       <div id="landsSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="landsSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <h2 id="landsSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add Land</h2>
           <form id="landForm" class="mt-4 space-y-3.5">
           <div class="grid grid-cols-2 gap-3">
@@ -2150,7 +2144,7 @@
       <div id="animalTypeSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="animalTypeSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <h2 id="animalTypeSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add Animal</h2>
           <div class="grid grid-cols-2 gap-3 mt-4">
             <button type="button" data-add-animal="milker" class="animal-type"><span class="font-semibold">Milking Cow</span><span class="text-xs text-slate-500">Cow giving milk</span></button>
@@ -2170,7 +2164,7 @@
       <div id="savingsSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="savingsSheetTitle">
         <div class="sheet-backdrop" data-close-sheet></div>
         <div class="sheet-panel">
-          <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+          <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <h2 id="savingsSheetTitle" class="text-base font-bold text-slate-900 pr-16">New Savings Goal</h2>
           <form id="savingsForm" class="mt-4 space-y-3.5">
             <div>
@@ -2238,7 +2232,7 @@
         <div id="daySheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="dayTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <div class="day-nav pr-16">
           <button type="button" id="dayPrev" class="day-step" aria-label="Previous day">&lsaquo;</button>
           <h2 id="dayTitle" class="text-base font-bold text-slate-900"></h2>
@@ -2250,14 +2244,14 @@
         <div id="profileSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <div id="profileBody" class="space-y-4"></div>
       </div>
     </div>
     <div id="tagSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="tagSheetTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="tagSheetTitle" class="text-base font-bold text-slate-900 pr-16">Add tag number</h2>
         <form id="tagForm" class="mt-4 space-y-3.5">
           <input id="tagOld" type="hidden" />
@@ -2275,7 +2269,7 @@
     <div id="searchSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="searchSheetTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="searchSheetTitle" class="text-base font-bold text-slate-900 pr-16">Search everything</h2>
         <input id="globalSearchInput" type="search" autocomplete="off" placeholder="Animal, amount, crop, note..." class="mt-3 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         <div id="globalSearchResults" class="gs-results"></div>
@@ -2284,7 +2278,7 @@
     <div id="quickSaveSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="quickSaveTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="quickSaveTitle" class="text-base font-bold text-slate-900 pr-16">Add savings</h2>
         <form id="quickSaveForm" class="mt-4 space-y-3.5">
           <input id="quickSaveGoal" type="hidden" />
@@ -2304,7 +2298,7 @@
     <div id="deathSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="deathSheetTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="deathSheetTitle" class="text-base font-bold text-slate-900 pr-16">Animal died</h2>
         <form id="deathForm" class="mt-4 space-y-3.5">
           <input id="deathTag" type="hidden" />
@@ -2333,7 +2327,7 @@
     <div id="reminderSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="reminderSheetTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="reminderSheetTitle" class="text-base font-bold text-slate-900 pr-16">New reminder</h2>
         <form id="reminderForm" class="mt-4 space-y-3.5">
           <div>
@@ -2359,7 +2353,7 @@
     <div id="farmHealthSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="farmHealthSheetTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="farmHealthSheetTitle" class="text-base font-bold text-slate-900 pr-16">Farm Health</h2>
         <div id="farmHealthBody" class="mt-4 space-y-3"></div>
       </div>
@@ -2367,7 +2361,7 @@
     <div id="farmSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="farmSheetTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="farmSheetTitle" class="text-base font-bold text-slate-900 pr-16">Farm Profile</h2>
         <form id="farmForm" class="mt-4 space-y-3.5">
           <div class="farm-photo-row">
@@ -2403,7 +2397,7 @@
     <div id="protocolStartSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="protocolStartTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="protocolStartTitle" class="text-base font-bold text-slate-900 pr-16">Start Breeding Protocol</h2>
         <p class="text-xs text-slate-500 mt-0.5">Usual timings. Your vet decides the drugs and doses.</p>
         <form id="protocolStartForm" class="mt-4 space-y-3.5">
@@ -2438,7 +2432,7 @@
     <div id="protocolActionSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="protocolActionTitle">
       <div class="sheet-backdrop" data-close-sheet></div>
       <div class="sheet-panel">
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">Close &times;</button>
+        <button type="button" class="sheet-close close-x" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h2 id="protocolActionTitle" class="text-base font-bold text-slate-900 pr-16">Final AI (FTAI)</h2>
         <p id="protocolActionIntro" class="text-xs text-slate-500 mt-0.5"></p>
         <form id="protocolActionForm" class="mt-4 space-y-3.5">

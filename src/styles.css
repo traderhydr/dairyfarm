@@ -1447,3 +1447,10 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 4px
 .todo-row, .gs-item, .ft-node, .sg-hist div { background: var(--surface-2); }
 .ledger-total > div { background: var(--surface-2); }
 .lang-btn { box-shadow: none; }
+
+/* close buttons: a clear round X, no text */
+.close-x { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0 !important; border-radius: 999px; background: var(--surface-2); color: var(--text) !important; border: 1px solid var(--border-strong); line-height: 1; }
+.close-x:hover, .close-x:active { background: var(--border-strong); }
+.close-x svg { display: block; }
+.sheet-close.close-x { top: 0.8rem; right: 0.8rem; font-size: 0; }
+html[dir="rtl"] .sheet-close.close-x { right: auto; left: 0.8rem; }
