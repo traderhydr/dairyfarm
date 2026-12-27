@@ -1454,3 +1454,9 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 4px
 .close-x svg { display: block; }
 .sheet-close.close-x { top: 0.8rem; right: 0.8rem; font-size: 0; }
 html[dir="rtl"] .sheet-close.close-x { right: auto; left: 0.8rem; }
+
+/* smoothness: no tap delay, no rubber-band glow, long lists only paint what is on screen */
+a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+html, body { overscroll-behavior-y: none; }
+.animal-card { content-visibility: auto; contain-intrinsic-size: auto 6.5rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

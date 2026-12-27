@@ -23,6 +23,11 @@ function updateMonthDropdown() {
   }).join('');
 }
 
+// long cashbooks draw 60 entries at a time so the screen opens fast on a phone
+const TX_PAGE = 60;
+let txShown = TX_PAGE;
+let txSignature = '';
+
 export function renderTransactions() {
   updateMonthDropdown();
   const filterVal = document.getElementById('txFilter').value;
@@ -49,6 +54,9 @@ export function renderTransactions() {
     return matchesType && matchesMonth && matchesSearch;
   });
 
+  const signature = [filterVal, monthVal, searchVal, ledger ? ledger.id : ''].join('|');
+  if (signature !== txSignature) { txSignature = signature; txShown = TX_PAGE; }
+
   tbody.innerHTML = '';
   if (filtered.length === 0) {
     emptyState.classList.remove('hidden');
@@ -59,7 +67,7 @@ export function renderTransactions() {
   emptyState.classList.add('hidden');
   table.classList.remove('hidden');
 
-  filtered.forEach(item => {
+  filtered.slice(0, txShown).forEach(item => {
     const tr = document.createElement('tr');
     tr.className = 'hover:bg-slate-50/80 transition cursor-pointer';
     tr.setAttribute('data-row-tx', item.id);
@@ -92,6 +100,11 @@ export function renderTransactions() {
     `;
     tbody.appendChild(tr);
   });
+  if (filtered.length > txShown) {
+    const more = document.createElement('tr');
+    more.innerHTML = `<td colspan="4" class="py-3 text-center"><button type="button" data-tx-more class="btn-secondary text-xs px-4">Show more (${filtered.length - txShown} left)</button></td>`;
+    tbody.appendChild(more);
+  }
 }
 
 export function renderExpenseBreakdown() {
@@ -264,6 +277,7 @@ export function initFinance() {
 
   // Edit or delete a transaction (event delegation)
   document.getElementById('txListBody').addEventListener('click', (e) => {
+    if (e.target.closest('[data-tx-more]')) { txShown += 100; renderTransactions(); return; }
     const rowEdit = !e.target.closest('button') && e.target.closest('tr[data-row-tx]');
     const editBtn = e.target.closest('[data-edit-tx]') || (rowEdit && { getAttribute: () => rowEdit.getAttribute('data-row-tx') });
     if (editBtn) {

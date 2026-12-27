@@ -2673,3 +2673,21 @@ test('savings history: "Show all" reveals the older entries and "Show fewer" hid
   await page.locator('#savingsListContainer [data-toggle-history]').first().click();
   expect(await rows.count()).toBe(first);
 });
+
+test('a long cashbook shows 60 entries first and "Show more" reveals the rest', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+  await page.evaluate(() => {
+    const tx = Array.from({ length: 150 }, (_, i) => ({ id: 't' + i, type: 'expense', date: '2026-03-' + String(1 + (i % 27)).padStart(2, '0'), category: 'Other', amount: 100 + i, note: 'n' + i }));
+    localStorage.setItem('dairy_farm_v1_transactions', JSON.stringify(tx));
+  });
+  await page.reload();
+  const rows = page.locator('#txListBody tr[data-row-tx]');
+  await expect(rows).toHaveCount(60);
+  await expect(page.locator('[data-tx-more]')).toContainText('90 left');
+  await page.locator('[data-tx-more]').click();
+  await expect(rows).toHaveCount(150);
+  await expect(page.locator('[data-tx-more]')).toHaveCount(0);
+  await page.locator('#txSearch').fill('n149');
+  await expect(rows).toHaveCount(1);
+});
