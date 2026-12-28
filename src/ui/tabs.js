@@ -1,4 +1,4 @@
-import { playEnter } from './motion.js';
+import { playEnter, prefersReducedMotion } from './motion.js';
 import { closeSheets } from './sheets.js';
 
 // Bottom navigation (4 main modules + More) and the side menu (everything else).
@@ -50,9 +50,30 @@ function setActive(entry, on) {
   else btn.className = on ? DRAWER_CLASSES.active : DRAWER_CLASSES.inactive;
 }
 
-export function switchTab(target) {
+const FLOW = ['finance', 'animals', 'overview', 'wanda'];
+
+/** Animated screen changes need the browser's View Transitions; tests and "reduce motion" phones skip them. */
+function canMorph() {
+  if (typeof document.startViewTransition !== 'function' || prefersReducedMotion()) return false;
+  try { if (navigator.webdriver && !localStorage.getItem('dairy_force_vt')) return false; } catch (e) { /* ignore */ }
+  return true;
+}
+
+/** `animate: true` is for a person tapping the bottom bar or swiping: the old screen slides out, the new one in. */
+export function switchTab(target, { animate = false } = {}) {
+  if (!SECTIONS[target]) return;
+  if (animate && target !== activeTab && canMorph()) {
+    const from = FLOW.indexOf(activeTab), to = FLOW.indexOf(target);
+    document.documentElement.dataset.vt = from >= 0 && to >= 0 && to < from ? 'back' : 'fwd';
+    activeTab = target;
+    document.startViewTransition(() => applyTab(target));
+    return;
+  }
+  applyTab(target);
+}
+
+function applyTab(target) {
   const active = SECTIONS[target];
-  if (!active) return;
   activeTab = target;
 
   for (const entry of Object.values(SECTIONS)) {
@@ -86,7 +107,7 @@ export function initTabs() {
   $('openMoreBtn2').addEventListener('click', openSideMenu);
 
   for (const [name, entry] of Object.entries(SECTIONS)) {
-    $(entry.button).addEventListener('click', () => switchTab(name));
+    $(entry.button).addEventListener('click', () => switchTab(name, { animate: true }));
   }
   $('backToCenterCashflowBtn').addEventListener('click', () => switchTab('finance'));
 

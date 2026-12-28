@@ -13,7 +13,7 @@ const whenText = (e) => (e.days < 0 ? `${-e.days} day${e.days === -1 ? '' : 's'}
 
 function eventCard(e) {
   const manual = e.kind === 'manual';
-  return `<div class="ev-card ev-${e.urgency}" data-ev="${escapeHtml(e.id)}">
+  return `<div class="ev-card ev-${e.urgency}" data-ev="${escapeHtml(e.id)}" data-no-swipe>
     <span class="ev-ico" aria-hidden="true">${e.icon}</span>
     <div class="ev-main"><b>${escapeHtml(e.title)}</b><span>${escapeHtml(e.detail)}</span><i>${formatDisplayDate(e.date)}</i></div>
     <div class="ev-side"><span class="ev-when">${whenText(e)}</span>
@@ -34,6 +34,17 @@ const allEvents = () => { const ev = buildEvents(state); return [...ev.cow, ...e
 function addMark(e, status, reason = '', note = '') {
   state.eventMarks = state.eventMarks || [];
   state.eventMarks.unshift({ id: 'mark-' + Date.now(), key: eventKey(e), status, reason, note, date: e.date, title: e.title, icon: e.icon, at: todayStr() });
+}
+
+function undoMark(id) {
+  const m = (state.eventMarks || []).find((x) => x.id === id);
+  if (!m) return;
+  state.eventMarks = state.eventMarks.filter((x) => x !== m);
+  const r = (state.reminders || []).find((x) => m.key.startsWith(x.id + '|'));
+  if (r) r.done = false;
+  commit('local-keep');
+  renderOverviewTab();
+  showToast('Back on the list.');
 }
 
 function historyHtml() {
@@ -87,7 +98,7 @@ export function initOverviewTab() {
     const evDone = e.target.closest('[data-ev-done]');
     if (evDone) {
       const ev = allEvents().find((x) => x.id === evDone.getAttribute('data-ev-done'));
-      if (ev) { addMark(ev, 'done'); commit('local-keep'); renderOverviewTab(); showToast('Marked done.'); }
+      if (ev) { addMark(ev, 'done'); commit('local-keep'); renderOverviewTab(); showToast('Marked done.', 'info', { undo: () => undoMark(state.eventMarks[0] && state.eventMarks[0].id) }); }
       return;
     }
     const evNot = e.target.closest('[data-ev-not]');
@@ -102,16 +113,7 @@ export function initOverviewTab() {
       return;
     }
     const undo = e.target.closest('[data-mark-undo]');
-    if (undo) {
-      const m = (state.eventMarks || []).find((x) => x.id === undo.getAttribute('data-mark-undo'));
-      if (m) {
-        state.eventMarks = state.eventMarks.filter((x) => x !== m);
-        const r = (state.reminders || []).find((x) => m.key.startsWith(x.id + '|'));
-        if (r) r.done = false;
-        commit('local-keep'); renderOverviewTab(); showToast('Back on the list.');
-      }
-      return;
-    }
+    if (undo) { undoMark(undo.getAttribute('data-mark-undo')); return; }
     const done = e.target.closest('[data-rem-done]');
     const del = e.target.closest('[data-rem-del]');
     const id = (done || del) && (done || del).getAttribute(done ? 'data-rem-done' : 'data-rem-del');
@@ -121,7 +123,7 @@ export function initOverviewTab() {
       const ev = allEvents().find((x) => x.id === id);
       if (ev) addMark(ev, 'done');
       else if (r) r.done = true;
-      showToast('Reminder done.');
+      showToast('Reminder done.', 'info', { undo: () => (ev ? undoMark(state.eventMarks[0] && state.eventMarks[0].id) : (r.done = false, commit('local-keep'), renderOverviewTab())) });
     }
     else { state.reminders = state.reminders.filter((x) => x.id !== id); showToast('Reminder deleted.'); }
     commit('local-keep');
@@ -133,7 +135,7 @@ export function initOverviewTab() {
     addMark(pendingNotDone, 'notdone', $('notDoneReason').value, $('notDoneNote').value.trim());
     pendingNotDone = null;
     commit();
-    showToast('Saved as not done.');
+    showToast('Saved as not done.', 'info', { undo: () => undoMark(state.eventMarks[0] && state.eventMarks[0].id) });
   });
   $('reminderForm').addEventListener('submit', (e) => {
     e.preventDefault();

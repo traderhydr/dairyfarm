@@ -20,9 +20,11 @@ export async function ensureWeather() {
   const key = place || (cache && cache.place) || '';
   if (cache && cache.data && cache.key === key) {
     current = { status: 'ok', data: cache.data, place: cache.place, at: cache.at, stale: Date.now() - cache.at > MAX_AGE };
+    if (current.stale && navigator.onLine) current.refreshing = true; // stale-while-revalidate: show it now, refresh behind it
     if (!current.stale) return;
   } else if (current.status !== 'ok') current = { status: 'loading' };
-  if (busy || !navigator.onLine) { if (current.status === 'loading') current = { status: 'offline' }; return; }
+  if (busy) return; // a lookup is already running: keep showing what we have (the placeholder while loading)
+  if (!navigator.onLine) { if (current.status === 'loading') current = { status: 'offline' }; return; }
   busy = true;
   try {
     let coords = cache && cache.key === key ? cache.coords : null;
@@ -53,12 +55,12 @@ export function weatherHtml(compact = false) {
     const w = c.data;
     const d = describeCode(w.code);
     if (compact) {
-      return `<div class="weather-mini" data-weather>
+      return `<div class="weather-mini${c.refreshing ? ' is-refreshing' : ''}" data-weather>
         <div class="wm-top"><span class="wm-ico" aria-hidden="true">${d.emoji}</span><div><b>${w.temp}°C</b><span>${d.label}</span></div></div>
         <div class="wm-meta"><span><i aria-hidden="true">🌧️</i> ${w.rainChance}%</span><span><i aria-hidden="true">💧</i> ${w.humidity}%</span></div>
       </div>`;
     }
-    return `<div class="weather-card" data-weather>
+    return `<div class="weather-card${c.refreshing ? ' is-refreshing' : ''}" data-weather>
       <div class="weather-top"><span class="weather-ico" aria-hidden="true">${d.emoji}</span>
         <div><b class="weather-temp">${w.temp}°C</b><span class="weather-label">${d.label}</span></div>
         <span class="weather-place">${escapeHtml(c.place || '')}</span></div>
@@ -70,6 +72,11 @@ export function weatherHtml(compact = false) {
   const msg = c.status === 'noplace' ? 'Add your village in Farm Profile to see the weather.'
     : c.status === 'notfound' ? `Could not find "${escapeHtml(c.place || '')}". Try the nearest city in Farm Profile.`
       : c.status === 'offline' ? 'Weather needs internet. It will show when you are online.' : 'Loading weather…';
+  if (c.status === 'loading') {
+    return compact
+      ? '<div class="weather-mini weather-skel" data-weather aria-busy="true"><span class="skeleton sk-dot"></span><span class="skeleton sk-line"></span></div>'
+      : '<div class="weather-card weather-skel" data-weather aria-busy="true"><div class="skeleton sk-line w60"></div><div class="skeleton sk-line w40"></div><div class="skeleton sk-line"></div></div>';
+  }
   if (compact) return `<div class="weather-mini weather-mini-empty" data-weather><span class="wm-ico" aria-hidden="true">⛅</span><span class="wm-msg">${c.status === 'noplace' ? 'Add your village' : c.status === 'loading' ? 'Loading…' : 'Weather offline'}</span></div>`;
   return `<div class="weather-card weather-empty" data-weather><span class="weather-ico" aria-hidden="true">⛅</span><p>${msg}</p></div>`;
 }

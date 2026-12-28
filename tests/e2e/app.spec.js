@@ -1412,8 +1412,7 @@ test.describe('Urdu and English', () => {
     await toUrdu(page);
     await page.locator('#openSideMenuBtn').click();
     await expect(page.locator('#sideMenuDrawer')).not.toHaveClass(/-translate-x-full/);
-    const box = await page.locator('#sideMenuDrawer').boundingBox();
-    expect(box.x + box.width).toBeGreaterThan(300);
+    await expect.poll(async () => { const box = await page.locator('#sideMenuDrawer').boundingBox(); return box.x + box.width; }).toBeGreaterThan(300);
   });
 });
 
@@ -2749,5 +2748,162 @@ test.describe('done and not done on the Overview', () => {
     await expect(page.locator('#overviewTabBody .ev-mark-notdone')).toContainText('No money right now');
     const marks = await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_eventmarks')));
     expect(marks[0].status).toBe('notdone');
+  });
+});
+
+test.describe('ten polish features', () => {
+  const touch = (page, selector, type, pts) => page.evaluate(([sel, ty, p]) => {
+    const el = document.querySelector(sel);
+    const mk = ([x, y]) => new Touch({ identifier: 1, target: el, clientX: x, clientY: y });
+    el.dispatchEvent(new TouchEvent(ty, { bubbles: true, cancelable: true, touches: ty === 'touchend' ? [] : p.map(mk), changedTouches: p.map(mk) }));
+  }, [selector, type, pts]);
+  const drag = async (page, selector, from, to) => {
+    await touch(page, selector, 'touchstart', [from]);
+    await touch(page, selector, 'touchmove', [[(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]]);
+    await touch(page, selector, 'touchmove', [to]);
+    await touch(page, selector, 'touchend', [to]);
+  };
+
+  test('1 + 7: the pre-rendered grey shell is in the HTML and gone once the app is ready', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('body')).toHaveClass(/app-ready/);
+    await expect(page.locator('#bootSkeleton')).toBeHidden();
+    const html = await (await page.request.get('/')).text();
+    expect(html).toContain('id="bootSkeleton"');
+    expect(html).toContain('sk-hero');
+  });
+
+  test('1: the weather card shows grey placeholder shapes while it loads', async ({ page }) => {
+    await page.route('**/geocoding-api.open-meteo.com/**', async (r) => { await new Promise((ok) => setTimeout(ok, 4000)); await r.abort().catch(() => {}); });
+    await page.goto('/');
+    await page.evaluate(() => { localStorage.setItem('dairy_farm_lang', 'en'); localStorage.setItem('dairy_farm_v1_farm', JSON.stringify([{ id: 'f', farmName: 'X', location: 'Okara' }])); });
+    await page.reload();
+    await expect(page.locator('#homeHealth .weather-skel .skeleton').first()).toBeVisible();
+  });
+
+  test('3 + 4: Ctrl+K opens the command menu with shortcut hints; typing runs a command with Enter', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await page.keyboard.press('Control+k');
+    await expect(page.locator('#searchSheet')).toBeVisible();
+    await expect(page.locator('#globalSearchResults .gs-cmd').first()).toBeVisible();
+    await expect(page.locator('#globalSearchResults .gs-kbd').first()).toBeVisible();
+    await page.keyboard.type('dark');
+    await expect(page.locator('#globalSearchResults .gs-cmd')).toHaveCount(1);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('body')).toHaveClass(/dark-mode/);
+    await expect(page.locator('#searchSheet')).toBeHidden();
+  });
+
+  test('4: "G" shows the hint chip and "G then A" goes to Animals; "N" opens a new entry', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await page.keyboard.press('g');
+    await expect(page.locator('#keyHint')).toBeVisible();
+    await page.keyboard.press('a');
+    await expect(page.locator('#animalsSection')).toBeVisible();
+    await page.keyboard.press('n');
+    await expect(page.locator('#financeSheet')).toBeVisible();
+  });
+
+  test('5: deleting asks first, then an Undo toast brings the record back', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await fill(page, 'txAmount', '900');
+    await submit(page, 'financeForm');
+    await expect(page.locator('#txListBody tr')).toHaveCount(1);
+    await page.locator('[data-delete-tx]').first().click();
+    await page.locator('#modalConfirmBtn').click();
+    await expect(page.locator('#txListBody tr')).toHaveCount(0);
+    await expect(page.locator('#toastUndo')).toBeVisible();
+    await page.locator('#toastUndo').click();
+    await expect(page.locator('#txListBody tr')).toHaveCount(1);
+  });
+
+  test('2 + 5: marking a reminder done is instant and can be undone from the toast', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await loadSample(page);
+    await tab(page, 'tabOverviewBtn');
+    const n = await page.locator('#overviewTabBody [data-ev-done]').count();
+    await page.locator('#overviewTabBody [data-ev-done]').first().click();
+    await expect(page.locator('#overviewTabBody [data-ev-done]')).toHaveCount(n - 1);
+    await page.locator('#toastUndo').click();
+    await expect(page.locator('#overviewTabBody [data-ev-done]')).toHaveCount(n);
+  });
+
+  test('6: an old weather answer is shown at once while it refreshes in the background', async ({ page }) => {
+    await page.route('**/geocoding-api.open-meteo.com/**', () => {});
+    await page.goto('/');
+    await page.evaluate(() => {
+      localStorage.setItem('dairy_farm_lang', 'en');
+      localStorage.setItem('dairy_farm_v1_farm', JSON.stringify([{ id: 'f', farmName: 'X', location: 'Okara' }]));
+      localStorage.setItem('dairy_weather', JSON.stringify({ key: 'Okara', place: 'Okara', coords: { lat: 1, lon: 1 }, at: Date.now() - 3 * 3600000, data: { temp: 31, humidity: 40, wind: 8, code: 0, rainChance: 10, days: [{ date: '2026-01-01', max: 33, min: 20, code: 0, rain: 0 }] } }));
+    });
+    await page.reload();
+    await expect(page.locator('#homeHealth [data-weather]')).toContainText('31°C');
+    await expect(page.locator('#homeHealth [data-weather].is-refreshing')).toHaveCount(1);
+  });
+
+  test('8: pictures start blurred and sharpen when loaded', async ({ page }) => {
+    await page.goto('/');
+    const img = page.locator('img.brand-mark').first();
+    await expect(img).toHaveClass(/blur-up/);
+    await expect(img).toHaveClass(/is-sharp/);
+  });
+
+  test('9: tapping the bottom bar still switches screens when the animated transition is on', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('dairy_force_vt', '1'));
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await page.locator('#tabAnimalsBtn').click();
+    await expect(page.locator('#animalsSection')).toBeVisible();
+    await page.locator('#tabFinanceBtn').click();
+    await expect(page.locator('#financeSection')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-vt', 'back');
+  });
+
+  test('10: pulling a sheet down closes it; a short pull springs back', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await page.locator('.fab[data-open-sheet="financeSheet"]').click();
+    await expect(page.locator('#financeSheet')).toBeVisible();
+    await drag(page, '#financeSheet .sheet-panel h2', [200, 400], [200, 440]);
+    await expect(page.locator('#financeSheet')).toBeVisible();
+    await drag(page, '#financeSheet .sheet-panel h2', [200, 400], [200, 600]);
+    await expect(page.locator('#financeSheet')).toBeHidden();
+  });
+
+  test('10: swiping a reminder right marks it done, left asks why it was not done', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await loadSample(page);
+    await tab(page, 'tabOverviewBtn');
+    const n = await page.locator('#overviewTabBody [data-ev-done]').count();
+    await drag(page, '#overviewTabBody .ev-card[data-ev] .ev-main', [100, 300], [260, 305]);
+    await expect(page.locator('#overviewTabBody .ev-mark-done')).toHaveCount(1);
+    await expect(page.locator('#overviewTabBody [data-ev-done]')).toHaveCount(n - 1);
+    await drag(page, '#overviewTabBody .ev-card[data-ev] .ev-main', [300, 300], [140, 305]);
+    await expect(page.locator('#notDoneSheet')).toBeVisible();
+  });
+
+  test('10: swiping the undo toast away dismisses it', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await fill(page, 'txAmount', '50');
+    await submit(page, 'financeForm');
+    await page.locator('[data-delete-tx]').first().click();
+    await page.locator('#modalConfirmBtn').click();
+    await expect(page.locator('#toastBanner')).toBeVisible();
+    await drag(page, '#toastMessage', [100, 700], [300, 700]);
+    await expect(page.locator('#toastBanner')).toBeHidden();
   });
 });

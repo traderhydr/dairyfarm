@@ -12,6 +12,8 @@ import { initSheets } from './ui/sheets.js';
 import { initTheme } from './ui/theme.js';
 import { initModal } from './ui/modal.js';
 import { initTabs } from './ui/tabs.js';
+import { initToast } from './ui/toast.js';
+import { initPolish } from './ui/polish.js';
 import { initSwipe } from './ui/swipe.js';
 import { initAlerts, renderAlerts } from './views/alerts.js';
 import { initAnimals, renderAnimals } from './views/animals.js';
@@ -98,6 +100,7 @@ function boot() {
   initSplash();
   initOverviewTab();
   initSearch();
+  initToast();
   initAnimals();
   initAlerts();
   initBreeding();
@@ -123,6 +126,8 @@ function boot() {
   initConfirmDelete();
   initQuick();
   initI18n();
+  initPolish();
+  document.body.classList.add('app-ready'); // the pre-rendered grey shapes give way to the real screen
   document.addEventListener('langchange', renderAll);
   // Accounts + cloud sync are only bundled when the build has a Supabase project configured.
   if (import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY) {

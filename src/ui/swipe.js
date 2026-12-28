@@ -46,6 +46,6 @@ export function initSwipe() {
     if (Date.now() - s.at > MAX_MS) return;
     const order = ORDER[document.body.dataset.mode === 'crops' ? 'crops' : 'farm'];
     const next = swipeTarget(order, getActiveTab(), t.clientX - s.x, t.clientY - s.y, document.documentElement.dir === 'rtl');
-    if (next) switchTab(next);
+    if (next) switchTab(next, { animate: true });
   }, { passive: true });
 }
