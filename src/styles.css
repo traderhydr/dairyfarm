@@ -1628,3 +1628,5 @@ html[data-vt="back"]::view-transition-new(root) { animation-name: vt-in-back; }
 @keyframes vt-in-back { from { opacity: 0; transform: translateX(-28px); } }
 html[dir="rtl"][data-vt] ::view-transition-old(root), html[dir="rtl"][data-vt] ::view-transition-new(root) { animation-direction: normal; }
 .tip-bar.hidden, .key-hint.hidden { display: none; }
+.toast-has-undo .toast-undo { background: #fff; color: #0b855a; padding: 8px 16px; min-height: 40px; }
+.toast-has-undo .toast-dot { display: none; }
