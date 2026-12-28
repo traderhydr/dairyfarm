@@ -11,6 +11,9 @@ const dateOf = (s) => { const [y, m, d] = String(s || '').slice(0, 10).split('-'
 const shift = (s, n) => { const d = dateOf(s); if (!d) return null; d.setDate(d.getDate() + n); return ymd(d); };
 export const daysFrom = (today, s) => { const a = dateOf(today), b = dateOf(s); return a && b ? Math.round((b - a) / DAY) : null; };
 
+/** One key per event and date, so a repeating job (next vaccine) can be marked again next time. */
+export const eventKey = (e) => `${e.id}|${e.date}`;
+
 export function urgencyOf(days) {
   if (days < 0) return 'overdue';
   if (days <= 3) return 'soon';
@@ -22,11 +25,13 @@ const LOOK_AHEAD = 90;
 
 export function buildEvents(state, now = new Date()) {
   const today = ymd(now);
+  // events the farmer already marked done / not done stay out of the coming-up lists (they are in the history)
+  const marked = new Set((state.eventMarks || []).map((m) => m.key));
   const cow = [];
   const crop = [];
   const push = (list, e) => {
     const days = daysFrom(today, e.date);
-    if (days === null || days > (e.far ? 400 : LOOK_AHEAD)) return;
+    if (days === null || days > (e.far ? 400 : LOOK_AHEAD) || marked.has(eventKey(e))) return;
     list.push({ ...e, days, urgency: urgencyOf(days) });
   };
 

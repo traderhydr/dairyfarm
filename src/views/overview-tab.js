@@ -1,5 +1,5 @@
 // The Overview tab: what is coming up for the cows and for the crops, plus the farmer's own reminders.
-import { buildEvents } from '../lib/events.js';
+import { buildEvents, eventKey } from '../lib/events.js';
 import { escapeHtml, formatDisplayDate } from '../lib/format.js';
 import { todayStr } from '../lib/dates.js';
 import { commit, state } from '../state.js';
@@ -17,11 +17,37 @@ function eventCard(e) {
     <span class="ev-ico" aria-hidden="true">${e.icon}</span>
     <div class="ev-main"><b>${escapeHtml(e.title)}</b><span>${escapeHtml(e.detail)}</span><i>${formatDisplayDate(e.date)}</i></div>
     <div class="ev-side"><span class="ev-when">${whenText(e)}</span>
-      ${manual ? `<span class="ev-actions"><button type="button" data-rem-done="${escapeHtml(e.reminderId)}" aria-label="Done">✓</button><button type="button" data-rem-del="${escapeHtml(e.reminderId)}" aria-label="Delete">×</button></span>` : ''}
+      <span class="ev-actions">
+        <button type="button" class="ev-yes" ${manual ? `data-rem-done="${escapeHtml(e.reminderId)}"` : `data-ev-done="${escapeHtml(e.id)}"`} aria-label="Mark done" title="Done">✓</button>
+        <button type="button" class="ev-no" data-ev-not="${escapeHtml(e.id)}" aria-label="Not done, give a reason" title="Not done">✗</button>
+        ${manual ? `<button type="button" data-rem-del="${escapeHtml(e.reminderId)}" aria-label="Delete">🗑</button>` : ''}
+      </span>
     </div></div>`;
 }
 
 const list = (items, empty) => (items.length ? items.slice(0, LIMIT).map(eventCard).join('') : `<p class="ev-empty">${empty}</p>`);
+
+export const NOT_DONE_REASONS = ['Animal is sick', 'No money right now', 'No time', 'Bad weather', 'Doctor not available', 'No longer needed', 'Other'];
+
+const allEvents = () => { const ev = buildEvents(state); return [...ev.cow, ...ev.crop]; };
+
+function addMark(e, status, reason = '', note = '') {
+  state.eventMarks = state.eventMarks || [];
+  state.eventMarks.unshift({ id: 'mark-' + Date.now(), key: eventKey(e), status, reason, note, date: e.date, title: e.title, icon: e.icon, at: todayStr() });
+}
+
+function historyHtml() {
+  const marks = (state.eventMarks || []).slice(0, 30);
+  if (!marks.length) return '';
+  return `<section class="ov-sec">
+    <div class="ov-sec-head"><h2><span aria-hidden="true">✅</span> Done and not done</h2></div>
+    ${marks.map((m) => `<div class="ev-card ev-mark ev-mark-${m.status}">
+      <span class="ev-ico" aria-hidden="true">${m.status === 'done' ? '✅' : '❌'}</span>
+      <div class="ev-main"><b>${escapeHtml(m.title)}</b><span>${m.status === 'done' ? 'Done' : 'Not done' + (m.reason ? ': ' + escapeHtml(m.reason) : '')}${m.note ? ' (' + escapeHtml(m.note) + ')' : ''}</span><i>Was due ${formatDisplayDate(m.date)} · marked ${formatDisplayDate(m.at)}</i></div>
+      <div class="ev-side"><button type="button" class="btn-secondary text-xs px-3" data-mark-undo="${escapeHtml(m.id)}">Undo</button></div>
+    </div>`).join('')}
+  </section>`;
+}
 
 export function renderOverviewTab() {
   const root = $('overviewTabBody');
@@ -39,11 +65,14 @@ export function renderOverviewTab() {
       <div class="ov-sec-head"><h2><span aria-hidden="true">🌱</span> Crops</h2><button type="button" class="btn-secondary text-xs px-3" data-add-reminder="crop">+ Reminder</button></div>
       ${ev.cards.length ? `<div class="age-row">${ev.cards.map((c) => `<div class="age-card"><b>${escapeHtml(c.name)}</b><span>${c.age < 0 ? 'Not sown yet' : 'Day ' + c.age}</span>${c.harvest ? `<i>Harvest ~ ${formatDisplayDate(c.harvest)}</i>` : ''}</div>`).join('')}</div>` : ''}
       ${list(ev.crop, ev.cards.length ? 'Nothing coming up for your crops.' : 'Add a crop with its sowing date to see watering and fertiliser times.')}
-    </section>`;
+    </section>
+    ${historyHtml()}`;
 }
 
+let pendingNotDone = null;
+
 export function initOverviewTab() {
-  const mount = () => { const t = document.querySelector('#reminderSheet'); if (t) document.body.appendChild(t); };
+  const mount = () => ['reminderSheet', 'notDoneSheet'].forEach((id) => { const t = document.getElementById(id); if (t) document.body.appendChild(t); });
   mount();
   $('overviewTabBody').addEventListener('click', (e) => {
     const add = e.target.closest('[data-add-reminder]');
@@ -55,14 +84,56 @@ export function initOverviewTab() {
       openSheet('reminderSheet');
       return;
     }
+    const evDone = e.target.closest('[data-ev-done]');
+    if (evDone) {
+      const ev = allEvents().find((x) => x.id === evDone.getAttribute('data-ev-done'));
+      if (ev) { addMark(ev, 'done'); commit('local-keep'); renderOverviewTab(); showToast('Marked done.'); }
+      return;
+    }
+    const evNot = e.target.closest('[data-ev-not]');
+    if (evNot) {
+      const ev = allEvents().find((x) => x.id === evNot.getAttribute('data-ev-not'));
+      if (!ev) return;
+      pendingNotDone = ev;
+      $('notDoneTitle').textContent = ev.title;
+      $('notDoneReason').value = NOT_DONE_REASONS[0];
+      $('notDoneNote').value = '';
+      openSheet('notDoneSheet');
+      return;
+    }
+    const undo = e.target.closest('[data-mark-undo]');
+    if (undo) {
+      const m = (state.eventMarks || []).find((x) => x.id === undo.getAttribute('data-mark-undo'));
+      if (m) {
+        state.eventMarks = state.eventMarks.filter((x) => x !== m);
+        const r = (state.reminders || []).find((x) => m.key.startsWith(x.id + '|'));
+        if (r) r.done = false;
+        commit('local-keep'); renderOverviewTab(); showToast('Back on the list.');
+      }
+      return;
+    }
     const done = e.target.closest('[data-rem-done]');
     const del = e.target.closest('[data-rem-del]');
     const id = (done || del) && (done || del).getAttribute(done ? 'data-rem-done' : 'data-rem-del');
     if (!id) return;
-    if (done) { const r = state.reminders.find((x) => x.id === id); if (r) r.done = true; showToast('Reminder done.'); }
+    if (done) {
+      const r = state.reminders.find((x) => x.id === id);
+      const ev = allEvents().find((x) => x.id === id);
+      if (ev) addMark(ev, 'done');
+      else if (r) r.done = true;
+      showToast('Reminder done.');
+    }
     else { state.reminders = state.reminders.filter((x) => x.id !== id); showToast('Reminder deleted.'); }
     commit('local-keep');
     renderOverviewTab();
+  });
+  $('notDoneForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!pendingNotDone) return;
+    addMark(pendingNotDone, 'notdone', $('notDoneReason').value, $('notDoneNote').value.trim());
+    pendingNotDone = null;
+    commit();
+    showToast('Saved as not done.');
   });
   $('reminderForm').addEventListener('submit', (e) => {
     e.preventDefault();

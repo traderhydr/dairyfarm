@@ -2722,3 +2722,32 @@ test.describe('death during calving', () => {
     expect(deaths.some((d) => d.tag === tag && d.cause === 'Calving problem')).toBe(true);
   });
 });
+
+test.describe('done and not done on the Overview', () => {
+  const open = async (page) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('dairy_farm_lang', 'en'));
+    await page.reload();
+    await loadSample(page);
+    await tab(page, 'tabOverviewBtn');
+  };
+  test('any reminder can be marked done and it moves to the history, with Undo', async ({ page }) => {
+    await open(page);
+    const first = page.locator('#overviewTabBody [data-ev-done]').first();
+    const title = await first.locator('xpath=ancestor::div[contains(@class,"ev-card")]//b').innerText();
+    await first.click();
+    const hist = page.locator('#overviewTabBody .ev-mark-done');
+    await expect(hist).toContainText(title);
+    await page.locator('#overviewTabBody [data-mark-undo]').first().click();
+    await expect(page.locator('#overviewTabBody .ev-mark')).toHaveCount(0);
+  });
+  test('not done asks for a reason and keeps it in the history', async ({ page }) => {
+    await open(page);
+    await page.locator('#overviewTabBody [data-ev-not]').first().click();
+    await fill(page, 'notDoneReason', 'No money right now');
+    await submit(page, 'notDoneForm');
+    await expect(page.locator('#overviewTabBody .ev-mark-notdone')).toContainText('No money right now');
+    const marks = await page.evaluate(() => JSON.parse(localStorage.getItem('dairy_farm_v1_eventmarks')));
+    expect(marks[0].status).toBe('notdone');
+  });
+});
